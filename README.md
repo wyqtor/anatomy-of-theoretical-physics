@@ -4,7 +4,7 @@ A feasibility prototype: Schuller's GAoTP derivations as Lean Game Server levels
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## Worlds (all levels compile; `MakeGame` validates the game)
-- **Axioms** (Lecture 2): uniqueness of ∅, Russell, foundation ⇒ no 2-cycles
+- **Axioms** (Lecture 2): uniqueness of ∅, Russell, foundation ⇒ no 2-cycles, choice for free (the leak)
 - **Topology** (Lecture 4): chaotic topology, redundancy of `∅ ∈ O`, induced topology (choice-free)
 - **TangentSpace** (Lecture 9): commutator of derivations, `X_γ ⊕ X_δ = X_σ` in ℝ^d
 
@@ -13,7 +13,8 @@ Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 - `Topology.lean` – more of Lecture 4: quotient topology, standard topology on ℝ^d, bridge to Mathlib
 - `Derivations.lean` – Lecture 9 algebra: Jacobi for End(V), `[ξ,-]` is a derivation
 - `Velocity.lean` – `X_add`, `X_smul` in a normed space
-- `ManifoldVelocity.lean` – Schuller's closure-under-⊕ proof on a genuine Mathlib manifold
+- `ManifoldVelocity.lean` – Schuller's closure-under-⊕ proof on a genuine Mathlib manifold,
+  including that σ is differentiable at 0
 - `Transcription.lean` – Lean rejecting the transcribed quotient-topology definition (intended error)
 
 ## Run
