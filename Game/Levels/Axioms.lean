@@ -1,6 +1,7 @@
 import Game.Levels.Axioms.L01_EmptyUnique
 import Game.Levels.Axioms.L02_Russell
 import Game.Levels.Axioms.L03_NoTwoCycle
+import Game.Levels.Axioms.L04_ChoiceForFree
 
 World "Axioms"
 Title "Lecture 2: the ZF axioms"

@@ -30,5 +30,5 @@ Statement velocity_add (p : E) (γ δ : ℝ → E) (hγ0 : γ 0 = p) (hδ0 : δ 
   rw [h1.deriv, h2.deriv, h3.deriv, map_add]
 
 NewTheorem HasDerivAt.deriv HasDerivAt.add HasDerivAt.sub_const HasFDerivAt.comp_hasDerivAt_of_eq
-  DifferentiableAt.hasFDerivAt DifferentiableAt.hasDerivAt
-NewDefinition velocity
+  DifferentiableAt.hasFDerivAt DifferentiableAt.hasDerivAt add_sub_cancel_right
+NewDefinition velocity deriv fderiv HasDerivAt

@@ -30,3 +30,4 @@ The argument is fully constructive."
 
 NewTactic rcases
 NewTheorem SchullerZF.pair' SchullerZF.foundation' Or.inl Or.inr
+NewDefinition rfl

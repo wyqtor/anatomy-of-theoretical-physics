@@ -21,4 +21,5 @@ Statement empty_mem_of_sUnion (O : Set (Set M)) (h : ∀ C ⊆ O, ⋃₀ C ∈ O
 Conclusion "The union of the *empty family* is empty. Schuller's axiom (i) asks for `∅ ∈ O` anyway:
 it is harmless, and Mathlib omits it."
 
+NewTactic rw
 NewTheorem Set.empty_subset Set.sUnion_empty

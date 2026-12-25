@@ -19,7 +19,9 @@ Statement russell : ¬ ∃ u : V, ∀ x : V, x ∈ u := by
   Hint "`{h}` has the shape `P ↔ ¬P`."
   exact iff_not_self h
 
-Conclusion "In the notes, the axiom says *restricted* comprehension exactly because of this level."
+Conclusion "This is why comprehension has to be *restricted*: carving `{x | x ∉ x}` out of nothing would
+rebuild Russell's set. The notes derive the restricted principle from the axiom of replacement. This
+game takes it as an axiom instead."
 
 NewTactic rintro «have» simp
-NewTheorem SchullerZF.sep' iff_not_self
+NewTheorem SchullerZF.sep' iff_not_self true_and

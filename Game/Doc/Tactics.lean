@@ -36,3 +36,8 @@ TacticDoc constructor
 TacticDoc exfalso
 /-- Apply a lemma whose conclusion matches the goal. -/
 TacticDoc apply
+/-- Close a goal `a = a`, also when the two sides only agree after unfolding definitions. -/
+TacticDoc rfl
+/-- From `h : ∀ a, a ∈ x → ∃ b, P a b`, the call `choose c hc using h` produces a *function* `c` that
+picks a `b` for every `a`, and `hc`, which says that each pick satisfies `P`. -/
+TacticDoc choose

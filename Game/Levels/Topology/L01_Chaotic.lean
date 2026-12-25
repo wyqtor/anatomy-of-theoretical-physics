@@ -30,6 +30,6 @@ Statement chaotic : IsTopology ({∅, univ} : Set (Set M)) := by
       · rfl
       · exact absurd ht h
 
-NewTactic left right by_cases
+NewTactic left right
 NewTheorem Set.eq_univ_of_univ_subset Set.subset_sUnion_of_mem Set.sUnion_eq_empty
-NewDefinition IsTopology
+NewDefinition IsTopology Set Set.univ

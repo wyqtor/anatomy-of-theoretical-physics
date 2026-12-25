@@ -36,5 +36,5 @@ Statement induced_isTopology (O : Set (Set M)) (hO : IsTopology O) (N : Set M) :
 Conclusion "You proved it without the axiom of choice: the union of *all* witnesses works as well as a chosen one."
 
 NewTactic ext constructor
-NewTheorem Set.mem_sUnion Set.mem_preimage
-NewDefinition induced
+NewTheorem Set.mem_sUnion Set.mem_preimage Set.mem_ofPred_eq
+NewDefinition induced Subtype.val
