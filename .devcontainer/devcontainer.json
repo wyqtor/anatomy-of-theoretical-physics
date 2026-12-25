@@ -22,10 +22,9 @@
     "SSH_AUTH_SOCK": ""
   },
 
+  // No `runArgs` that drop capabilities or forbid new privileges: GitHub Codespaces sets up the
+  // running container as root and gives up with "Container creation failed" if it can't.
   "remoteUser": "node",
-  "containerUser": "node",
-
-  "runArgs": ["--cap-drop=ALL", "--security-opt=no-new-privileges:true"],
 
   // the game server, see `start-server.sh`
   "forwardPorts": [3000],
