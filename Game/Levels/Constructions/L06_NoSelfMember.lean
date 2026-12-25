@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Constructions"
-Level 5
+Level 6
 Title "No set contains itself"
 
 Introduction "The axiom of foundation: every non-empty set `x` has an element `y` that shares no element with `x`.

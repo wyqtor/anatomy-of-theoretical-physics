@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Constructions"
-Level 10
+Level 11
 Title "A mistake in the notes"
 
 Introduction "The notes claim `x × y ⊆ P(P(⋃ {x, y}))` for the pair `(a, b) := {a, {a, b}}`. You just needed a different set. Were you clumsy, or are the notes

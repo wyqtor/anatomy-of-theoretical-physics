@@ -271,13 +271,21 @@ single_ne_empty {V : Type} [SchullerZF V] (a : V) : Single a ≠ ∅
 ``` -/
 TheoremDoc single_ne_empty as "single_ne_empty" in "ZF"
 
-/-- $c \subseteq \{a, b\}$ if, and only if, $c$ is $\emptyset$, $\{a\}$, $\{b\}$ or $\{a, b\}$.
+/-- If $c \subseteq \{a, b\}$, then $c$ is $\emptyset$, $\{a\}$, $\{b\}$ or $\{a, b\}$.
 
 ```
-subset_pair {V : Type} [SchullerZF V] (a b c : V) :
-  c ⊆ Pair a b ↔ c = ∅ ∨ c = Single a ∨ c = Single b ∨ c = Pair a b
+subset_pair {V : Type} [SchullerZF V] (a b c : V) (h : c ⊆ Pair a b) :
+  c = ∅ ∨ c = Single a ∨ c = Single b ∨ c = Pair a b
 ``` -/
 TheoremDoc subset_pair as "subset_pair" in "ZF"
+
+/-- $\emptyset$, $\{a\}$, $\{b\}$ and $\{a, b\}$ are subsets of $\{a, b\}$.
+
+```
+all_four {V : Type} [SchullerZF V] (a b c : V)
+  (h : c = ∅ ∨ c = Single a ∨ c = Single b ∨ c = Pair a b) : c ⊆ Pair a b
+``` -/
+TheoremDoc all_four as "all_four" in "ZF"
 
 /-- $x \notin x$.
 

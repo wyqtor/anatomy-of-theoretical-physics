@@ -2,7 +2,7 @@ import Game.Metadata
 import Game.Levels.Axioms
 
 World "Constructions"
-Level 11
+Level 12
 Title "Choice for free"
 
 Introduction "Here is a leak in this game. The axioms of `SchullerZF` do *not* include the axiom of choice. It says: if the elements of `x` are non-empty and

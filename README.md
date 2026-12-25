@@ -1,7 +1,7 @@
 # Geometric Anatomy: the Game
 
 Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
-topology sheet, and there are two levels from Lecture 9: 129 levels in 13 worlds.
+topology sheet, and there are two levels from Lecture 9: 130 levels in 13 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## What is covered
@@ -72,19 +72,20 @@ Not covered:
 9. The complement
 10. The intersection
 
-### Lecture 2: building with sets (`Constructions`, 11 levels)
+### Lecture 2: building with sets (`Constructions`, 12 levels)
 
 1. The natural numbers exist
 2. The successor is injective
 3. Zero is not a successor
-4. The power set of a pair
-5. No set contains itself
-6. No membership loops
-7. Cancelling in a pair
-8. Ordered pairs
-9. The Cartesian product
-10. A mistake in the notes
-11. Choice for free
+4. The subsets of a pair
+5. All four are subsets
+6. No set contains itself
+7. No membership loops
+8. Cancelling in a pair
+9. Ordered pairs
+10. The Cartesian product
+11. A mistake in the notes
+12. Choice for free
 
 ### Lecture 3: maps (`Maps`, 12 levels)
 

@@ -2,7 +2,7 @@ import Game.Metadata
 import Game.Levels.Axioms
 
 World "Constructions"
-Level 9
+Level 10
 Title "The Cartesian product"
 
 Introduction "`x × y` should be the set of all `(a, b)` with `a ∈ x` and `b ∈ y`. To get it by comprehension, you need a big set that contains all these

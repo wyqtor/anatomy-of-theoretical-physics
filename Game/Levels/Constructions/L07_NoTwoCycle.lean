@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Constructions"
-Level 6
+Level 7
 Title "No membership loops"
 
 Introduction "The same idea, one step longer."

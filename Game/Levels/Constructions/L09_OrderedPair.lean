@@ -1,10 +1,10 @@
 import Game.Metadata
-import Game.Levels.Constructions.L05_NoSelfMember
-import Game.Levels.Constructions.L06_NoTwoCycle
-import Game.Levels.Constructions.L07_PairCancel
+import Game.Levels.Constructions.L06_NoSelfMember
+import Game.Levels.Constructions.L07_NoTwoCycle
+import Game.Levels.Constructions.L08_PairCancel
 
 World "Constructions"
-Level 8
+Level 9
 Title "Ordered pairs"
 
 Introduction "The notes propose `(x, y) := {x, {x, y}}` as *one candidate* for an ordered pair, and leave open whether it works. It has to satisfy

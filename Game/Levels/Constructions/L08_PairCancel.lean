@@ -1,7 +1,7 @@
 import Game.Metadata
 
 World "Constructions"
-Level 7
+Level 8
 Title "Cancelling in a pair"
 
 Introduction "A warm-up for ordered pairs. If `{a, y} = {a, b}`, must `y` be `b`? Check the case `y = a` in your head first."
