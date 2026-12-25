@@ -20,6 +20,6 @@ Statement commutator_isDerivation (D₁ D₂ : A →ₗ[K] A)
 
 Conclusion "No associativity was used: Schuller's algebras are general, and so is `NonUnitalNonAssocRing`."
 
-NewTactic unfold abel
+NewTactic abel
 NewTheorem map_add mul_sub sub_mul LinearMap.sub_apply LinearMap.comp_apply
 NewDefinition IsDerivation

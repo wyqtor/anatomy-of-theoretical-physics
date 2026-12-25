@@ -1,0 +1,22 @@
+import Game.Metadata
+
+World "Topology"
+Level 3
+Title "The coarsest and the finest"
+
+Introduction "`O₁` is *coarser* than `O₂` if `O₁ ⊆ O₂`. The notes: *clearly, the chaotic topology is the coarsest topology on any given set, while the discrete
+topology is the finest.*"
+
+open Set
+
+/-- $\{\emptyset, M\} \subseteq \mathcal O \subseteq \mathcal P(M)$ for every topology $\mathcal O$ on $M$. -/
+Statement coarsest_finest {M : Type} (O : Set (Set M)) (hO : IsTopology O) :
+    {∅, univ} ⊆ O ∧ O ⊆ univ := by
+  Hint "Which of the three axioms do you need? Take them out of `{hO}`."
+  obtain ⟨h0, h1, h2, h3⟩ := hO
+  constructor
+  · rintro U (rfl | rfl)
+    · exact h0
+    · exact h1
+  · intro U hU
+    exact trivial

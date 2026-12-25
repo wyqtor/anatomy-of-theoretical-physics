@@ -1,12 +1,211 @@
-# Geometric Anatomy: the Game (prototype)
+# Geometric Anatomy: the Game
 
-A feasibility prototype: Schuller's GAoTP derivations as Lean Game Server levels.
+Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
+topology sheet, and there are two levels from Lecture 9: 129 levels in 13 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
-## Worlds (all levels compile; `MakeGame` validates the game)
-- **Axioms** (Lecture 2): uniqueness of ∅, Russell, foundation ⇒ no 2-cycles, choice for free (the leak)
-- **Topology** (Lecture 4): chaotic topology, redundancy of `∅ ∈ O`, induced topology (choice-free)
-- **TangentSpace** (Lecture 9): commutator of derivations, `X_γ ⊕ X_δ = X_σ` in ℝ^d
+## What is covered
+
+Every statement that the notes prove in Lectures 1 to 4, most of the ones they leave to the reader, and every question of the topology
+sheet that asks for a decision about a concrete example.
+
+Not covered:
+
+- Gödel's theorem (Lecture 1), which the notes state without proof
+- that every logical operator of *any* number of variables can be built from nand (Lecture 1); the levels do ¬, ∧, ∨ and ⇒
+- the construction of ℝ (Lecture 3), which the notes only sketch; from Lecture 4 on, ℝ is Mathlib's
+- that the circle in the plane is homeomorphic to ℝ/~ (Lecture 4), which the notes do not claim to prove
+- exercise 1 of the topology sheet (true or false?); most of its mathematical items appear as levels anyway
+
+## Where the notes need a correction
+
+- Lecture 2: `x × y ⊆ P(P(⋃{x, y}))` fails for the notes' own pair `(a, b) := {a, {a, b}}`. There is a level that shows it, and one that builds
+  the product from a larger power set.
+- Lecture 2: the formal condition in the axiom of choice asks that `x` is non-empty instead of its elements, and does not exclude `a = b`.
+- Lecture 2: the set from the axiom of infinity contains ℕ but does not have to be equal to it.
+- Lecture 3: *sibling* is not a relation that is symmetric and transitive but not reflexive (Equivalence, level 1).
+- Lecture 4: the definition of the product topology lacks `p ∈ S × T`. As printed, it makes every set open (NewTopologies, level 9).
+- Lecture 4: the quotient topology consists of the `U ⊆ M/~`, not `U ∈ M/~`.
+
+## Levels
+
+### Lecture 1: logic (`Logic`, 16 levels)
+
+1. A first tautology
+2. From p and p → q to q
+3. Or does not care about order
+4. From a false assumption, anything
+5. The contrapositive
+6. Negation from nand
+7. And from nand
+8. Or from nand
+9. Implication from nand
+10. How many operators are there?
+11. What *there exists* means
+12. For all, from there exists
+13. One for all, or one for each
+14. The swap that fails
+15. Two ways to say *exactly one*
+16. Collecting promises
+
+### Lecture 1: what is a proof? (`ProofTheory`, 7 levels)
+
+1. Rule (M) keeps tautologies
+2. Every line is a tautology
+3. Provable means tautology
+4. A contradiction proves everything
+5. Tautologies are useless as axioms
+6. Propositional logic is consistent
+7. Bonus: a careless rule (M)
+
+### Lecture 2: the ZF axioms (`Axioms`, 10 levels)
+
+1. Only one empty set
+2. Equal means included both ways
+3. Russell's paradox
+4. Pairs have no order
+5. A set with three elements
+6. Replace the bad ones
+7. Restricted comprehension
+8. No set of all sets
+9. The complement
+10. The intersection
+
+### Lecture 2: building with sets (`Constructions`, 11 levels)
+
+1. The natural numbers exist
+2. The successor is injective
+3. Zero is not a successor
+4. The power set of a pair
+5. No set contains itself
+6. No membership loops
+7. Cancelling in a pair
+8. Ordered pairs
+9. The Cartesian product
+10. A mistake in the notes
+11. Choice for free
+
+### Lecture 3: maps (`Maps`, 12 levels)
+
+1. A map is a relation
+2. Composition is associative
+3. A bijection has an inverse
+4. There is only one inverse
+5. Only bijections have inverses
+6. Pre-images of nothing and everything
+7. Pre-images respect differences
+8. Pre-images respect unions
+9. Pre-images respect intersections
+10. ℕ is infinite
+11. Finite sets are not infinite
+12. Every infinite set has a hotel
+
+### Lecture 3: equivalence relations (`Equivalence`, 8 levels)
+
+1. Are you your own sibling?
+2. Every member speaks for its class
+3. Equal or disjoint
+4. One representative each
+5. Even differences
+6. Exactly two classes
+7. Addition is well defined
+8. Division is not
+
+### Lecture 3: ℕ, ℤ and ℚ (`Numbers`, 15 levels)
+
+1. 2 + 1 and 1 + 2
+2. Zero from the left
+3. Moving the successor
+4. Addition is commutative
+5. Addition is associative
+6. No way back to zero
+7. Differences without subtraction
+8. Adding integers
+9. 2 + (−3) = −1
+10. Now there are inverses
+11. ℕ inside ℤ
+12. Fractions: transitivity
+13. Adding fractions
+14. Multiplying fractions
+15. ℤ inside ℚ
+
+### Lecture 4: topological spaces (`Topology`, 10 levels)
+
+1. The chaotic topology
+2. The discrete topology
+3. The coarsest and the finest
+4. Half of axiom (i) is redundant
+5. Three points
+6. How many topologies?
+7. Sheet: is it a topology? (1)
+8. Sheet: is it a topology? (2)
+9. Open and closed
+10. Open, closed, neither
+
+### Lecture 4: the standard topology (`StandardTopology`, 13 levels)
+
+1. Axiom (i)
+2. Axiom (ii)
+3. Axiom (iii)
+4. It is a topology
+5. Open intervals are open
+6. Sheet: two intervals
+7. Sheet: one end too many
+8. Sheet: the other two
+9. Open balls are open
+10. Points are closed
+11. Sheet: outside of a disc
+12. Sheet: a disc with some of its edge
+13. Sheet: a segment in the plane
+
+### Lecture 4: new topologies from old (`NewTopologies`, 12 levels)
+
+1. The induced topology
+2. Open in a smaller space
+3. The quotient topology
+4. Two definitions, one topology
+5. Winding up the line
+6. Points on the circle are closed
+7. Never alone on the circle
+8. Points on the circle are not open
+9. A missing condition
+10. The product topology
+11. A box in every ball
+12. A ball in every box
+
+### Lecture 4: convergence (`Convergence`, 5 levels)
+
+1. Everything converges to everything
+2. Only constants converge
+3. The definition you know
+4. 1 − 1/(n+1) converges to 1
+5. The same sequence does not converge
+
+### Lecture 4: continuity (`Continuity`, 8 levels)
+
+1. Continuity for free
+2. Six pre-images
+3. One after the other
+4. From open sets to ε and δ
+5. And back
+6. Pairing the open sets
+7. Sheet: the identity, twice
+8. Sheet: a function with a jump
+
+### Lecture 9: tangent spaces (`TangentSpace`, 2 levels)
+
+1. The commutator of derivations
+2. Adding velocities
+
+## How the files are organised
+
+- `Game/Defs.lean`: the definitions, close to the wording of the notes, and a few estimates that the levels use
+- `Game/Levels/<World>/`: one file for each level
+- `Game/Doc/`: the reference pages that the player sees. `Levels.lean` has one for each theorem that a level proves.
+
+By default, the game only lets a player use tactics and theorems that have been introduced. So a new level has to list what it needs in
+`NewTactic`, `NewTheorem` or `NewDefinition`, unless an earlier world does it already. If the same item is introduced in two worlds, every later world that uses it depends on
+both.
 
 ## Scratch/ (experiments, not game levels)
 - `ZF.lean` – includes `choice_for_free`: the shallow ZF encoding proves AC without an AC axiom

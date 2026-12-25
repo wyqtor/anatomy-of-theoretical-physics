@@ -1,0 +1,34 @@
+import Game.Metadata
+
+World "NewTopologies"
+Level 10
+Title "The product topology"
+
+Introduction "`productTop OA OB` is the corrected definition: for every `p ∈ U` there are open sets `S` and `T` with `p ∈ S × T` and `S × T ⊆ U`."
+
+open Schuller Set
+
+/-- The product topology is a topology. -/
+Statement product_isTopology {A B : Type} (OA : Set (Set A)) (OB : Set (Set B)) (hA : IsTopology OA)
+    (hB : IsTopology OB) : IsTopology (productTop OA OB) := by
+  obtain ⟨a0, a1, a2, a3⟩ := hA
+  obtain ⟨b0, b1, b2, b3⟩ := hB
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro p hp
+    exact hp.elim
+  · intro p hp
+    exact ⟨univ, a1, univ, b1, ⟨trivial, trivial⟩, by simp⟩
+  · rintro U hU V hV p ⟨hpU, hpV⟩
+    Hint "Around `{p}`, you have a box in `{U}` and a box in `{V}`. Draw two overlapping boxes. What is their intersection?"
+    obtain ⟨S, hS, T, hT, hp, h⟩ := hU p hpU
+    obtain ⟨S', hS', T', hT', hp', h'⟩ := hV p hpV
+    refine ⟨S ∩ S', a2 S hS S' hS', T ∩ T', b2 T hT T' hT', ⟨⟨hp.1, hp'.1⟩, ⟨hp.2, hp'.2⟩⟩, ?_⟩
+    rintro x ⟨hx, hx'⟩
+    exact ⟨h ⟨hx.1, hx'.1⟩, h' ⟨hx.2, hx'.2⟩⟩
+  · rintro C hC p ⟨U, hU, hp⟩
+    obtain ⟨S, hS, T, hT, hpST, h⟩ := hC hU p hp
+    refine ⟨S, hS, T, hT, hpST, ?_⟩
+    intro x hx
+    exact ⟨U, hU, h hx⟩
+
+NewDefinition Schuller.productTop

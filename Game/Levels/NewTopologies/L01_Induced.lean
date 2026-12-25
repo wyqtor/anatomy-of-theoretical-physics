@@ -1,14 +1,14 @@
 import Game.Metadata
 
-open Set
-
-World "Topology"
-Level 3
+World "NewTopologies"
+Level 1
 Title "The induced topology"
 
 Introduction "In the notes, `N ⊆ M` is a set and `O|_N = {U ∩ N | U ∈ O}`. In Lean, `N : Set M` becomes
-the *type* `↥N`, and `U ∩ N` becomes the preimage `Subtype.val ⁻¹' U`. The mathematics is the same;
+the *type* `↥N`, and `U ∩ N` becomes the pre-image `Subtype.val ⁻¹' U` under the inclusion. The mathematics is the same;
 the bookkeeping is not."
+
+open Set
 
 variable {M : Type}
 
@@ -16,7 +16,7 @@ variable {M : Type}
 Statement induced_isTopology (O : Set (Set M)) (hO : IsTopology O) (N : Set M) :
     IsTopology (induced N O) := by
   obtain ⟨h0, h1, h2, h3⟩ := hO
-  Hint "∅ and N are the restrictions of ∅ and M. Intersections restrict to intersections."
+  Hint "`∅` and `N` are the restrictions of `∅` and `M`. Intersections restrict to intersections."
   refine ⟨⟨∅, h0, rfl⟩, ⟨univ, h1, rfl⟩, ?_, ?_⟩
   · rintro _ ⟨S, hS, rfl⟩ _ ⟨T, hT, rfl⟩
     exact ⟨S ∩ T, h2 S hS T hT, rfl⟩
@@ -35,6 +35,5 @@ Statement induced_isTopology (O : Set (Set M)) (hO : IsTopology O) (N : Set M) :
 
 Conclusion "You proved it without the axiom of choice: the union of *all* witnesses works as well as a chosen one."
 
-NewTactic ext constructor
-NewTheorem Set.mem_sUnion Set.mem_preimage Set.mem_ofPred_eq
+NewTheorem Set.mem_ofPred_eq
 NewDefinition induced Subtype.val

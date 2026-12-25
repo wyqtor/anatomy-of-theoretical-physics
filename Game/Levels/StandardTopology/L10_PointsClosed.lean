@@ -1,0 +1,23 @@
+import Game.Metadata
+
+World "StandardTopology"
+Level 10
+Title "Points are closed"
+
+Introduction "A set is closed if its complement is open. `{a}ᶜ` contains everything except `a`."
+
+open Schuller
+
+/-- $\{a\}$ is closed in $\mathcal O_{\mathrm{std}}$. -/
+Statement points_closed {X : Type} [MetricSpace X] (a : X) : {a}ᶜ ∈ Ostd X := by
+  rw [mem_Ostd]
+  intro p hp
+  Hint "`{hp}` says `{p} ≠ {a}`. Different points have a positive distance: `dist_pos.2 {hp}`."
+  refine ⟨dist p a, dist_pos.2 hp, ?_⟩
+  Hint "Suppose `x` is closer to `{p}` than `{a}` is. Could `x` be `{a}`? Assume so: `rintro x hx rfl`."
+  rintro x hx rfl
+  Hint "`dist_comm` swaps the two points."
+  rw [dist_comm] at hx
+  linarith
+
+NewTheorem dist_pos dist_comm
