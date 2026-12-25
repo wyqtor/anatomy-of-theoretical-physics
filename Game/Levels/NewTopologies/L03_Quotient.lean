@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.Maps.L08_PreimUnion
+import Game.Levels.Maps
 
 World "NewTopologies"
 Level 3

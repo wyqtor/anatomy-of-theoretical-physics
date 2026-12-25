@@ -15,6 +15,7 @@ Not covered:
 - that every logical operator of *any* number of variables can be built from nand (Lecture 1); the levels do ¬, ∧, ∨ and ⇒
 - the construction of ℝ (Lecture 3), which the notes only sketch; from Lecture 4 on, ℝ is Mathlib's
 - that the circle in the plane is homeomorphic to ℝ/~ (Lecture 4), which the notes do not claim to prove
+- a few one-line examples with concrete numbers, such as `S(2) = 3` and `(2, 3) ~ (4, 6)` (Lecture 3)
 - exercise 1 of the topology sheet (true or false?); most of its mathematical items appear as levels anyway
 
 ## Where the notes need a correction
@@ -206,6 +207,9 @@ Not covered:
 By default, the game only lets a player use tactics and theorems that have been introduced. So a new level has to list what it needs in
 `NewTactic`, `NewTheorem` or `NewDefinition`, unless an earlier world does it already. If the same item is introduced in two worlds, every later world that uses it depends on
 both.
+
+If a level uses a theorem from an earlier level of the same world, import that level. If the theorem comes from another world, import the
+whole world (`import Game.Levels.Maps`, not one of its levels), or that world loses its title and introduction on the map.
 
 ## Scratch/ (experiments, not game levels)
 - `ZF.lean` – includes `choice_for_free`: the shallow ZF encoding proves AC without an AC axiom

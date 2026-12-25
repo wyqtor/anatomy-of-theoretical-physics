@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.Axioms.L07_Comprehension
+import Game.Levels.Axioms
 
 World "Constructions"
 Level 11

@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.StandardTopology.L05_Interval
+import Game.Levels.StandardTopology
 
 World "NewTopologies"
 Level 2

@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.Equivalence.L02_ClassEq
+import Game.Levels.Equivalence
 
 World "NewTopologies"
 Level 4

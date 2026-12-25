@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.StandardTopology.L09_Ball
+import Game.Levels.StandardTopology
 
 World "Continuity"
 Level 4

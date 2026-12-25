@@ -1,5 +1,5 @@
 import Game.Metadata
-import Game.Levels.StandardTopology.L10_PointsClosed
+import Game.Levels.StandardTopology
 
 World "NewTopologies"
 Level 6
