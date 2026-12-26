@@ -30,7 +30,8 @@ jobs:
           cd lean4game
           git fetch --quiet --depth 1 https://github.com/FawadHa1der/lean4game "$LEAN4GAME"
           git checkout --quiet FETCH_HEAD
-          CYPRESS_INSTALL_BINARY=0 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
+          # without the scripts of packages: one of them compiles a file watcher, which fails on arm64
+          npm_config_ignore_scripts=true npm ci --no-audit --no-fund
       - run: browser/setup.sh lean4game
       - name: download the compiler and Mathlib, compile the game server
         run: |

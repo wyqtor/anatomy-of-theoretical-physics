@@ -6,6 +6,7 @@ on:
   push:
     branches-ignore:
       - 'main'
+      - 'browser-version' # see `browser.yml`
 jobs:
   build:
     runs-on: ubuntu-latest
