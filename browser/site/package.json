@@ -1,0 +1,8 @@
+{
+  "name": "geometric-anatomy-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

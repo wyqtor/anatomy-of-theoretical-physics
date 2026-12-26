@@ -1,6 +1,6 @@
 # Builds the version of the game that runs completely in the browser, without a server.
-# The result is the file `browser-game.tar.zst` of the release `browser`: a folder of static files,
-# whose host has to send the two headers in its file `_headers`.
+# The result is the file `geometric-anatomy.game` of the release `browser`, for the upload page of the
+# host in `browser/site`.
 name: Build the browser version
 on:
   push:
@@ -58,8 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           du -sh lean4game/client/dist/* | sort -h
-          tar --create --directory lean4game/client dist | zstd -T0 -3 --quiet -o browser-game.tar.zst
-          ls -lh browser-game.tar.zst
+          node browser/pack.mjs lean4game/client/dist geometric-anatomy.game
           gh release view browser > /dev/null 2>&1 || gh release create browser --target "$GITHUB_SHA" \
-            --title "Browser version" --notes "The game as static files, updated by every build."
-          gh release upload browser browser-game.tar.zst --clobber
+            --title "Browser version" --notes "Upload the file at the address /_upload of the site."
+          gh release upload browser geometric-anatomy.game --clobber
