@@ -213,6 +213,8 @@ If a level uses a theorem from an earlier level of the same world, import that l
 whole world (`import Game.Levels.Maps`, not one of its levels), or that world loses its title and introduction on the map.
 
 ## Scratch/ (experiments, not game levels)
+These files import all of Mathlib. In a codespace, run `lake exe cache get` first to download the rest of it.
+
 - `ZF.lean` – includes `choice_for_free`: the shallow ZF encoding proves AC without an AC axiom
 - `Topology.lean` – more of Lecture 4: quotient topology, standard topology on ℝ^d, bridge to Mathlib
 - `Derivations.lean` – Lecture 9 algebra: Jacobi for End(V), `[ξ,-]` is a derivation
