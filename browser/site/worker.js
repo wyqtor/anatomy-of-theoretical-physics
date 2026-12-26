@@ -184,7 +184,7 @@ async function uploadPage(bucket) {
     };
     worker.postMessage(memory);
   });
-  const problem = await threads().then(() => "", (error) => error.message);
+  const problem = await threads().then(() => "", (error) => error.message.replace(/\\.$/, ""));
   for (const [works, yes, no] of [
     [crossOriginIsolated, "The site sends the headers that Lean needs.", "The page is not cross-origin isolated: the Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers don't arrive, a Permissions-Policy forbids it, or the page is shown inside another page."],
     [!problem, "This browser can run Lean here.", "Lean can't run here: " + problem + ". It needs the headers above, and Chrome or Edge on a computer."],

@@ -5,6 +5,7 @@ name: Build the browser version
 on:
   push:
     branches: [browser-version]
+    paths-ignore: [browser/site/**] # the host is not a part of the file
   workflow_dispatch:
 
 env:
