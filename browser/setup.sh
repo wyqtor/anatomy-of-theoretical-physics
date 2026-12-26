@@ -21,6 +21,9 @@ grep -rlE '^import GameApi$' "$src/Game" "$src/Game.lean" | while read -r file; 
 done
 sed -i -E 's/^(TacticDoc .*) insert ".*"$/\1/' "$src/Game/Doc/Tactics.lean"
 
+# The build only creates this folder's subfolder
+mkdir -p "$port/wasm/out/pot-templates"
+
 # Only this game
 cp "$repo/browser/catalog.json" "$port/wasm/catalog.json"
 rm -rf "$port/client/public/data/g" "$port/client/public/i18n/g"
