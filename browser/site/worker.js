@@ -24,9 +24,10 @@ export default {
   async fetch(request, env) {
     try {
       const { pathname, searchParams } = new URL(request.url);
-      if (pathname === "/_upload" && request.method === "GET") return uploadPage();
+      if (pathname === "/_upload" && request.method === "GET") return await uploadPage(env.BUCKET);
       if (pathname.startsWith("/_upload/")) return await upload(request, env.BUCKET, pathname, searchParams);
       if (request.method !== "GET" && request.method !== "HEAD") return reply("Method not allowed", 405, { Allow: "GET, HEAD" });
+      if (!env.BUCKET) return await uploadPage(env.BUCKET); // it says what is missing
       return await serve(request, env.BUCKET, decodeURIComponent(pathname));
     } catch (error) {
       console.error(error);
@@ -62,7 +63,7 @@ async function readIndex(bucket, key) {
 
 async function serve(request, bucket, path) {
   const current = await currentGame(bucket);
-  if (!current) return path === "/" ? uploadPage() : reply("No game has been uploaded yet", 404);
+  if (!current) return path === "/" ? await uploadPage(bucket) : reply("No game has been uploaded yet", 404);
   if (path === "/") path = "/index.html";
   if (!Object.hasOwn(current.files, path)) return reply("Not found", 404);
 
@@ -143,7 +144,9 @@ async function upload(request, bucket, path, query) {
   return json({ error: "Not found" }, 404);
 }
 
-function uploadPage() {
+async function uploadPage(bucket) {
+  let storage = "";
+  try { await bucket.head("current"); } catch (error) { storage = bucket ? String(error.message) : "there is no R2 bucket with the binding BUCKET"; }
   return reply(`<!DOCTYPE html>
 <html lang="en">
 <meta charset="utf-8">
@@ -152,10 +155,12 @@ function uploadPage() {
 <style>
   :root { color-scheme: light dark; font: 1.1rem/1.5 system-ui, sans-serif }
   body { max-width: 34rem; margin: 12vh auto; padding: 0 1rem }
-  button, input { font: inherit }
+  ul { list-style: none; padding: 0 }
+  input { font: inherit }
   progress { width: 100%; height: 1.5rem }
 </style>
 <h1>Upload the game</h1>
+<ul id="checks"></ul>
 <p>Choose the file <b>geometric-anatomy.game</b>. Keep this page open until it is done.</p>
 <p><input type="file" id="file"></p>
 <p><progress id="progress" value="0" hidden></progress></p>
@@ -163,6 +168,20 @@ function uploadPage() {
 <script type="module">
   const PART = 32 * 1024 * 1024; // all parts of an upload to R2 must have the same size
   const $ = (id) => document.getElementById(id);
+
+  // Can this site and this browser run the game?
+  const storage = ${JSON.stringify(storage).replace(/</g, "\\u003c")};
+  const memory64 = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 1]); // a module with a 64-bit memory
+  for (const [works, yes, no] of [
+    [crossOriginIsolated, "The site sends the headers that Lean needs.", "The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers of the site don't arrive, or the page is shown inside another page."],
+    [!storage, "The site has a file storage.", "The file storage doesn't work: " + storage],
+    [WebAssembly.validate(memory64), "This browser can run Lean.", "This browser can't run Lean. Please use Chrome or Edge on a computer."],
+  ]) {
+    const item = document.createElement("li");
+    item.textContent = works ? "✅ " + yes : "❌ " + no;
+    $("checks").append(item);
+  }
+
   let password = localStorage.getItem("upload-password");
   if (!password) localStorage.setItem("upload-password", password = crypto.randomUUID() + crypto.randomUUID());
 
