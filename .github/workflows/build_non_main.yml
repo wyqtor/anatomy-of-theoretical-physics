@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # for the release `prebuilt`
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -29,3 +31,29 @@ jobs:
       - name: build game
         run: |
           lake build
+
+      # A ready-built copy of the game, which `.devcontainer/post-create.sh` downloads, so that a
+      # new codespace doesn't have to compile all levels. It is an asset of the release `prebuilt`.
+      - name: pack the ready-built game
+        if: github.event_name == 'push' && contains(fromJSON('["lean-game", "fix-codespace"]'), github.ref_name)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Lake only needs the `.ilean` files to exist, see `build.yml`
+          find -L .lake -name '*.ilean' -exec truncate -s 0 {} +
+          # Lake compares the commit of each dependency, but doesn't need its history
+          for package in .lake/packages/*/; do (
+            cd "$package"
+            url="$(git remote get-url origin)"; commit="$(git rev-parse HEAD)"
+            rm -rf .git
+            git init --quiet
+            git remote add origin "$url"
+            git fetch --quiet --depth 1 origin "$commit"
+            git checkout --quiet --force --detach FETCH_HEAD
+          ); done
+          lake build --no-build
+          tar --create .lake | zstd -T0 -9 --quiet -o game.tar.zst
+          ls -lh game.tar.zst
+          gh release view prebuilt > /dev/null 2>&1 || gh release create prebuilt --target "$GITHUB_SHA" \
+            --title "Ready-built game" --notes "Downloaded by new codespaces, updated by every build."
+          gh release upload prebuilt game.tar.zst --clobber

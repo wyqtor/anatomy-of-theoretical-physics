@@ -1,5 +1,8 @@
 FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm
 
+# to unpack the ready-built game, see `post-create.sh`
+RUN apt-get update && apt-get install -y --no-install-recommends zstd && rm -rf /var/lib/apt/lists/*
+
 # The game server (leangame) in the version of the game, e.g. `v4.35.0` for
 # `leanprover/lean4:v4.35.0`. It is not in `/workspaces`, because GitHub Codespaces mounts a
 # volume there which hides the files of the image. The server finds the game as a sibling
