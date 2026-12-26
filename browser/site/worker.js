@@ -166,16 +166,29 @@ async function uploadPage(bucket) {
 <p><progress id="progress" value="0" hidden></progress></p>
 <p id="status" role="status"></p>
 <script type="module">
-  const PART = 32 * 1024 * 1024; // all parts of an upload to R2 must have the same size
+  const PART = 8 * 1024 * 1024; // all parts of an upload to R2 must have the same size
   const $ = (id) => document.getElementById(id);
 
   // Can this site and this browser run the game?
   const storage = ${JSON.stringify(storage).replace(/</g, "\\u003c")};
-  const memory64 = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 3, 1, 4, 1]); // a module with a 64-bit memory
+  // Lean's threads: a worker writes into a shared 64-bit memory, and the page has to see it
+  const threads = () => new Promise((resolve, reject) => {
+    setTimeout(() => reject(new Error("the worker thread doesn't answer")), 10000);
+    const memory = new WebAssembly.Memory({ address: "i64", initial: 1n, maximum: 1n, shared: true });
+    const code = "onmessage = ({ data }) => { Atomics.store(new Int32Array(data.buffer), 0, 42); postMessage('done') }";
+    const worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+    worker.onerror = () => reject(new Error("the worker thread doesn't start"));
+    worker.onmessage = () => {
+      worker.terminate();
+      if (Atomics.load(new Int32Array(memory.buffer), 0) === 42) resolve(); else reject(new Error("the threads don't share their memory"));
+    };
+    worker.postMessage(memory);
+  });
+  const problem = await threads().then(() => "", (error) => error.message);
   for (const [works, yes, no] of [
-    [crossOriginIsolated, "The site sends the headers that Lean needs.", "The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers of the site don't arrive, or the page is shown inside another page."],
+    [crossOriginIsolated, "The site sends the headers that Lean needs.", "The page is not cross-origin isolated: the Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy headers don't arrive, a Permissions-Policy forbids it, or the page is shown inside another page."],
+    [!problem, "This browser can run Lean here.", "Lean can't run here: " + problem + ". It needs the headers above, and Chrome or Edge on a computer."],
     [!storage, "The site has a file storage.", "The file storage doesn't work: " + storage],
-    [WebAssembly.validate(memory64), "This browser can run Lean.", "This browser can't run Lean. Please use Chrome or Edge on a computer."],
   ]) {
     const item = document.createElement("li");
     item.textContent = works ? "✅ " + yes : "❌ " + no;
