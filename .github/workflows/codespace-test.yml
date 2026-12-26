@@ -1,0 +1,32 @@
+# Temporary: sets up the devcontainer like a codespace does, with the ready-built game.
+name: codespace-test
+on: { push: { branches: [codespace-test] } }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GITHUB_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: npm install -g @devcontainers/cli@0.83.3
+      - name: build and start the container
+        run: |
+          df -h /; sudo chown -R 1000:1000 . && docker volume create ws
+          sudo devcontainer up --workspace-folder . --mount type=volume,source=ws,target=/workspaces --skip-post-create > /tmp/up.log 2>&1 || { tail -40 /tmp/up.log; exit 1; }
+          echo "ID=$(docker ps -q | head -1)" >> "$GITHUB_ENV"
+      - name: post-create
+        run: time docker exec -e GITHUB_TOKEN -e GITHUB_REPOSITORY -w "/workspaces/$(basename "$PWD")" "$ID" .devcontainer/post-create.sh > /tmp/post.log 2>&1 || { tail -40 /tmp/post.log; exit 1; }
+      - name: log
+        run: grep -v Replayed /tmp/post.log | tail -30; echo "compiled levels $(grep -c 'Built Game' /tmp/post.log)"; df -h /; docker exec "$ID" sh -c 'du -sh /workspaces/*/.lake; cd /workspaces/anatomy-of-theoretical-physics && git status --short | head'
+      - name: play a level
+        run: |
+          docker exec -d -e CODESPACE_NAME=test-codespace -w "/workspaces/$(basename "$PWD")" "$ID" sh -c '.devcontainer/start-server.sh > /tmp/server.log 2>&1'
+          for i in $(seq 40); do sleep 1; docker exec "$ID" curl -sf http://localhost:3000/api/games | grep -q '"levels":130' && break; done; echo "server up after $i s"
+          cat > /tmp/check.sh <<'X'
+          B=http://localhost:8000/api/lean
+          I=$(curl -sf -X POST $B/start/local/anatomy-of-theoretical-physics | node -p 'JSON.parse(fs.readFileSync(0)).id')
+          curl -s -X POST -H 'content-type: application/json' -w '\n%{http_code} after %{time_total} s\n' $B/instances/$I/check \
+            -d '{"world":"Logic","level":1,"difficulty":2,"inventory":[],"tactics":["intro h","exact h"]}' | grep -o '"completed":[a-z]*\|^[0-9]* after.*\|"error":.*'
+          X
+          docker exec -i "$ID" bash < /tmp/check.sh
