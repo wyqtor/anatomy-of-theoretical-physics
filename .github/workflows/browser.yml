@@ -1,0 +1,64 @@
+# Builds the version of the game that runs completely in the browser, without a server.
+# The result is the file `browser-game.tar.zst` of the release `browser`: a folder of static files,
+# whose host has to send the two headers in its file `_headers`.
+name: Build the browser version
+on:
+  push:
+    branches: [browser-version]
+  workflow_dispatch:
+
+env:
+  # https://github.com/FawadHa1der/lean4game, branch `wasm64-port`, for Lean 4.36.0
+  LEAN4GAME: 5a42976783cbb3319cefc2b95f72b43c8b1688e3
+
+jobs:
+  build:
+    # the compiler that writes files for the browser runs on arm64 only
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    permissions:
+      contents: write # for the release `browser`
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: get the browser version of lean4game
+        run: |
+          df -h /
+          git init --quiet lean4game
+          cd lean4game
+          git fetch --quiet --depth 1 https://github.com/FawadHa1der/lean4game "$LEAN4GAME"
+          git checkout --quiet FETCH_HEAD
+          CYPRESS_INSTALL_BINARY=0 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
+      - run: browser/setup.sh lean4game
+      - name: download the compiler and Mathlib, compile the game server
+        run: |
+          cd lean4game
+          wasm/build-from-source.sh --lanes preflight,release,trees --games schuller
+          df -h /
+      - name: compile the levels
+        run: cd lean4game && wasm/build-from-source.sh --lanes games --games schuller
+      - name: make the snapshot that the browser loads
+        run: |
+          cd lean4game
+          wasm/build-from-source.sh --lanes bake --games schuller --verify-snapshots
+          df -h /
+      - name: check the sample solution of every level in the browser's Lean
+        run: |
+          cd lean4game
+          node scripts/sweep/sweep.mjs all --games schuller || status=$?
+          cat wasm/out/sweep/SUMMARY.md
+          exit "${status:-0}"
+      - name: build the web page
+        run: cd lean4game && wasm/build-from-source.sh --lanes bundle --games schuller
+      - name: upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          du -sh lean4game/client/dist/* | sort -h
+          tar --create --directory lean4game/client dist | zstd -T0 -3 --quiet -o browser-game.tar.zst
+          ls -lh browser-game.tar.zst
+          gh release view browser > /dev/null 2>&1 || gh release create browser --target "$GITHUB_SHA" \
+            --title "Browser version" --notes "The game as static files, updated by every build."
+          gh release upload browser browser-game.tar.zst --clobber

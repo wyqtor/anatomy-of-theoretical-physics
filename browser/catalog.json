@@ -1,0 +1,18 @@
+{
+ "schema": "lean4game.catalog/v1",
+ "defaults": { "reserveBytes": 2147483648 },
+ "games": [
+  {
+   "owner": "wyqtor",
+   "game": "anatomy-of-theoretical-physics",
+   "listed": true,
+   "snapshot": "schuller",
+   "src": "games-src/anatomy-of-theoretical-physics",
+   "source": null,
+   "leanOptions": ["linter.all=false", "pp.showLetValues=true", "tactic.hygienic=false"],
+   "runnerOptions": ["linter.tacticAnalysis.introMerge=false"],
+   "probe": { "world": "Logic", "level": 1, "proof": "intro h\nexact h" },
+   "expectedRaw": null
+  }
+ ]
+}
