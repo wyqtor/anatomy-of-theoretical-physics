@@ -23,10 +23,10 @@ jobs:
         env:
           # mathlib's post-update hook would download all of mathlib, see next step
           MATHLIB_NO_CACHE_ON_UPDATE: 1
-      - name: download the part of the prebuilt mathlib the game imports
+      - name: download the prebuilt mathlib
         run: |
           if [ -d .lake/packages/mathlib ]; then
-            lake exe cache get Game
+            lake exe cache get
           fi
       - name: build game
         run: |

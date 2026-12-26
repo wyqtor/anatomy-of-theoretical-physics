@@ -34,13 +34,14 @@ if [ ! -d .lake/packages ]; then
   wait
 fi
 
-# Downloads only the mathlib files that `Game` imports. Fails if the game doesn't depend on
-# mathlib, which only has the executable `cache`.
-if [ ! -d .lake/build ] && ! lake exe cache get Game; then
+# Not `lake exe cache get Game`: that doesn't look into the game's own modules, so it would
+# download nothing, and `lake build` would compile mathlib from source.
+# Fails if the game doesn't depend on mathlib, which has the executable `cache`.
+if [ ! -d .lake/build ] && ! lake exe cache get; then
   # the dependencies have been fetched by now
   if [ -d .lake/packages/mathlib ]; then
     echo "Downloading the prebuilt mathlib failed, not building it from scratch." >&2
-    echo "Run \`lake exe cache get Game\` and then \`lake build\` to try again." >&2
+    echo "Run \`lake exe cache get\` and then \`lake build\` to try again." >&2
     exit 1
   fi
   echo "The game doesn't depend on mathlib, nothing to download."
