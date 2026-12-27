@@ -285,3 +285,80 @@ example {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ x, P x y) : ∀ x, �
   intro door
   obtain ⟨key, works⟩ := h
   exact ⟨key, works door⟩
+
+-- Replay single introductions with player-chosen names, including both halves of each ↔.
+example (p q r : Prop) : (p → q) → (q → r) → p → r := by
+  checkLabHint 5 "detector rule" after intro f1
+  intro f1
+  checkLabHint 5 "Both rules" after intro f2
+  intro f2
+  checkLabHint 5 "final result" after intro pulse
+  intro pulse
+  exact f2 (f1 pulse)
+
+example (p q : Prop) : (p → q) ↔ (¬ q → ¬ p) := by
+  constructor
+  · checkLabHint 13 "forward rule" after intro a
+    intro a
+    checkLabHint 13 "aim for a contradiction" after intro a_1
+    intro a_1
+    checkLabHint 13 "in parentheses" after intro a_2
+    intro a_2
+    exact a_1 (a a_2)
+  · checkLabHint 13 "take the premise" after intro a_1
+    intro a_1
+    checkLabHint 13 "rule usable" after intro a_2
+    intro a_2
+    by_contra a
+    exact a_1 a a_2
+
+example {X : Type} (P : X → Prop) : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x := by
+  constructor
+  · checkLabHint 24 "assume one" after intro allGood
+    intro allGood
+    checkLabHint 24 "Unpack" after intro bad
+    intro bad
+    checkLabHint 24 "very same object" after obtain ⟨y, hy⟩ := bad
+    obtain ⟨y, hy⟩ := bad
+    exact hy (allGood y)
+  · checkLabHint 24 "arbitrary object" after intro noneBad
+    intro noneBad
+    checkLabHint 24 "failed the test" after intro y
+    intro y
+    by_contra hy
+    exact noneBad ⟨y, hy⟩
+
+open Schuller in
+example (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
+  checkLabHint 17 "both inner gates" after unfold Nand
+  exact nand_or p q
+
+open Schuller in
+example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
+  checkLabHint 18 "the inner gate" after unfold Nand
+  exact nand_imp p q
+
+/- Branch tactics are elaborated during the build. Reopen each strict visible
+   trigger in a fresh local context and run the actual matcher. A more general
+   hint must not drown out the specific advice, even if the goal is unchanged. -/
+set_option maxHeartbeats 4000000 in
+run_meta do
+  let some game ← GameServer.getGame? `MyGame | throwError "missing game"
+  let mut total := 0
+  for (name, world) in game.worlds.nodes do
+    if name == `Logic then continue
+    let mut count := 0
+    for (idx, level) in world.levels do
+      for hint in level.hints do
+        if !hint.strict || hint.hidden then continue
+        count := count + 1
+        GameServer.openAbstractCtxResult hint.goal fun _ target => do
+          let goal ← Lean.Meta.mkFreshExprMVar target
+          let matchesHere ← GameServer.findHints goal.mvarId! level
+          let visible := (matchesHere.filter (fun h => !h.hidden)).map (fun h => h.rawText)
+          unless visible == #[hint.rawText] do
+            logError m!"{name} {idx} expected {hint.rawText}, got {visible.toList}"
+    if count == 0 then logError m!"No recovery checks in {name}"
+    total := total + count
+  logInfo m!"Checked {total} strict visible hints outside Logic"
+
