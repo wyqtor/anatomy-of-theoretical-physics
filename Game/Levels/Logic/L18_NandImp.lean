@@ -7,7 +7,7 @@ World "Logic"
 Level 18
 Title "Boss · The last gate"
 
-Introduction "A control circuit must reject exactly one input pattern. The detector fired and the log stayed empty. Predict which gate in `p ↑ (q ↑ q)` detects the missing entry.
+Introduction "A control circuit must reject exactly the row where the detector fired and the log stayed empty. Predict which gate in `p ↑ (q ↑ q)` detects the missing entry.
 
 Prove that this two-gate circuit implements implication. No new tools."
 

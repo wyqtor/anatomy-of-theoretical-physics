@@ -27,7 +27,7 @@ Statement nand_and (p q : Prop) : (p ∧ q) ↔ Nand (Nand p q) (Nand p q) := by
     Hint "What does the denial reject?"
     Hint (hidden := true) "`exact {hn} {h}`"
     exact hn h
-  · Hint "This direction is double negation elimination. You already own a proof for any proposition."
+  · Hint "This direction is double negation elimination. You already proved it for an arbitrary proposition."
     Hint (hidden := true) "`intro h` and then `by_contra hn`. Or use `exact logic_double_neg ({p} ∧ {q})` before introducing anything."
     intro h
     Hint (hidden := true) "`by_contra hn`"

@@ -12,7 +12,7 @@ You can work backwards as before, or name an intermediate result. For instance, 
 Statement logic_compose (p q r : Prop) : (p → q) → (q → r) → p → r := by
   Hint (hidden := true) "`intro f g hp`"
   intro f g hp
-  Hint (strict := true) "Which rule can give you the final result? Which fact would you need first?"
+  Hint (strict := true) "Which rule can give you the final result?"
   Hint (strict := true) (hidden := true) "Work backwards with `apply {g}`, or forwards with `have hq := {f} {hp}`."
   Branch
     have hq := f hp

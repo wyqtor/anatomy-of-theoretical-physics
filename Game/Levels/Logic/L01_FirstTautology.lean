@@ -6,7 +6,7 @@ Title "A first tautology"
 
 Introduction "Imagine a detector that may or may not have fired. If it fired, then it fired. You can prove that without seeing a single reading.
 
-`p : Prop` names a proposition. An assumption `h : p` gives you evidence for it. The goal after `⊢` says what evidence you owe.
+`p : Prop` names a proposition. An assumption `h : p` gives you evidence for it. The goal (often written after `⊢`) says what you still have to prove.
 
 For a goal `p → p`, type `intro h` and press Enter. Watch which part moves to Assumptions."
 

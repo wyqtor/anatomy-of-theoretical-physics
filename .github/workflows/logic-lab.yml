@@ -61,11 +61,28 @@ jobs:
       - name: build the web page
         run: cd lean4game && wasm/build-from-source.sh --lanes bundle --games schuller
       - name: package the playtest
-        run: node browser/pack.mjs lean4game/client/dist geometric-anatomy-lab.game
+        run: |
+          mkdir playtest
+          node browser/pack.mjs lean4game/client/dist playtest/geometric-anatomy-lab.game
+          cp browser/play.py playtest/
+          cd playtest
+          python3 -B - <<'PYTHON'
+          import gzip, play
+          files = play.read_index(play.PACK)
+          offset, size, _, _, zipped = files["/index.html"]
+          with play.PACK.open("rb") as stream:
+              stream.seek(offset)
+              page = stream.read(size)
+          if zipped:
+              page = gzip.decompress(page)
+          assert b"#/g/wyqtor/anatomy-of-theoretical-physics-lab" in page
+          assert any("/anatomy-of-theoretical-physics-lab/" in path for path in files)
+          print("Verified the game index and start page.")
+          PYTHON
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: logic-lab
-          path: geometric-anatomy-lab.game
+          path: playtest/
           if-no-files-found: error
           compression-level: 0
           retention-days: 14

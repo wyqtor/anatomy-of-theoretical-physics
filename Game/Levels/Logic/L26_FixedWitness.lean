@@ -4,7 +4,7 @@ World "Logic"
 Level 26
 Title "Commit before the input"
 
-Introduction "I will give you a real number. Before you see it, pick a single number to add that always leaves my number unchanged.
+Introduction "In the echo game you could copy my move. Now I will give you a real number. Before you see it, pick a single number to add that always leaves my number unchanged.
 
 `simp` simplifies expressions using standard identities. Make the mathematical choice yourself, then let Lean check the arithmetic."
 

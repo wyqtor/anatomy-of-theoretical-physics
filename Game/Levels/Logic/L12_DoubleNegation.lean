@@ -14,8 +14,8 @@ Statement logic_double_neg (p : Prop) (h : ¬ ¬ p) : p := by
   Hint (hidden := true) "`by_contra hn`"
   Branch
     exfalso
-    Hint "You have to prove `False`, but have no denial of `{p}`. Retry with a tactic that also adds an assumption."
-    Hint (hidden := true) "Undo `exfalso` and use `by_contra hn`."
+    Hint (strict := true) "You have to prove `False`, but have no denial of `{p}`. Retry with a tactic that also adds an assumption."
+    Hint (strict := true) (hidden := true) "Undo `exfalso` and use `by_contra hn`."
   by_contra hn
   Hint "What input does your double negation expect?"
   Hint (hidden := true) "`exact {h} {hn}`"

@@ -10,14 +10,14 @@ There is no or to unpack. Classical reasoning lets you split on a proposition wi
 
 /-- Given $p \Rightarrow r$ and $\neg p \Rightarrow r$, prove $r$ by cases. -/
 Statement logic_switch (p r : Prop) (onCase : p → r) (offCase : ¬ p → r) : r := by
-  Hint "Which proposition distinguishes the two available routes?"
-  Hint (hidden := true) "`by_cases hp : {p}`"
+  Hint (strict := true) "Which proposition distinguishes the two available routes?"
+  Hint (strict := true) (hidden := true) "`by_cases hp : {p}`"
   Branch
     apply onCase
-    Hint "You picked the on route with no evidence about the switch. Retry and consider both settings before choosing a rule."
+    Hint (strict := true) "You picked the on route with no evidence about the switch. Retry and consider both settings before choosing a rule."
   Branch
     apply offCase
-    Hint "You cannot infer the switch is off just because its position is unknown. Retry and consider both settings."
+    Hint (strict := true) "You cannot infer the switch is off just because its position is unknown. Retry and consider both settings."
   by_cases hp : p
   · Hint (hidden := true) "`exact {onCase} {hp}`"
     exact onCase hp
