@@ -344,10 +344,10 @@ example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
 set_option maxHeartbeats 4000000 in
 run_meta do
   let some game ← GameServer.getGame? `MyGame | throwError "missing game"
-  let mut total := 0
+  let mut total : Nat := 0
   for (name, world) in game.worlds.nodes do
     if name == `Logic then continue
-    let mut count := 0
+    let mut count : Nat := 0
     for (idx, level) in world.levels do
       for hint in level.hints do
         if !hint.strict || hint.hidden then continue
