@@ -24,7 +24,10 @@ Statement std_empty_whole (X : Type) [MetricSpace X] : ∅ ∈ Ostd X ∧ univ �
     exact hp.elim
   · rw [mem_Ostd]
     intro p hp
-    Hint "Which radius works? Any."
+    Hint "Which radius works? Any positive one."
+    Branch
+      refine ⟨0, ?_⟩
+      Hint (strict := true) "Even in the whole space, a radius must be strictly positive. Undo `refine` and choose any positive number."
     refine ⟨1, by norm_num, ?_⟩
     intro x hx
     exact trivial

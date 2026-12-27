@@ -27,6 +27,9 @@ Statement product_eq_std (d : ℕ) : productRd d = Ostd (Rd d) := by
     fun i => mem_Ostd_real.1 (hS i).1 (p i) (hS i).2
   Hint "`d` promises of a radius. Collect them, and take one that is small enough for all directions."
   choose r hr0 hr using hr
+  Branch
+    refine ⟨0, ?_⟩
+    Hint (strict := true) "Zero is below every side radius but fails strict positivity. Undo `refine`. Which result gives a positive lower bound for a finite family of radii?"
   obtain ⟨ε, hε, hle⟩ := exists_common_radius r hr0
   refine ⟨ε, hε, ?_⟩
   intro x hx

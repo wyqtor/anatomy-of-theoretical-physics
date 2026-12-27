@@ -16,8 +16,11 @@ variable {V : Type} [SchullerZF V]
 /-- $x \notin x$. -/
 Statement no_self_member (x : V) : x ∉ x := by
   intro hx
-  Hint "You want foundation to be *forced* to pick `{x}`. Which set has `{x}` as its only element?"
-  Hint (hidden := true) "`obtain ⟨y, hy, hdisj⟩ := foundation' (Single {x}) ⟨{x}, mem_Single.2 rfl⟩`"
+  Hint (strict := true) "You want foundation to be *forced* to pick `{x}`. Which set has `{x}` as its only element?"
+  Hint (strict := true) (hidden := true) "`obtain ⟨y, hy, hdisj⟩ := foundation' (Single {x}) ⟨{x}, mem_Single.2 rfl⟩`"
+  Branch
+    obtain ⟨y, hy, hdisj⟩ := foundation' x ⟨x, hx⟩
+    Hint (strict := true) "Foundation may have picked a different member. There is no reason for `{y}` to equal `{x}`. Undo that `obtain` and apply foundation to a set with just one possible pick."
   obtain ⟨y, hy, hdisj⟩ := foundation' (Single x) ⟨x, mem_Single.2 rfl⟩
   Hint "Which element is `{y}`? Replace it."
   rw [mem_Single] at hy

@@ -12,6 +12,9 @@ open Schuller Set
 /-- $q(n) = 1 - \frac{1}{n+1}$ converges to no point of $(\mathbb R, \mathcal P(\mathbb R))$. -/
 Statement not_discrete : ¬ ∃ a, ConvergesTo (univ : Set (Set ℝ)) (fun n : ℕ => 1 - 1 / ((n : ℝ) + 1)) a := by
   rintro ⟨a, h⟩
+  Branch
+    unfold ConvergesTo at h
+    Hint (strict := true) "You can test the singleton directly. For a shorter proof, undo `unfold` and rewrite with `discrete_converges`. Which two later terms would then have to agree?"
   rw [discrete_converges] at h
   obtain ⟨N, hN⟩ := h
   Hint "`{hN}` says that the sequence is constant after `{N}`. Look at two members, for example number `{N} + 1` and number `{N} + 2`."

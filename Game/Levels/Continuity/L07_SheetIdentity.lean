@@ -17,7 +17,13 @@ Statement sheet_identity :
     IsCont ({∅, {0}, univ} : Set (Set (Fin 4))) {∅, univ} id := by
   constructor
   · intro h
-    Hint "Which open set of the target has a pre-image that is not open?"
+    Hint (strict := true) "Which open set of the target has a pre-image that is not open?"
+    Branch
+      have test := h ∅ (by simp)
+      Hint (strict := true) "The identity pulls this set back to itself, and it is open on both sides. Undo that `have` and test the extra open set in the target."
+    Branch
+      have test := h univ (by simp)
+      Hint (strict := true) "The identity pulls this set back to itself, and it is open on both sides. Undo that `have` and test the extra open set in the target."
     have h1 := h {0} (by simp)
     Hint "`{h1}` says that `\{0}` is `∅` or everything. Test with the points `0` and `1`."
     rcases h1 with h2 | h2

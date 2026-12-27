@@ -13,6 +13,9 @@ Statement one_minus : ConvergesTo (Ostd ℝ) (fun n : ℕ => 1 - 1 / ((n : ℝ) 
   rw [epsilon_N]
   intro ε hε
   Hint "How large must `N` be? Large enough for `1 / (N + 1) < {ε}`. That there is such an `N` is `exists_nat_one_div_lt {hε}`."
+  Branch
+    refine ⟨0, ?_⟩
+    Hint (strict := true) "At index one the error is still one half. That is too large for smaller tolerances. Retry `refine` with a cutoff that depends on the tolerance."
   obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
   refine ⟨N, ?_⟩
   intro n hn

@@ -18,6 +18,9 @@ Statement product_exists (x y U : V) (hx : x ⊆ U) (hy : y ⊆ U) :
   Hint "The first element `a` of the pair lies in `U`, the second element `\{a, b}` lies in `P(U)`. So the pair is a subset of `U ∪ P(U)`, and an element
   of the power set of that."
   Hint (hidden := true) "`obtain ⟨p, hp⟩ := comprehension (fun z => ∃ a b : V, a ∈ {x} ∧ b ∈ {y} ∧ z = OPair a b) (Power (BigUnion (Pair {U} (Power {U}))))`"
+  Branch
+    refine ⟨U, ?_⟩
+    Hint (strict := true) "The bound contains the coordinates. It need not contain the ordered pairs. Retry `refine`. What set contains both a coordinate and a pair of coordinates as elements?"
   obtain ⟨p, hp⟩ := comprehension (fun z => ∃ a b : V, a ∈ x ∧ b ∈ y ∧ z = OPair a b)
     (Power (BigUnion (Pair U (Power U))))
   refine ⟨p, ?_⟩

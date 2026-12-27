@@ -29,7 +29,10 @@ Statement keep_or_send (P : V → Prop) (w : V) :
     · Hint "`{h}` is the equation you need, the wrong way round. `h.symm` turns an equation `h` around."
       exact h.symm
     · exact absurd hx h
-  · refine ⟨w, Or.inr ⟨hx, rfl⟩, ?_⟩
+  · Branch
+      refine ⟨x, ?_, ?_⟩
+      Hint (strict := true) "The test failed. Keeping the input would require it to equal the fallback, which is not guaranteed. Retry `refine` and use the fallback."
+    refine ⟨w, Or.inr ⟨hx, rfl⟩, ?_⟩
     rintro y (⟨h, -⟩ | ⟨-, h⟩)
     · exact absurd h hx
     · exact h.symm

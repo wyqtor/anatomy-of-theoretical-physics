@@ -16,6 +16,9 @@ Statement outside_open {X : Type} [MetricSpace X] (p : X) (r : ℝ) : {x | r < d
   rw [mem_Ostd]
   intro q hq
   Hint "Same picture as for the ball, with `{q}` on the other side of the edge."
+  Branch
+    refine ⟨dist q p, ?_⟩
+    Hint (strict := true) "That radius can reach into the forbidden ball. Retry `refine`. Subtract the size of the ball from the distance to its centre."
   refine ⟨dist q p - r, sub_pos.2 hq, ?_⟩
   intro x hx
   Hint "Which triangle inequality gives a *lower* bound for `dist {x} {p}`?"

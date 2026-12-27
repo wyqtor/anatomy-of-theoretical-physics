@@ -14,6 +14,9 @@ open Schuller Schuller.Formula
 Statement propositional_logic_consistent : Consistent [] := by
   Hint "Which formula is the worst candidate for a theorem you can think of? Build it from `var 0`."
   Hint (hidden := true) "The notes take `q ∧ ¬ q`: `refine ⟨conj (var 0) (neg (var 0)), ?_⟩`."
+  Branch
+    refine ⟨impl (var 0) (var 0), ?_⟩
+    Hint (strict := true) "Self-implication is true in every row, so it has a proof. Retry `refine` with a formula that fails in at least one row."
   refine ⟨conj (var 0) (neg (var 0)), ?_⟩
   intro h
   Hint "If it had a proof, what would it have to be? You proved an equivalence about that: `rw [proves_iff_tautology] at {h}`."

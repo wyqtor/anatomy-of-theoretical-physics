@@ -9,6 +9,9 @@ Introduction "The notes say that `φ⁻¹` is *uniquely* defined by the two equa
 /-- If $\psi \circ \varphi = \mathrm{id}_A$ and $\varphi \circ \chi = \mathrm{id}_B$, then $\psi = \chi$. -/
 Statement inverse_unique {A B : Type} (φ : A → B) (ψ χ : B → A) (h : ψ ∘ φ = id) (k : φ ∘ χ = id) :
     ψ = χ := by
+  Branch
+    exfalso
+    Hint (strict := true) "A left inverse and a right inverse can coexist. Undo `exfalso`. Compare the two maps at one input and look at the result of applying all three maps in succession."
   funext b
   Hint "Compute `{ψ} ({φ} ({χ} {b}))` in two ways. An equation between maps gives an equation at every point:
   `have e1 : {ψ} ({φ} ({χ} {b})) = {χ} {b} := congrFun {h} ({χ} {b})`."

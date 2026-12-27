@@ -14,6 +14,9 @@ open Set
 /-- If $\mathcal O$ is a topology on $M$, then $\{U \mid \mathrm{preim}_q(U) \in \mathcal O\}$ is a topology on $M/\sim$. -/
 Statement quotient_isTopology {M Q : Type} (q : M → Q) (O : Set (Set M)) (hO : IsTopology O) :
     IsTopology (Schuller.quotientTop q O) := by
+  Branch
+    unfold Schuller.quotientTop
+    Hint (strict := true) "An open set in the quotient has an open pre-image in the source. You can keep this expansion, or Retry `unfold` for the shorter display. Unpack the four original topology axioms next."
   obtain ⟨h0, h1, h2, h3⟩ := hO
   Hint "The pre-images of `∅` and of everything are `∅` and `M`, by definition. So the first two goals are `{h0}` and `{h1}`."
   refine ⟨h0, h1, ?_, ?_⟩
@@ -21,6 +24,9 @@ Statement quotient_isTopology {M Q : Type} (q : M → Q) (O : Set (Set M)) (hO :
     exact h2 _ hU _ hV
   · intro C hC
     Hint "The family of the pre-images is `\{S | ∃ V ∈ {C}, S = {q} ⁻¹' V}`. Its union is open, by `{h3}`."
+    Branch
+      unfold Schuller.quotientTop
+      Hint (strict := true) "The union lives in the target. The union axiom you have lives in the source. Undo `unfold` to return to the shorter display, then use `{h3}` on the family of pre-images. What does `preim_union` say about its union?"
     have h := h3 {S | ∃ V ∈ C, S = q ⁻¹' V} (by
       rintro S ⟨V, hV, rfl⟩
       exact hC hV)

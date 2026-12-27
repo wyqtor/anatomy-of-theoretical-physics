@@ -17,6 +17,9 @@ Statement epsilon_N {X : Type} [MetricSpace X] (q : ℕ → X) (a : X) :
   · intro h ε hε
     Hint "Which open set says *closer than `{ε}` to `{a}`*?"
     Hint (hidden := true) "`exact {h} (Metric.ball {a} {ε}) (ball_open {a} {ε}) (Metric.mem_ball_self {hε})`"
+    Branch
+      refine ⟨0, ?_⟩
+      Hint (strict := true) "Convergence allows early terms to lie outside the ball. Undo `refine` and ask the convergence hypothesis for a cutoff for this particular ball."
     exact h (Metric.ball a ε) (ball_open a ε) (Metric.mem_ball_self hε)
   · intro h U hU ha
     Hint "Now `{U}` is an arbitrary open set around `{a}`. What does *open* give you?"

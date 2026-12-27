@@ -15,6 +15,10 @@ A shortcut for familiar moves is `rintro`. For example, `rintro (ha | hb)` intro
 Statement nand_or (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
   Hint "Use your inverter rule once for each input."
   Hint (hidden := true) "`rw [← nand_not {p}, ← nand_not {q}]`"
+  Branch
+    unfold Nand
+    Hint (strict := true) "That also expanded both inner gates. You can still prove this by hand. For the shorter route, use Retry on `unfold Nand` and rewrite the two inverters while the gates are still visible."
+    Hint (strict := true) (hidden := true) "`rw [← nand_not {p}, ← nand_not {q}]` before `unfold Nand`."
   rw [← nand_not p, ← nand_not q]
   Hint (hidden := true) "`unfold Nand`"
   unfold Nand

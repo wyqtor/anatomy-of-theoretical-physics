@@ -13,6 +13,9 @@ Statement preim_union {A B : Type} (φ : A → B) (C : Set (Set B)) :
   constructor
   · rintro ⟨V, hV, ha⟩
     Hint "Which member of the family on the right contains `{a}`?"
+    Branch
+      refine ⟨∅, ?_⟩
+      Hint (strict := true) "The set you supply must contain the point. The empty set never does. Undo `refine`. Which pre-image contains the point by the evidence you unpacked?"
     exact ⟨φ ⁻¹' V, ⟨V, hV, rfl⟩, ha⟩
   · Hint "`rintro ⟨S, ⟨V, hV, rfl⟩, ha⟩` unpacks everything, including where `S` came from."
     rintro ⟨S, ⟨V, hV, rfl⟩, ha⟩

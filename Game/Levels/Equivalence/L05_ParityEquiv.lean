@@ -17,6 +17,9 @@ Statement parity_equiv : Equivalence SameParity := by
     refine ⟨0, ?_⟩
     simp
   · rintro m n ⟨k, hk⟩
+    Branch
+      refine ⟨k, ?_⟩
+      Hint (strict := true) "Swapping the integers reverses their difference. Keeping the same witness only works when the difference vanishes. Retry `refine` and change its sign."
     refine ⟨-k, ?_⟩
     linarith
   · rintro m n p ⟨k, hk⟩ ⟨l, hl⟩

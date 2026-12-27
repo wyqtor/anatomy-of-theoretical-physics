@@ -16,6 +16,9 @@ variable {V : Type} [SchullerZF V]
 /-- If $m$ is a set and $P$ a predicate, then $\{z \in m \mid P(z)\}$ is a set. -/
 Statement comprehension (P : V → Prop) (m : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ (z ∈ m ∧ P z) := by
   Hint "The two cases of the notes: `by_cases h : ∃ w : V, w ∈ {m} ∧ {P} w`."
+  Branch
+    refine ⟨m, ?_⟩
+    Hint (strict := true) "Keeping the whole set would require every member to pass the test. Retry `refine`. Ask first whether even one member passes."
   by_cases h : ∃ w : V, w ∈ m ∧ P w
   · obtain ⟨w, hwm, hw⟩ := h
     Hint "Apply replacement to the relation of the last level. Its proof of being functional is `keep_or_send {P} {w}`."

@@ -16,6 +16,12 @@ Statement representatives {M : Type} {r : M → M → Prop} (h : Equivalence r) 
     ∃ R : Set M, ∀ m, ∃! x, x ∈ R ∧ x ∈ cls r m := by
   Hint "Start with the promise you want to collect: every class has an element.
   `have hne : ∀ c : Set {M}, (∃ m, c = cls {r} m) → ∃ x, x ∈ c := by` and the proof on the next lines, indented."
+  Branch
+    refine ⟨Set.univ, ?_⟩
+    Hint (strict := true) "Taking everyone loses uniqueness if a class has two members. Undo `refine`. Choose once per class, even if it has several names."
+  Branch
+    refine ⟨∅, ?_⟩
+    Hint (strict := true) "Taking nobody leaves every inhabited class without a representative. Undo `refine`. Choose once per class, even if it has several names."
   have hne : ∀ c : Set M, (∃ m, c = cls r m) → ∃ x, x ∈ c := by
     rintro c ⟨m, rfl⟩
     exact ⟨m, h.refl m⟩

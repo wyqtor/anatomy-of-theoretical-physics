@@ -16,6 +16,9 @@ Statement circle_relation : Equivalence SameAngle := by
     simp
   · rintro x y ⟨n, hn⟩
     Hint "Which integer takes you back? After `refine`, use `push_cast` to turn the integer into a real number, term by term."
+    Branch
+      refine ⟨n, ?_⟩
+      Hint (strict := true) "Exchanging the angles reverses the direction of every full turn. Retry `refine` and reverse the sign of the turn count."
     refine ⟨-n, ?_⟩
     push_cast
     linarith

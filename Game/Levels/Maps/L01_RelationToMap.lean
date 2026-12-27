@@ -12,6 +12,9 @@ Statement relation_to_map {A B : Type} (R : A → B → Prop) (h : ∀ a, ∃! b
     ∃ φ : A → B, ∀ a b, R a b ↔ φ a = b := by
   Hint "`{h}` promises a `b` for every `a`. `choose φ hφ hu using {h}` collects these promises into one function `φ`, with `hφ` saying that it
   works and `hu` saying that nothing else does."
+  Branch
+    exfalso
+    Hint (strict := true) "A unique output for each input is consistent. Equality on one type is an example. Undo `exfalso`. Use `choose` to collect the outputs and keep both parts of the uniqueness claim."
   choose φ hφ hu using h
   refine ⟨φ, ?_⟩
   intro a b

@@ -15,6 +15,9 @@ Statement from_epsilon_delta {X Y : Type} [MetricSpace X] [MetricSpace Y] (φ : 
   intro a ha
   Hint "`{φ} {a}` lies in the open set `{S}`. That gives you an `ε`. Then `{h}` gives you a `δ`."
   obtain ⟨ε, hε, hb⟩ := hS (φ a) ha
+  Branch
+    refine ⟨ε, hε, ?_⟩
+    Hint (strict := true) "That radius controls the output. It may be too big for the input. Retry `refine` after asking the hypothesis for an input radius at this tolerance."
   obtain ⟨δ, hδ, hd⟩ := h a ε hε
   refine ⟨δ, hδ, ?_⟩
   intro x hx

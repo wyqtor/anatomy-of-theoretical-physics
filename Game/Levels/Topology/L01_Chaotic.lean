@@ -27,6 +27,12 @@ Statement chaotic : IsTopology ({∅, univ} : Set (Set M)) := by
     rintro U (rfl | rfl) V (rfl | rfl) <;> simp
   · Hint "Schuller splits on whether `M ∈ C`. Do the same with `by_cases`."
     intro C hC
+    Branch
+      left
+      Hint (strict := true) "The family could contain the whole space, so its union may be nonempty. Undo `left` and test for the whole space first."
+    Branch
+      right
+      Hint (strict := true) "The family itself could be empty, with empty union. Undo `right` and ask whether the whole space occurs in the family."
     by_cases h : (univ : Set M) ∈ C
     · Hint "If `M ∈ C`, then `⋃₀ C` contains `M`. Which of the two allowed answers is it?"
       right

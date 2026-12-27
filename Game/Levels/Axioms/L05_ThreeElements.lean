@@ -16,6 +16,9 @@ Statement three_elements (a b c : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a �
   Hint "Plan as in the notes: `\{a, b, c} := ⋃ \{\{a, b}, \{c}}`. That takes the pair axiom three times and the union axiom once.
   `obtain ⟨p, hp⟩ := pair' {a} {b}` is the first step."
   obtain ⟨p, hp⟩ := pair' a b
+  Branch
+    refine ⟨p, ?_⟩
+    Hint (strict := true) "That pair contains the first two objects. The third could be different from both. Retry `refine` and build a singleton for the third object."
   obtain ⟨q, hq⟩ := pair' c c
   obtain ⟨r, hr⟩ := pair' p q
   Hint "Now the union of `{r}`."

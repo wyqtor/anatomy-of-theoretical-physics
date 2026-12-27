@@ -14,6 +14,9 @@ Statement discrete_converges {M : Type} (q : ℕ → M) (a : M) :
   constructor
   · intro h
     Hint "Use `{h}` for the smallest open set around `{a}`: `{h} \{{a}} trivial rfl`."
+    Branch
+      refine ⟨0, ?_⟩
+      Hint (strict := true) "A convergent sequence may start with a long run of other values. Undo `refine`. Let convergence supply the cutoff by testing the singleton of the limit."
     exact h {a} trivial rfl
   · rintro ⟨N, hN⟩ U hU ha
     refine ⟨N, ?_⟩

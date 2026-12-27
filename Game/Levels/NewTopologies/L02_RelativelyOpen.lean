@@ -13,6 +13,9 @@ open Schuller Set
 Statement relatively_open :
     {x : ↥(Icc (-1 : ℝ) 1) | (0 : ℝ) < x} ∈ induced (Icc (-1) 1) (Ostd ℝ) := by
   Hint "You need an open set of `ℝ` that cuts out exactly this piece of `[-1, 1]`. The notes have one."
+  Branch
+    refine ⟨Ioo 0 1, interval_open 0 1, ?_⟩
+    Hint (strict := true) "The point `1` belongs to the required set and is missing from this interval. Undo `refine`. The ambient interval can extend past the edge of the subtype."
   refine ⟨Ioo 0 2, interval_open 0 2, ?_⟩
   ext x
   constructor

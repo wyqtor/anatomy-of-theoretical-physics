@@ -16,6 +16,10 @@ open Schuller Set
 Statement chaotic_converges {M : Type} (q : ℕ → M) (a : M) :
     ConvergesTo ({∅, univ} : Set (Set M)) q a := by
   Hint "An open set `U`, a proof that it is in the list, a proof that `{a} ∈ U`: `rintro U (rfl | rfl) ha`."
+  Branch
+    intro U hU ha
+    exfalso
+    Hint (strict := true) "The whole space does contain the limit, so these assumptions can all hold. Undo `exfalso`. Split the open-set membership into the empty and whole cases."
   rintro U (rfl | rfl) ha
   · Hint "`{ha}` says that `{a}` is an element of the empty set."
     exact ha.elim

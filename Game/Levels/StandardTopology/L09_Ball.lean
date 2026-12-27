@@ -15,6 +15,9 @@ Statement ball_open {X : Type} [MetricSpace X] (p : X) (r : ℝ) : Metric.ball p
   rw [Metric.mem_ball] at hq
   Hint "Draw it: a disc around `{p}`, and a point `{q}` in it. How much room is left between `{q}` and the edge?"
   Hint (hidden := true) "`refine ⟨{r} - dist {q} {p}, by linarith, ?_⟩`"
+  Branch
+    refine ⟨r, ?_⟩
+    Hint (strict := true) "You moved the centre. Reusing the whole radius can take you past the boundary. Retry `refine` with only the distance left to spare."
   refine ⟨r - dist q p, by linarith, ?_⟩
   intro x hx
   rw [Metric.mem_ball]

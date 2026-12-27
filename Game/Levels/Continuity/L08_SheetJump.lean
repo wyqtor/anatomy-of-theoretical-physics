@@ -15,10 +15,13 @@ open Schuller Set
 Statement sheet_jump (f : ℝ → ℝ) (h1 : f 1 = 2) (h2 : ∀ x < 1, f x < 1) :
     ¬ IsCont (Ostd ℝ) (Ostd ℝ) f := by
   intro h
-  Hint "Find an open set of the target that contains `2`, but nothing below `1`. What does its pre-image look like at `1`?"
+  Hint (strict := true) "Find an open set of the target that contains `2`, but nothing below `1`. What does its pre-image look like at `1`?"
+  Branch
+    have test := h (Ioo 0 1) (interval_open 0 1)
+    Hint (strict := true) "This interval misses the value `2`, so its pre-image misses the jump point. Undo that `have` and choose an open interval containing `2` but no value below `1`."
   have h3 := h (Ioo 1 3) (interval_open 1 3)
   rw [mem_Ostd_real] at h3
-  Hint "`1` lies in the pre-image, because `f 1 = 2`."
+  Hint (strict := true) "`1` lies in the pre-image, because `f 1 = 2`."
   have h4 : 1 ∈ f ⁻¹' Ioo 1 3 := by
     rw [mem_preimage, h1]
     exact ⟨by norm_num, by norm_num⟩

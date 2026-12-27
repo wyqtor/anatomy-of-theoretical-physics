@@ -21,6 +21,9 @@ Statement choice_for_free (x : V) (hne : ∀ a : V, a ∈ x → ∃ b : V, b ∈
     ∃ s : V, ∀ a : V, a ∈ x → ∃! b : V, b ∈ a ∧ b ∈ s := by
   Hint "Pick one element from each `a ∈ {x}`. `{hne}` only says that each `a` *has* one.
   `choose c hc using {hne}` turns that into a function `c` that does the picking."
+  Branch
+    refine ⟨BigUnion x, ?_⟩
+    Hint (strict := true) "The union keeps every candidate, including two different elements of the same member. Retry `refine`. Choose one element per member before collecting them."
   choose c hc using hne
   Hint "The set `s` will be carved out of `BigUnion {x}` by comprehension. How do you say \"`z` is the pick of some `a`\" using `{c}`?"
   Hint (hidden := true) "`obtain ⟨s, hs⟩ := comprehension (fun z => ∃ a, ∃ h : a ∈ {x}, z = {c} a h) (BigUnion {x})`"

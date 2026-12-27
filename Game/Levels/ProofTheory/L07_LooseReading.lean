@@ -16,6 +16,9 @@ Statement loose_reading_explodes (q : Formula) : ∃ ls, IsLooseProof [] (ls ++ 
   Hint "Look for a proof with four lines. If you could smuggle in `p` and `¬ p`, the last line would be easy. The first line has to be
   an honest tautology."
   Hint (hidden := true) "The lines `p → p`, `p`, `¬ p`, `{q}` work, with `p = var 0`. Give the first three."
+  Branch
+    refine ⟨[], ?_⟩
+    Hint (strict := true) "Even the loose rule needs earlier lines. An arbitrary conclusion cannot be the first line. Retry `refine` and start the prefix with a tautology."
   refine ⟨[impl (var 0) (var 0), var 0, neg (var 0)], ?_⟩
   apply IsLooseProof.snoc
   · apply IsLooseProof.snoc (ls := [impl (var 0) (var 0), var 0])

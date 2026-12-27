@@ -12,6 +12,9 @@ open Schuller
 /-- $a \in [m] \Rightarrow [a] = [m]$. -/
 Statement class_eq {M : Type} {r : M → M → Prop} (h : Equivalence r) {a m : M} (ha : a ∈ cls r m) :
     cls r a = cls r m := by
+  Branch
+    exfalso
+    Hint (strict := true) "A point can belong to a class, for instance its own. Undo `exfalso`. Compare the classes one element at a time."
   ext x
   Hint "`rw [mem_cls] at *` replaces membership in a class by the relation, everywhere."
   rw [mem_cls] at *

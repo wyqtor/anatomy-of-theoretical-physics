@@ -11,6 +11,9 @@ that."
 Statement rat_trans {p q r s t u : ℤ} (hs : s ≠ 0) (h : p * s = q * r) (k : r * u = s * t) :
     p * u = q * t := by
   Hint "You cannot divide by `{s}`, but you can cancel it: `apply mul_left_cancel₀ {hs}` asks you to prove the equation multiplied by `{s}`."
+  Branch
+    exfalso
+    Hint (strict := true) "All six entries could be one. Retry `exfalso`. Which nonzero factor can you introduce on both sides to bring the two given equations into play?"
   apply mul_left_cancel₀ hs
   Hint "Now combine the hypotheses. `linear_combination a * {h} + b * {k}` checks that the goal is `a` times the first equation plus `b` times the second. Which factors `a`, `b`?"
   Hint (hidden := true) "Multiply `{h}` by `{u}` and `{k}` by `{q}`."

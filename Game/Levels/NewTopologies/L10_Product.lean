@@ -17,11 +17,17 @@ Statement product_isTopology {A B : Type} (OA : Set (Set A)) (OB : Set (Set B)) 
   · intro p hp
     exact hp.elim
   · intro p hp
+    Branch
+      refine ⟨∅, a0, ∅, b0, ?_⟩
+      Hint (strict := true) "Last level’s empty box misses this point. Undo `refine`. In the corrected definition the two sides must contain the two coordinates."
     exact ⟨univ, a1, univ, b1, ⟨trivial, trivial⟩, by simp⟩
   · rintro U hU V hV p ⟨hpU, hpV⟩
     Hint "Around `{p}`, you have a box in `{U}` and a box in `{V}`. Draw two overlapping boxes. What is their intersection?"
     obtain ⟨S, hS, T, hT, hp, h⟩ := hU p hpU
     obtain ⟨S', hS', T', hT', hp', h'⟩ := hV p hpV
+    Branch
+      refine ⟨S, hS, T, hT, hp, ?_⟩
+      Hint (strict := true) "The first box might stick out of the second open set. Retry `refine` and intersect the corresponding sides of both boxes."
     refine ⟨S ∩ S', a2 S hS S' hS', T ∩ T', b2 T hT T' hT', ⟨⟨hp.1, hp'.1⟩, ⟨hp.2, hp'.2⟩⟩, ?_⟩
     rintro x ⟨hx, hx'⟩
     exact ⟨h ⟨hx.1, hx'.1⟩, h' ⟨hx.2, hx'.2⟩⟩

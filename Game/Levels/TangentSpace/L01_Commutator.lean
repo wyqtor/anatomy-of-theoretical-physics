@@ -11,6 +11,12 @@ Statement commutator_isDerivation (D₁ D₂ : A →ₗ[K] A)
     (h₁ : IsDerivation D₁) (h₂ : IsDerivation D₂) :
     IsDerivation (D₁ ∘ₗ D₂ - D₂ ∘ₗ D₁) := by
   Hint "Unfold `IsDerivation` everywhere so you can rewrite with the Leibniz rules."
+  Branch
+    unfold IsDerivation
+    Hint (strict := true) "Only the goal has been expanded. To rewrite with both Leibniz rules, also unfold `IsDerivation` at `{h₁}` and `{h₂}`, or undo `unfold` and use `unfold IsDerivation at *`."
+  Branch
+    exfalso
+    Hint (strict := true) "Both maps could be zero derivations. There is no contradiction here. Undo `exfalso`. Expand the Leibniz rule in the goal and both hypotheses."
   unfold IsDerivation at *
   intro v w
   Hint "Expand: `simp only` with the Leibniz rules, `map_add`, and the distributive laws."

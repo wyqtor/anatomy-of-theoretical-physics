@@ -13,6 +13,12 @@ Statement nat_infinite : ∃ B : Set ℕ, B ≠ Set.univ ∧ ∃ φ : ℕ → �
     (∀ n, φ n ∈ B) ∧ Function.Injective φ ∧ ∀ b ∈ B, ∃ n, φ n = b := by
   Hint "Everybody moves up by one room. Which room becomes free?"
   Hint (hidden := true) "`refine ⟨\{n | n ≠ 0}, ?_, fun n => n + 1, ?_, ?_, ?_⟩`"
+  Branch
+    refine ⟨Set.univ, ?_⟩
+    Hint (strict := true) "That leaves no vacant room. You would need to prove that the whole set differs from itself. Undo `refine` and omit just the room skipped by the shift."
+  Branch
+    refine ⟨∅, ?_⟩
+    Hint (strict := true) "There is nowhere to send even the first guest. Undo `refine` and omit just the room skipped by the shift."
   refine ⟨{n | n ≠ 0}, ?_, fun n => n + 1, ?_, ?_, ?_⟩
   · intro h
     Hint "`0` lies in `Set.univ`, but not in your set. `have h0 : (0 : ℕ) ∈ Set.univ := trivial` is a start."

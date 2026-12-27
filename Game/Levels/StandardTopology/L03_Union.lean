@@ -13,6 +13,9 @@ Statement std_union {X : Type} [MetricSpace X] (C : Set (Set X)) (hC : C ⊆ Ost
   Hint "A point of the union lies in some member of `{C}`: `rintro p ⟨U, hUC, hpU⟩`."
   rintro p ⟨U, hUC, hpU⟩
   Hint "`{hC}` turns a member of `{C}` into an open set."
+  Branch
+    refine ⟨1, ?_⟩
+    Hint (strict := true) "An open set can be much narrower than that. Undo `refine` and borrow a radius from the member of the union containing this point."
   have hU := hC hUC
   rw [mem_Ostd] at hU
   obtain ⟨r, hr, h⟩ := hU p hpU

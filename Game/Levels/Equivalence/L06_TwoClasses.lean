@@ -16,6 +16,12 @@ Statement two_classes : (∀ m : ℤ, cls SameParity m = cls SameParity 0 ∨ cl
   constructor
   · intro m
     Hint "`rcases Int.even_or_odd' {m} with ⟨k, hk | hk⟩` splits into `{m} = 2 * k` and `{m} = 2 * k + 1`."
+    Branch
+      left
+      Hint (strict := true) "You chose a class for every integer, but 1 is odd. Undo `left` and split on parity first."
+    Branch
+      right
+      Hint (strict := true) "You chose a class for every integer, but 0 is even. Undo `right` and split on parity first."
     rcases Int.even_or_odd' m with ⟨k, hk | hk⟩
     · left
       Hint "To show that two classes are equal, it is enough that one element lies in the other class: `apply class_eq parity_equiv`."

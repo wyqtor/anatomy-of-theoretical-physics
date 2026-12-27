@@ -19,6 +19,12 @@ Statement one_set {M : Type} (A : Set M) : IsTopology ({∅, A, univ} : Set (Set
     rintro U (rfl | rfl | rfl) V (rfl | rfl | rfl) <;> simp
   · intro C hC
     Hint "Who decides what the union is? First ask for `M`, then for `A`."
+    Branch
+      left
+      Hint (strict := true) "The family could contain the whole space, so its union may be nonempty. Undo `left` and test for the whole space first."
+    Branch
+      right
+      Hint (strict := true) "The family itself could be empty, with empty union. Undo `right` and ask whether the whole space occurs in the family."
     by_cases h1 : (univ : Set M) ∈ C
     · right
       right

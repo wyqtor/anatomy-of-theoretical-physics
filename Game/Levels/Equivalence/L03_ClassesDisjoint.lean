@@ -11,6 +11,12 @@ open Schuller
 Statement classes_disjoint {M : Type} {r : M → M → Prop} (h : Equivalence r) (m n : M) :
     cls r m = cls r n ∨ cls r m ∩ cls r n = ∅ := by
   Hint "Is there a common element or not? That decides which side you prove."
+  Branch
+    left
+    Hint (strict := true) "Different classes are possible, as with equality on two distinct points. Retry `left`. First ask whether the classes share a point."
+  Branch
+    right
+    Hint (strict := true) "A class shares its representative with itself. The two representatives could coincide. Retry `right`. First ask whether the classes share a point."
   by_cases hz : ∃ z, z ∈ cls r m ∧ z ∈ cls r n
   · left
     obtain ⟨z, h1, h2⟩ := hz

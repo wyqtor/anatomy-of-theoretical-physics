@@ -12,6 +12,9 @@ open Schuller Schuller.Formula
 /-- From the axioms $s$ and $\neg s$, every proposition $q$ can be proven. -/
 Statement contradictory_axioms (s q : Formula) : Proves [s, neg s] q := by
   Hint "Give the two lines that come before `{q}`."
+  Branch
+    refine ⟨[], ?_⟩
+    Hint (strict := true) "There are no earlier lines to cite. Rule (M) cannot use an axiom until you put it on a line. Retry `refine` with both contradictory axioms in the prefix."
   refine ⟨[s, neg s], ?_⟩
   Hint "Build the proof from the back. `apply IsProof.snoc` splits off the last line and asks you to justify it."
   apply IsProof.snoc
@@ -25,6 +28,9 @@ Statement contradictory_axioms (s q : Formula) : Proves [s, neg s] q := by
     · left
       simp
   · Hint "The line `{q}` is reason (M). Which two earlier lines do you use?"
+    Branch
+      left
+      Hint (strict := true) "An arbitrary conclusion need not be either axiom. Retry `left`. Look for a reason that uses both earlier lines."
     right
     right
     refine ⟨s, neg s, ?_, ?_, ?_⟩

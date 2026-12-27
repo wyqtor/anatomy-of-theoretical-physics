@@ -13,6 +13,9 @@ open Set
 Statement coarsest_finest {M : Type} (O : Set (Set M)) (hO : IsTopology O) :
     {∅, univ} ⊆ O ∧ O ⊆ univ := by
   Hint "Which of the three axioms do you need? Take them out of `{hO}`."
+  Branch
+    exfalso
+    Hint (strict := true) "The chaotic and discrete examples show these axioms are consistent. Undo `exfalso`. Which two sets must every topology contain?"
   obtain ⟨h0, h1, h2, h3⟩ := hO
   constructor
   · rintro U (rfl | rfl)

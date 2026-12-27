@@ -18,6 +18,9 @@ Statement intersection (x : V) (hx : ∃ b : V, b ∈ x) :
     ∃ i : V, ∀ a : V, a ∈ i ↔ ∀ b : V, b ∈ x → a ∈ b := by
   Hint "Get the union first, then carve."
   obtain ⟨u, hu⟩ := union' x
+  Branch
+    refine ⟨u, ?_⟩
+    Hint (strict := true) "The union asks for membership in *some* member. You need *every* member. Undo `refine` and use the union as the set to filter."
   obtain ⟨i, hi⟩ := comprehension (fun a => ∀ b : V, b ∈ x → a ∈ b) u
   refine ⟨i, ?_⟩
   intro a

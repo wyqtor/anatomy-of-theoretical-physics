@@ -16,6 +16,12 @@ variable {V : Type} [SchullerZF V]
 Statement subset_pair (a b c : V) (h : c ⊆ Pair a b) :
     c = ∅ ∨ c = Single a ∨ c = Single b ∨ c = Pair a b := by
   Hint "Ask two questions: is `{a} ∈ {c}`? Is `{b} ∈ {c}`? Then there are four cases, one for each set."
+  Branch
+    left
+    Hint (strict := true) "A subset can contain the first element. Emptiness is too strong. Retry `left` and test membership first."
+  Branch
+    right
+    Hint (strict := true) "The empty subset is still possible. Retry `right` and ask whether each element belongs to the subset before choosing a case."
   by_cases ha : a ∈ c
   · by_cases hb : b ∈ c
     · Hint "Both are in, so `{c}` should be the pair. `right` three times gets you there, or in one step:

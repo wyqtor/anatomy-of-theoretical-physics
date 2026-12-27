@@ -14,5 +14,8 @@ Statement add_well_defined {a a' b b' : ℤ} (ha : SameParity a a') (hb : SamePa
   Hint "Name the two numbers hidden in `{ha}` and `{hb}`."
   obtain ⟨m, hm⟩ := ha
   obtain ⟨n, hn⟩ := hb
+  Branch
+    refine ⟨m, ?_⟩
+    Hint (strict := true) "That witness accounts for the first difference only. Retry `refine`. How do the two differences combine when you add the representatives?"
   refine ⟨m + n, ?_⟩
   linarith

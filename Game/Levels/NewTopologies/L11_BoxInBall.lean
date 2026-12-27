@@ -23,6 +23,9 @@ Statement box_in_ball (d : ℕ) : Ostd (Rd d) ⊆ productRd d := by
   have hq : 0 < r / (d + 1) := by positivity
   Hint "The side of the box in direction `i` is an interval around `{p} i`. How long may it be?"
   Hint (hidden := true) "`refine ⟨fun i => Ioo ({p} i - {r} / ({d} + 1)) ({p} i + {r} / ({d} + 1)), ?_, ?_⟩`"
+  Branch
+    refine ⟨fun _ => univ, ?_⟩
+    Hint (strict := true) "Unrestricted coordinates give the entire space. The open set may be a small ball. Undo `refine` and use the coordinate bound in `dist_lt_of_coord` to choose the intervals."
   refine ⟨fun i => Ioo (p i - r / (d + 1)) (p i + r / (d + 1)), ?_, ?_⟩
   · intro i
     exact ⟨interval_open _ _, ⟨by linarith, by linarith⟩⟩

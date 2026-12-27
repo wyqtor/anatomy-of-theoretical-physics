@@ -16,6 +16,9 @@ open Schuller Schuller.Formula
 Statement M_preserves_tautology {a b q : Formula} (ha : Tautology a) (hb : Tautology b)
     (h : Tautology (impl (conj a b) q)) : Tautology q := by
   Hint "To show that something holds in every row, take an arbitrary row `v`."
+  Branch
+    exfalso
+    Hint (strict := true) "The three formulas can all be true, for example when all three are the same tautology. Retry `exfalso`. To check a truth table, take one arbitrary row."
   intro v
   Hint "What does `{h}` say in this row? Record it: `have hv := {h} {v}`."
   have hv := h v

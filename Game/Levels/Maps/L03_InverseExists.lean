@@ -16,6 +16,9 @@ Statement inverse_exists {A B : Type} (φ : A → B) (hi : Function.Injective φ
   refine ⟨ψ, ?_, ?_⟩
   · funext a
     Hint "You know something about `{φ} ({ψ} b)`, but the goal has them the other way round. `apply {hi}` lets you compare images instead."
+    Branch
+      exfalso
+      Hint (strict := true) "A bijection can have a right inverse, for instance the identity. Retry `exfalso`. What does injectivity let you apply to both sides of the goal?"
     apply hi
     exact hψ (φ a)
   · funext b

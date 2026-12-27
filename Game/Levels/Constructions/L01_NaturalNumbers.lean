@@ -21,6 +21,9 @@ Statement naturals_exist : ∃ N : V, IsInductive N ∧ ∀ J : V, IsInductive J
   obtain ⟨I, hI⟩ := infinity' V
   Hint "Now throw out the extra elements. Which elements of `{I}` are *not* extra?"
   Hint (hidden := true) "Those that lie in every inductive set: `obtain ⟨N, hN⟩ := comprehension (fun n => ∀ J : V, IsInductive J → n ∈ J) {I}`."
+  Branch
+    refine ⟨I, hI, ?_⟩
+    Hint (strict := true) "Infinity gives an inductive set, with no promise of minimality. Retry `refine` and keep only elements forced to belong to every inductive set."
   obtain ⟨N, hN⟩ := comprehension (fun n => ∀ J : V, IsInductive J → n ∈ J) I
   Hint "`IsInductive {N}` has two parts, so there are three things to prove: `refine ⟨{N}, ⟨?_, ?_⟩, ?_⟩`."
   refine ⟨N, ⟨?_, ?_⟩, ?_⟩

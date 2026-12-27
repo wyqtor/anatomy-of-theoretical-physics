@@ -13,6 +13,9 @@ variable {M : Type}
 /-- If $\mathcal O$ is closed under arbitrary unions, then $\emptyset \in \mathcal O$. -/
 Statement empty_mem_of_sUnion (O : Set (Set M)) (h : ∀ C ⊆ O, ⋃₀ C ∈ O) : ∅ ∈ O := by
   Hint "Which family `C ⊆ O` has union `∅`, and is guaranteed to be a subfamily of `{O}`?"
+  Branch
+    exfalso
+    Hint (strict := true) "The discrete topology satisfies the union axiom. Retry `exfalso`. What family is a subfamily of every collection and has empty union?"
   have h0 := h ∅ (empty_subset O)
   Hint (hidden := true) "`sUnion_empty : ⋃₀ ∅ = ∅`."
   rw [sUnion_empty] at h0

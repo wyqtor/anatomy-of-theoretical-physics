@@ -20,6 +20,9 @@ Statement drop_tautology {t : Formula} (ht : Tautology t) {ax ls : List Formula}
     · Hint "The line was an axiom from the *longer* list. `rcases List.mem_cons.1 {hA} with h | h` asks whether it was `{t}` or one of the others."
       rcases List.mem_cons.1 hA with h | h
       · Hint "If the line is `{t}` itself, which other reason is available?"
+        Branch
+          left
+          Hint (strict := true) "The old proof could cite the removed axiom. Membership in the shorter list no longer follows. Retry `left` and use the fact that the removed formula is a tautology."
         right
         left
         rw [h]

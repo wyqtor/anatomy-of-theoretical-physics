@@ -21,6 +21,10 @@ Statement proves_iff_tautology (p : Formula) : Proves [] p ↔ Tautology p := by
     Hint "How long is the shortest proof of a tautology? Give the list of the lines that come *before* `{p}`."
     refine ⟨[], ?_⟩
     Hint "`IsProof.snoc` adds a line. It needs the proof so far, here `IsProof.nil`, and a reason: (A) is `Or.inl _`, (T) is `Or.inr (Or.inl _)`."
+    Branch
+      refine IsProof.snoc IsProof.nil ?_
+      left
+      Hint (strict := true) "There are no axioms in `[]`. Retry `left`. Which of the other reasons does `{h}` supply?"
     exact IsProof.snoc IsProof.nil (Or.inr (Or.inl h))
 
 NewDefinition Schuller.Proves Schuller.IsProof.snoc Schuller.IsProof.nil

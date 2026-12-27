@@ -19,6 +19,9 @@ Statement printed_product {A B : Type} (OA : Set (Set A)) (OB : Set (Set B)) (hA
     exact trivial
   · intro h p hp
     Hint "Nobody asks for `{p} ∈ S × T`. Which `S` and `T` always work?"
+    Branch
+      refine ⟨univ, hA.2.1, univ, hB.2.1, ?_⟩
+      Hint (strict := true) "The entire product need not fit inside this set. Undo `refine`. The printed definition forgot to require the box to contain the point. How small could the box be?"
     exact ⟨∅, hA.1, ∅, hB.1, by simp⟩
 
 Conclusion "The condition should be `p ∈ S × T` *and* `S × T ⊆ U`. Without the first part, you would get the discrete topology, on `ℝ × ℝ` as well."

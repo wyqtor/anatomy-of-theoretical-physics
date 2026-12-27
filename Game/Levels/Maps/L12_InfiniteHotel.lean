@@ -13,6 +13,9 @@ else alone."
 Statement infinite_hotel {A : Type} [Infinite A] :
     ∃ φ : A → A, Function.Injective φ ∧ ¬ Function.Surjective φ := by
   Hint "`have e := Infinite.natEmbedding A` is the sequence. That its elements are different is `e.injective`."
+  Branch
+    refine ⟨id, ?_⟩
+    Hint (strict := true) "The identity hits every room. That will defeat the last condition. Retry `refine` and shift the guests in an embedded copy of the natural numbers."
   have e := Infinite.natEmbedding A
   have he := e.injective
   Hint "Say what `φ a` should be as a condition on `b`, and show that such a `b` always exists. In the first case `a` is one of the `{e} n`, in the second it is

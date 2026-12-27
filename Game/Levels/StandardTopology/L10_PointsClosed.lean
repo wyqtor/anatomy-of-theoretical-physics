@@ -13,6 +13,9 @@ Statement points_closed {X : Type} [MetricSpace X] (a : X) : {a}ᶜ ∈ Ostd X :
   rw [mem_Ostd]
   intro p hp
   Hint "`{hp}` says `{p} ≠ {a}`. Different points have a positive distance: `dist_pos.2 {hp}`."
+  Branch
+    refine ⟨1, ?_⟩
+    Hint (strict := true) "The excluded point may be less than one unit away. Undo `refine`. How far away is the one point you must miss?"
   refine ⟨dist p a, dist_pos.2 hp, ?_⟩
   Hint "Suppose `x` is closer to `{p}` than `{a}` is. Could `x` be `{a}`? Assume so: `rintro x hx rfl`."
   rintro x hx rfl

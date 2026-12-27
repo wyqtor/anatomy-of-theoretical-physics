@@ -11,7 +11,11 @@ You can work backwards as before, or name an intermediate result. For instance, 
 /-- $(p \Rightarrow q) \Rightarrow (q \Rightarrow r) \Rightarrow p \Rightarrow r$. -/
 Statement logic_compose (p q r : Prop) : (p → q) → (q → r) → p → r := by
   Hint (hidden := true) "`intro f g hp`"
-  intro f g hp
+  intro f
+  Hint "You have the detector rule. Take the next rule with `intro g`."
+  intro g
+  Hint "Both rules are ready. What starts the chain? Use `intro hp`."
+  intro hp
   Hint (strict := true) "Which rule can give you the final result?"
   Hint (strict := true) (hidden := true) "Work backwards with `apply {g}`, or forwards with `have hq := {f} {hp}`."
   Branch

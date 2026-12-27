@@ -17,6 +17,9 @@ Statement every_line_tautology {ls : List Formula} (h : IsProof [] ls) :
     ∀ q ∈ ls, Tautology q := by
   Hint "The notes say *hence the proof sequence consists entirely of tautologies*. That *hence* is an induction on the proof:
   `induction {h}`."
+  Branch
+    intro q' hq'
+    Hint (strict := true) "You fixed a line before getting an induction hypothesis. For rule (M) you will need it for two *other* lines. Retry the introductions and induct on the proof first."
   induction h
   · Hint "The empty proof has no lines at all. `simp` sees that."
     simp

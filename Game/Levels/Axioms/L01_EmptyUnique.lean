@@ -23,6 +23,9 @@ Statement empty_unique : ∃! e : V, ∀ y : V, y ∉ e := by
   Hint "Take an arbitrary *other* empty set."
   intro e' he'
   Hint "Which axiom lets you conclude that two sets are equal?"
+  Branch
+    exfalso
+    Hint (strict := true) "Two names for empty sets are perfectly compatible. Retry `exfalso`. Compare membership of an arbitrary element in both sets."
   apply ext'
   Hint "For each `z`, both sides of the `↔` are false. What follows from a false assumption?"
   Hint (hidden := true) "`absurd h ({he'} z)` turns the contradiction between `h : z ∈ {e'}` and `{he'}` into anything."

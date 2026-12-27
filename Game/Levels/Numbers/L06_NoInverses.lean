@@ -11,6 +11,9 @@ open Schuller Schuller.NN
 /-- If $m + n = 0$ in $\mathbb N$, then $m = 0$. -/
 Statement no_inverses (m n : NN) (h : m + n = zero) : m = zero := by
   Hint "Is `{n}` zero or a successor? `rcases {n} with _ | k`."
+  Branch
+    exfalso
+    Hint (strict := true) "Both numbers could be zero. Undo `exfalso`. Only the successor case of the second summand leads to a contradiction."
   rcases n with _ | k
   · exact h
   · Hint "Move the successor to the outside, and then recall that a successor is never zero: `NN.S_ne_zero`."

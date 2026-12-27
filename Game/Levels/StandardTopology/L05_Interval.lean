@@ -18,6 +18,12 @@ Statement interval_open (a b : ℝ) : Ioo a b ∈ Ostd ℝ := by
   rintro p ⟨h1, h2⟩
   Hint "Draw the line with `{a}`, `{p}` and `{b}` on it. How far can you go from `{p}` in both directions?"
   Hint (hidden := true) "`refine ⟨min ({p} - {a}) ({b} - {p}), lt_min (by linarith) (by linarith), ?_⟩`"
+  Branch
+    refine ⟨p - a, by linarith, ?_⟩
+    Hint (strict := true) "What if the right endpoint is closer? Retry `refine` with a radius that cannot cross either endpoint."
+  Branch
+    refine ⟨b - p, by linarith, ?_⟩
+    Hint (strict := true) "What if the left endpoint is closer? Retry `refine` with a radius that cannot cross either endpoint."
   refine ⟨min (p - a) (b - p), lt_min (by linarith) (by linarith), ?_⟩
   rintro x ⟨h3, h4⟩
   Hint "`linarith` needs to be told what `min` has to do with it: `min_le_left` and `min_le_right`."

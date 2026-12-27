@@ -23,6 +23,9 @@ Statement induced_isTopology (O : Set (Set M)) (hO : IsTopology O) (N : Set M) :
   · intro C hC
     Hint "The notes pick one `U_α` for each `α`. That is a *choice*, one per member of `{C}`.
     Can you avoid choosing? Take *every* open `U` whose restriction lies in `{C}`."
+    Branch
+      refine ⟨univ, h1, ?_⟩
+      Hint (strict := true) "The whole space restricts to the whole subtype, but the union might cover only part of it. Undo `refine` and collect just the opens whose restrictions belong to the family."
     refine ⟨⋃₀ {U | U ∈ O ∧ Subtype.val ⁻¹' U ∈ C}, h3 _ (fun U hU => hU.1), ?_⟩
     ext x
     simp only [mem_sUnion, mem_preimage, mem_ofPred_eq]

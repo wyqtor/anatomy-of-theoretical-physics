@@ -16,6 +16,9 @@ Statement to_epsilon_delta {X Y : Type} [MetricSpace X] [MetricSpace Y] (φ : X 
     ∀ a, ∀ ε > 0, ∃ δ > 0, ∀ x, dist x a < δ → dist (φ x) (φ a) < ε := by
   intro a ε hε
   Hint "Feed `{h}` an open set. Which open set of the target describes *closer than `{ε}` to `{φ} {a}`*?"
+  Branch
+    refine ⟨ε, hε, ?_⟩
+    Hint (strict := true) "A continuous map can double distances. Setting `δ = ε` asks too much. Undo `refine` and get the input radius from the pre-image of the output ball."
   have h1 := h (Metric.ball (φ a) ε) (ball_open (φ a) ε)
   Hint "Now `{h1}` says that a pre-image is open. Say this with radii."
   rw [mem_Ostd] at h1

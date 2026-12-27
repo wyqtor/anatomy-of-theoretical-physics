@@ -17,6 +17,9 @@ Statement circle_nearby (r : ℝ) (hr : 0 < r) :
     ∃ x ∈ UnitCircle, dist x (pt 1 0) < r ∧ x ≠ pt 1 0 := by
   Hint "The square of the distance is `4s² / (1 + s²)`, so `s = {r} / 2` is small enough. To keep the formulas readable:
   `obtain ⟨s, hs, hsr⟩ : ∃ s, 0 < s ∧ 2 * s = {r} := ⟨{r} / 2, by linarith, by linarith⟩`"
+  Branch
+    refine ⟨pt 1 0, ?_⟩
+    Hint (strict := true) "The centre has distance zero, but the last condition says the point must differ from itself. Retry `refine` using a positive parameter to move a little way around the circle."
   obtain ⟨s, hs, hsr⟩ : ∃ s, 0 < s ∧ 2 * s = r := ⟨r / 2, by linarith, by linarith⟩
   refine ⟨pt ((1 - s ^ 2) / (1 + s ^ 2)) (2 * s / (1 + s ^ 2)), ?_, ?_, ?_⟩
   · Hint "State the equation in plain numbers. `field_simp` clears the denominators, `ring` compares both sides."

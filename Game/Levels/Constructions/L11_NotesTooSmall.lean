@@ -18,6 +18,9 @@ Statement notes_container_too_small : ∃ x y a b : V, a ∈ x ∧ b ∈ y ∧
     OPair a b ∉ Power (Power (BigUnion (Pair x y))) := by
   Hint "You need an `a` with an element that is not in `⋃ \{x, y}`. Try `a = b = \{∅}` and `x = y = \{a}`."
   Hint (hidden := true) "`refine ⟨Single (Single ∅), Single (Single ∅), Single ∅, Single ∅, mem_Single.2 rfl, mem_Single.2 rfl, ?_⟩`"
+  Branch
+    refine ⟨∅, ?_⟩
+    Hint (strict := true) "An empty first set leaves you no first coordinate. Retry `refine` with a singleton. Give its element a member that can escape the proposed bound."
   refine ⟨Single (Single ∅), Single (Single ∅), Single ∅, Single ∅,
     mem_Single.2 rfl, mem_Single.2 rfl, ?_⟩
   intro h
