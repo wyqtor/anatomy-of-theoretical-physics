@@ -218,10 +218,16 @@ elab "checkLabHint " idx:num snippet:str " after " seq:tacticSeq : tactic => do
   let before ← saveState
   evalTactic seq
   let hints ← GameServer.findHints (← getMainGoal) level
-  before.restore
   let visible := (hints.filter (fun h => !h.hidden)).map (fun h => h.text)
   unless visible.size == 1 && visible.any (fun s => s.contains snippet.getString) do
+    let target ← instantiateMVars (← (← getMainGoal).getType)
+    logInfo m!"Player goal: {repr target}"
+    for hint in level.hints do
+      if hint.rawText.contains snippet.getString then
+        GameServer.openAbstractCtxResult hint.goal fun _ pattern => do
+          logInfo m!"Hint goal: {repr (← instantiateMVars pattern)}"
     throwError "unexpected visible hints at level {idx.getNat}: {visible.toList}"
+  before.restore
 
 example (p q : Prop) (h : p ∨ q) : q ∨ p := by
   checkLabHint 7 "before learning" after left
@@ -251,7 +257,31 @@ example : ∃ y : ℝ, ∀ x : ℝ, x + y = x := by
   intro x
   simp
 
-example (x : ℝ) : ∃ y : ℝ, x + y = 0 := by
-  checkLabHint 27 "Zero preserves" after refine ⟨0, ?_⟩
-  refine ⟨-x, ?_⟩
-  simp
+-- Preserve the actual binders, connective and goal order of the level.
+example : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ, ∀ x : ℝ, x + y = 0 := by
+  constructor
+  · intro x
+    checkLabHint 27 "Zero preserves" after refine ⟨0, ?_⟩
+    refine ⟨-x, ?_⟩
+    simp
+  · rintro ⟨y, hy⟩
+    have h0 := hy 0
+    checkLabHint 27 "incompatible demands" after have h1 := hy 1
+    have h1 := hy 1
+    linarith
+
+example (p q : Prop) : q → p ∨ q := by
+  intro evidence
+  checkLabHint 6 "Use Retry" after left
+  right
+  exact evidence
+
+example (p q : Prop) (h : p ∧ ¬p) : q := by
+  checkLabHint 8 "still packed" after exfalso
+  exact absurd h.1 h.2
+
+example {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ x, P x y) : ∀ x, ∃ y, P x y := by
+  checkLabHint 25 "master key" after intro door
+  intro door
+  obtain ⟨key, works⟩ := h
+  exact ⟨key, works door⟩
