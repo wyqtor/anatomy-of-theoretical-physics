@@ -4,19 +4,21 @@ World "Logic"
 Level 1
 Title "A first tautology"
 
-Introduction "A *tautology* is a proposition that is true in every row of its truth table. The table for `p → p`
-has two rows, and both say `T`.
+Introduction "Imagine a detector that may or may not have fired. If it fired, then it fired. You can prove that without seeing a single reading.
 
-Lean does not fill in tables. It asks you for an argument: *assume* what stands left of the arrow, then
-produce what stands right of it. The tactic `intro h` does the assuming, and `exact h` hands in the answer."
+`p : Prop` names a proposition. An assumption `h : p` gives you evidence for it. The goal after `⊢` says what evidence you owe.
 
-/-- $p \Rightarrow p$ is a tautology. -/
+For a goal `p → p`, type `intro h` and press Enter. Watch which part moves to Assumptions."
+
+/-- $p \Rightarrow p$ holds in both rows of its truth table. -/
 Statement tautology_id (p : Prop) : p → p := by
-  Hint "The goal is an implication. Assume its left side and give the assumption a name: `intro h`."
+  Hint "You can pick any fresh name for the assumption. Try `intro h`."
   intro h
-  Hint "`{h}` is a proof of `{p}`, and a proof of `{p}` is what is asked for. Hand it in with `exact {h}`."
+  Hint "The goal is now `{p}`. You already have a proof named `{h}`. Submit it with `exact {h}`."
   exact h
 
-Conclusion "Two steps: assume, conclude. Every proof of an implication starts like this."
+Conclusion "The whole implication is true even in the row where `p` is false. That makes it a *tautology*. You never had to prove that the detector actually fired.
+
+In Lean a proposition is a type, and its proofs are values of that type. This is the starting point of the Curry–Howard correspondence."
 
 NewTactic intro exact

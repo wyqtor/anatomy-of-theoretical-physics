@@ -5,19 +5,47 @@ import Game.Defs
 
 /-! ### Logic -/
 
-/-- $p \Rightarrow p$ is a tautology.
+/-- $p \Rightarrow p$ holds in both rows of its truth table.
 
 ```
 tautology_id (p : Prop) : p → p
 ``` -/
 TheoremDoc tautology_id as "tautology_id" in "Logic"
 
-/-- $(p \wedge (p \Rightarrow q)) \Rightarrow q$.
+/-- $p \Rightarrow (q \Rightarrow p)$.
 
 ```
-modus_ponens (p q : Prop) (h : p ∧ (p → q)) : q
+logic_keep_first (p q : Prop) : p → q → p
+``` -/
+TheoremDoc logic_keep_first as "logic_keep_first" in "Logic"
+
+/-- $p \wedge q \Rightarrow q$.
+
+```
+logic_take_second (p q : Prop) : p ∧ q → q
+``` -/
+TheoremDoc logic_take_second as "logic_take_second" in "Logic"
+
+/-- $(p \wedge (p \Rightarrow q)) \Rightarrow q$ (modus ponens).
+
+```
+modus_ponens (p q : Prop) : (p ∧ (p → q)) → q
 ``` -/
 TheoremDoc modus_ponens as "modus_ponens" in "Logic"
+
+/-- $(p \Rightarrow q) \Rightarrow (q \Rightarrow r) \Rightarrow p \Rightarrow r$.
+
+```
+logic_compose (p q r : Prop) : (p → q) → (q → r) → p → r
+``` -/
+TheoremDoc logic_compose as "logic_compose" in "Logic"
+
+/-- $q \Rightarrow (p \vee q)$.
+
+```
+logic_offer_right (p q : Prop) : q → p ∨ q
+``` -/
+TheoremDoc logic_offer_right as "logic_offer_right" in "Logic"
 
 /-- $(p \vee q) \Rightarrow (q \vee p)$.
 
@@ -26,97 +54,172 @@ or_swap (p q : Prop) (h : p ∨ q) : q ∨ p
 ``` -/
 TheoremDoc or_swap as "or_swap" in "Logic"
 
-/-- $(p \wedge \neg p) \Rightarrow q$.
+/-- $(p \wedge \neg p) \Rightarrow q$ for arbitrary $q$.
 
 ```
-ex_falso (p q : Prop) (h : p ∧ ¬p) : q
+ex_falso (p q : Prop) (h : p ∧ ¬ p) : q
 ``` -/
 TheoremDoc ex_falso as "ex_falso" in "Logic"
+
+/-- $((p \vee q) \wedge \neg p) \Rightarrow q$ (disjunctive syllogism).
+
+```
+logic_eliminate (p q : Prop) : ((p ∨ q) ∧ ¬ p) → q
+``` -/
+TheoremDoc logic_eliminate as "logic_eliminate" in "Logic"
+
+/-- $(p \wedge q) \Rightarrow (q \wedge p)$.
+
+```
+logic_and_swap (p q : Prop) : p ∧ q → q ∧ p
+``` -/
+TheoremDoc logic_and_swap as "logic_and_swap" in "Logic"
+
+/-- $(p \Rightarrow q) \Rightarrow (\neg q \Rightarrow \neg p)$.
+
+```
+logic_contra_forward (p q : Prop) (f : p → q) : ¬ q → ¬ p
+``` -/
+TheoremDoc logic_contra_forward as "logic_contra_forward" in "Logic"
+
+/-- $\neg\neg p \Rightarrow p$ by classical contradiction.
+
+```
+logic_double_neg (p : Prop) (h : ¬ ¬ p) : p
+``` -/
+TheoremDoc logic_double_neg as "logic_double_neg" in "Logic"
 
 /-- $(p \Rightarrow q) \Leftrightarrow (\neg q \Rightarrow \neg p)$.
 
 ```
-contrapositive (p q : Prop) : p → q ↔ ¬q → ¬p
+contrapositive (p q : Prop) : (p → q) ↔ (¬ q → ¬ p)
 ``` -/
 TheoremDoc contrapositive as "contrapositive" in "Logic"
 
 /-- $\neg p \Leftrightarrow (p \uparrow p)$.
 
 ```
-nand_not (p : Prop) : ¬p ↔ Nand p p
+nand_not (p : Prop) : ¬ p ↔ Nand p p
 ``` -/
 TheoremDoc nand_not as "nand_not" in "Logic"
 
 /-- $p \wedge q \Leftrightarrow (p \uparrow q) \uparrow (p \uparrow q)$.
 
 ```
-nand_and (p q : Prop) : p ∧ q ↔ Nand (Nand p q) (Nand p q)
+nand_and (p q : Prop) : (p ∧ q) ↔ Nand (Nand p q) (Nand p q)
 ``` -/
 TheoremDoc nand_and as "nand_and" in "Logic"
+
+/-- Given $p \Rightarrow r$ and $\neg p \Rightarrow r$, prove $r$ by cases.
+
+```
+logic_switch (p r : Prop) (onCase : p → r) (offCase : ¬ p → r) : r
+``` -/
+TheoremDoc logic_switch as "logic_switch" in "Logic"
 
 /-- $p \vee q \Leftrightarrow (p \uparrow p) \uparrow (q \uparrow q)$.
 
 ```
-nand_or (p q : Prop) : p ∨ q ↔ Nand (Nand p p) (Nand q q)
+nand_or (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q)
 ``` -/
 TheoremDoc nand_or as "nand_or" in "Logic"
 
 /-- $(p \Rightarrow q) \Leftrightarrow p \uparrow (q \uparrow q)$.
 
 ```
-nand_imp (p q : Prop) : p → q ↔ Nand p (Nand q q)
+nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q)
 ``` -/
 TheoremDoc nand_imp as "nand_imp" in "Logic"
 
-/-- There are 4 unary and 16 binary logical operators.
+/-- There are four unary and sixteen binary Boolean operators.
 
 ```
-count_operators : Fintype.card (Bool → Bool) = 4 ∧ Fintype.card (Bool → Bool → Bool) = 16
+count_operators :
+    Fintype.card (Bool → Bool) = 4 ∧ Fintype.card (Bool → Bool → Bool) = 16
 ``` -/
 TheoremDoc count_operators as "count_operators" in "Logic"
 
-/-- $(\exists x : P(x)) \Leftrightarrow \neg(\forall x : \neg P(x))$.
+/-- If every $x$ satisfies $P$ and $P(x)$ always implies $Q(x)$, every $x$ satisfies $Q$.
 
 ```
-exists_def {X : Type} (P : X → Prop) : (∃ x, P x) ↔ ¬∀ (x : X), ¬P x
+logic_every {X : Type} (P Q : X → Prop) (h : ∀ x, P x) (step : ∀ x, P x → Q x) : ∀ x, Q x
+``` -/
+TheoremDoc logic_every as "logic_every" in "Logic"
+
+/-- $\forall x,\ \exists y,\ x = y$.
+
+```
+logic_echo (X : Type) : ∀ x : X, ∃ y : X, x = y
+``` -/
+TheoremDoc logic_echo as "logic_echo" in "Logic"
+
+/-- $(\exists x,\ P(x)) \Rightarrow (\exists x,\ Q(x))$ given $\forall x,\ P(x) \Rightarrow Q(x)$.
+
+```
+logic_carry {X : Type} (P Q : X → Prop) (step : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x
+``` -/
+TheoremDoc logic_carry as "logic_carry" in "Logic"
+
+/-- $(\exists x,\ P(x)) \Leftrightarrow \neg(\forall x,\ \neg P(x))$.
+
+```
+exists_def {X : Type} (P : X → Prop) : (∃ x, P x) ↔ ¬ ∀ x, ¬ P x
 ``` -/
 TheoremDoc exists_def as "exists_def" in "Logic"
 
-/-- $(\forall x : P(x)) \Leftrightarrow \neg(\exists x : \neg P(x))$.
+/-- $(\forall x,\ P(x)) \Leftrightarrow \neg(\exists x,\ \neg P(x))$.
 
 ```
-forall_iff_not_exists {X : Type} (P : X → Prop) : (∀ (x : X), P x) ↔ ¬∃ x, ¬P x
+forall_iff_not_exists {X : Type} (P : X → Prop) : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x
 ``` -/
 TheoremDoc forall_iff_not_exists as "forall_iff_not_exists" in "Logic"
 
-/-- $(\exists y : \forall x : P(x,y)) \Rightarrow (\forall x : \exists y : P(x,y))$.
+/-- $(\exists y,\ \forall x,\ P(x,y)) \Rightarrow (\forall x,\ \exists y,\ P(x,y))$.
 
 ```
-exists_forall_swap {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ (x : X), P x y) (x : X) : ∃ y, P x y
+exists_forall_swap {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ x, P x y) :
+    ∀ x, ∃ y, P x y
 ``` -/
 TheoremDoc exists_forall_swap as "exists_forall_swap" in "Logic"
+
+/-- $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ x + y = x$.
+
+```
+logic_fixed_addend : ∃ y : ℝ, ∀ x : ℝ, x + y = x
+``` -/
+TheoremDoc logic_fixed_addend as "logic_fixed_addend" in "Logic"
 
 /-- Every real number has an additive inverse, but no real number is an inverse of all of them.
 
 ```
-swap_fails : (∀ (x : ℝ), ∃ y, x + y = 0) ∧ ¬∃ y, ∀ (x : ℝ), x + y = 0
+swap_fails : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ, ∀ x : ℝ, x + y = 0
 ``` -/
 TheoremDoc swap_fails as "swap_fails" in "Logic"
 
-/-- $(\exists x : P(x)) \wedge (\forall y\, \forall z : P(y) \wedge P(z) \Rightarrow y = z)$ is equivalent to $\exists x : \forall y : P(y) \Leftrightarrow x = y$.
+/-- $(\exists x,\ P(x)) \wedge (\forall y\, z,\ P(y) \wedge P(z) \Rightarrow y=z)$ is equivalent to $\exists x,\ \forall y,\ P(y) \Leftrightarrow x=y$.
 
 ```
 exists_unique_iff {X : Type} (P : X → Prop) :
-  ((∃ x, P x) ∧ ∀ (y z : X), P y ∧ P z → y = z) ↔ ∃ x, ∀ (y : X), P y ↔ x = y
+    ((∃ x, P x) ∧ ∀ y z, P y ∧ P z → y = z) ↔ ∃ x, ∀ y, P y ↔ x = y
 ``` -/
 TheoremDoc exists_unique_iff as "exists_unique_iff" in "Logic"
 
-/-- If $\forall x\, \exists y : P(x,y)$, there is a map $f$ with $\forall x : P(x, f(x))$.
+/-- If $\forall x,\ \exists y,\ P(x,y)$, there is a function $f$ with $\forall x,\ P(x,f(x))$.
 
 ```
-collecting {X Y : Type} (P : X → Y → Prop) (h : ∀ (x : X), ∃ y, P x y) : ∃ f, ∀ (x : X), P x (f x)
+collecting {X Y : Type} (P : X → Y → Prop) (h : ∀ x, ∃ y, P x y) :
+    ∃ f : X → Y, ∀ x, P x (f x)
 ``` -/
 TheoremDoc collecting as "collecting" in "Logic"
+
+/-- If $\forall x,\ \exists y,\ T(x,y) \vee S(x,y)$ and $\forall x\,y,\ \neg T(x,y)$, then $\exists f,\ \forall x,\ S(x,f(x))$.
+
+```
+logic_detector_array {X Y : Type} (T S : X → Y → Prop)
+    (channels : ∀ x, ∃ y, T x y ∨ S x y) (off : ∀ x y, ¬ T x y) :
+    ∃ f : X → Y, ∀ x, S x (f x)
+``` -/
+TheoremDoc logic_detector_array as "logic_detector_array" in "Logic"
 
 
 /-! ### ProofTheory -/

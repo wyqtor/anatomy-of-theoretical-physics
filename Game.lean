@@ -12,17 +12,16 @@ import Game.Levels.Convergence
 import Game.Levels.Continuity
 import Game.Levels.TangentSpace
 
-Title "Geometric Anatomy: the Game"
+Title "Geometric Anatomy · Logic Lab"
 Introduction "
-Frederic Schuller's *Lectures on the Geometric Anatomy of Theoretical Physics*, as a game. Every level is a statement from the notes, and you
-prove it. Lean checks each step.
+Frederic Schuller's *Lectures on the Geometric Anatomy of Theoretical Physics*, as a game. Prove statements from the lectures and practise the steps behind them. Lean checks each move.
 
 Lectures 1 to 4 are complete: every statement that the notes prove, most of those that they leave to you (*it is easy to check*), and the topology sheet. After that comes a
 glimpse of Lecture 9.
 
-**If you have never used Lean**, start with the world *Lecture 1: logic*. It introduces the commands one at a time.
+**If you have never used Lean**, start with *Lecture 1 · Logic Lab*. Its 30 levels include three boss proofs that use only tools you already have.
 
-**If you are stuck**, there is usually a hint, and often a second one that you have to click on. The second one gives the exact command.
+**If you are stuck**, there is usually a hint, and often a second one that you have to click on. Open it for a concrete next step.
 
 **Where the notes are wrong**, there is a level about it. You will find out for yourself.
 "
@@ -44,7 +43,7 @@ Dependency Maps → Topology → StandardTopology → NewTopologies
 Dependency StandardTopology → Convergence → Continuity → TangentSpace
 
 Languages "en"
-CaptionShort "Schuller's GAoTP in Lean"
+CaptionShort "Geometric Anatomy · Logic Lab"
 CaptionLong "Schuller's Geometric Anatomy of Theoretical Physics, Lectures 1 to 4, one proof at a time."
 CoverImage "images/cover.png"
 

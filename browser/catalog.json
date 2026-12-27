@@ -4,10 +4,10 @@
  "games": [
   {
    "owner": "wyqtor",
-   "game": "anatomy-of-theoretical-physics",
+   "game": "anatomy-of-theoretical-physics-lab",
    "listed": true,
    "snapshot": "schuller",
-   "src": "games-src/anatomy-of-theoretical-physics",
+   "src": "games-src/anatomy-of-theoretical-physics-lab",
    "source": null,
    "leanOptions": ["linter.all=false", "pp.showLetValues=true", "tactic.hygienic=false"],
    "runnerOptions": ["linter.tacticAnalysis.introMerge=false"],

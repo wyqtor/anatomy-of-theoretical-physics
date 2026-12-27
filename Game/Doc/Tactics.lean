@@ -8,7 +8,9 @@ TacticDoc exact
 /-- `intro x` for a goal `∀ x, …`, and `intro h` for a goal `P → Q` or `¬ P`. You get to assume what
 stands on the left, and the goal is what stands on the right. -/
 TacticDoc intro
-/-- `obtain ⟨x, hx⟩ := h` takes a hypothesis `h : ∃ x, P x` or `h : P ∧ Q` apart. -/
+/-- `obtain ⟨hp, hq⟩ := h` splits `h : P ∧ Q` into both proofs.
+For `h : ∃ x, P x`, `obtain ⟨x, hx⟩ := h` gives the witness `x` and the proof `hx : P x`.
+Type `\<` and `\>` for the brackets or copy `⟨⟩`. -/
 TacticDoc obtain
 /-- `intro` and `obtain` in one step: `rintro ⟨x, hx⟩`. The pattern `(h1 | h2)` splits an *or*, and the
 pattern `rfl` uses an equation right away to replace one side by the other. -/
@@ -30,9 +32,9 @@ TacticDoc simp
 /-- `have h : P := proof` adds an intermediate fact. With `:= by` you prove it on the following lines, indented.
 You may leave out `: P` if the proof says what it proves: `have hq := h hp`. -/
 TacticDoc «have» insert "have $_ : $+ := by $;"
-/-- Prove the left side of `P ∨ Q`. -/
+/-- With goal `P ∨ Q`, `left` commits to proving `P`. To split an assumption instead, use `rcases`. -/
 TacticDoc left
-/-- Prove the right side of `P ∨ Q`. -/
+/-- With goal `P ∨ Q`, `right` commits to proving `Q`. If this leaves you stuck, retry the choice. -/
 TacticDoc right
 /-- `by_cases h : P` splits the proof in two: once with `h : P`, and once with `h : ¬ P`. -/
 TacticDoc by_cases
@@ -48,7 +50,7 @@ TacticDoc unfold
 TacticDoc abel
 /-- Splits a goal `P ∧ Q` or `P ↔ Q` into two goals. -/
 TacticDoc constructor
-/-- Replaces the goal by `False`. Useful if your hypotheses contradict each other. -/
+/-- Replaces the goal by `False` and keeps the assumptions unchanged. Use it when your evidence already clashes. -/
 TacticDoc exfalso
 /-- `apply h` for `h : P → Q` and the goal `Q`. What is left to prove is `P`. -/
 TacticDoc apply

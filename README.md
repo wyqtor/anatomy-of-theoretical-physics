@@ -1,8 +1,14 @@
-# Geometric Anatomy: the Game
+# Geometric Anatomy · Logic Lab
 
 Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
-topology sheet, and there are two levels from Lecture 9: 130 levels in 13 worlds.
+topology sheet, and there are two levels from Lecture 9: 144 levels in 13 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
+
+## Try the Logic Lab branch
+
+Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Lecture 1 · Logic Lab**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
+
+The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. Boss levels 9, 18 and 30 start with all hints hidden. Try to solve them before opening help. The [original browser branch](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/browser-version) remains available for comparison. The experimental browser build uses a different game ID to keep the two sets of saved proofs separate.
 
 ## What is covered
 
@@ -30,24 +36,38 @@ Not covered:
 
 ## Levels
 
-### Lecture 1: logic (`Logic`, 16 levels)
+### Lecture 1: Logic Lab (`Logic`, 30 levels)
 
 1. A first tautology
-2. From p and p → q to q
-3. Or does not care about order
-4. From a false assumption, anything
-5. The contrapositive
-6. Negation from nand
-7. And from nand
-8. Or from nand
-9. Implication from nand
-10. How many operators are there?
-11. What *there exists* means
-12. For all, from there exists
-13. One for all, or one for each
-14. The swap that fails
-15. Two ways to say *exactly one*
-16. Collecting promises
+2. Which proof fits?
+3. Two facts in one
+4. Run an implication backwards
+5. Two links in a chain
+6. Which side can you prove?
+7. Or does not care about order
+8. From a contradiction, anything
+9. Boss · The silent port
+10. Both parts, in reverse
+11. The missing log entry
+12. A classical step
+13. The contrapositive
+14. One gate, two identical inputs
+15. Inverting the output
+16. The unknown switch
+17. Invert both inputs
+18. Boss · The last gate
+19. How many gates are possible?
+20. An arbitrary reading
+21. Choose after seeing the input
+22. Keep the same witness
+23. What existence means
+24. No counterexample
+25. One key for every door
+26. Commit before the input
+27. The swap that fails
+28. What makes a witness unique?
+29. A keyring is a function
+30. Boss · The detector array
 
 ### Lecture 1: what is a proof? (`ProofTheory`, 7 levels)
 
