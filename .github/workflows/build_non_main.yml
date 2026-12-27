@@ -34,6 +34,10 @@ jobs:
         run: |
           lake build
 
+      - name: Check Logic inventory, alternative proofs and recovery hints
+        if: github.ref_name == 'logic-lab'
+        run: lake env lean Test/LogicLab.lean
+
       # A ready-built copy of the game, which `.devcontainer/post-create.sh` downloads, so that a
       # new codespace doesn't have to compile all levels. It is an asset of the release `prebuilt`.
       - name: pack the ready-built game
