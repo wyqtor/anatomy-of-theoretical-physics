@@ -212,9 +212,9 @@ Runner "MyGame" "Logic" 30 (difficulty := 2) (inventory := []) := by
    A recovery hint must be visible. Also reject contradictory advice on a valid turn. -/
 open Lean Elab Tactic
 
-elab "checkLabHint " idx:num snippet:str " after " seq:tacticSeq : tactic => do
-  let some level ← GameServer.getLevel? ⟨`MyGame, `Logic, idx.getNat⟩
-    | throwError "missing Logic level"
+elab "checkLabHint " world:str idx:num snippet:str " after " seq:tacticSeq : tactic => do
+  let some level ← GameServer.getLevel? ⟨`MyGame, Name.mkSimple world.getString, idx.getNat⟩
+    | throwError "missing {world.getString} level {idx.getNat}"
   let before ← saveState
   evalTactic seq
   let hints ← GameServer.findHints (← getMainGoal) level
@@ -226,33 +226,33 @@ elab "checkLabHint " idx:num snippet:str " after " seq:tacticSeq : tactic => do
       if hint.rawText.contains snippet.getString then
         GameServer.openAbstractCtxResult hint.goal fun _ pattern => do
           logInfo m!"Hint goal: {repr (← instantiateMVars pattern)}"
-    throwError "unexpected visible hints at level {idx.getNat}: {visible.toList}"
+    throwError "unexpected visible hints at {world.getString} {idx.getNat}: {visible.toList}"
   before.restore
 
 example (p q : Prop) (h : p ∨ q) : q ∨ p := by
-  checkLabHint 7 "before learning" after left
-  checkLabHint 7 "too soon" after right
+  checkLabHint "Logic" 7 "before learning" after left
+  checkLabHint "Logic" 7 "too soon" after right
   rcases h with a | b
-  · checkLabHint 7 "Retry the choice" after left
+  · checkLabHint "Logic" 7 "Retry the choice" after left
     exact Or.inr a
-  · checkLabHint 7 "Retry the choice" after right
+  · checkLabHint "Logic" 7 "Retry the choice" after right
     exact Or.inl b
 
 example (p : Prop) (h : ¬ ¬ p) : p := by
-  checkLabHint 12 "no denial" after exfalso
-  checkLabHint 12 "double negation" after by_contra hn
+  checkLabHint "Logic" 12 "no denial" after exfalso
+  checkLabHint "Logic" 12 "double negation" after by_contra hn
   by_contra hn
   exact h hn
 
 example (p r : Prop) (a : p → r) (b : ¬ p → r) : r := by
-  checkLabHint 16 "on route" after apply a
-  checkLabHint 16 "cannot infer" after apply b
+  checkLabHint "Logic" 16 "on route" after apply a
+  checkLabHint "Logic" 16 "cannot infer" after apply b
   by_cases hp : p
   · exact a hp
   · exact b hp
 
 example : ∃ y : ℝ, ∀ x : ℝ, x + y = x := by
-  checkLabHint 26 "adding one" after refine ⟨1, ?_⟩
+  checkLabHint "Logic" 26 "adding one" after refine ⟨1, ?_⟩
   refine ⟨0, ?_⟩
   intro x
   simp
@@ -261,81 +261,81 @@ example : ∃ y : ℝ, ∀ x : ℝ, x + y = x := by
 example : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ, ∀ x : ℝ, x + y = 0 := by
   constructor
   · intro x
-    checkLabHint 27 "Zero preserves" after refine ⟨0, ?_⟩
+    checkLabHint "Logic" 27 "Zero preserves" after refine ⟨0, ?_⟩
     refine ⟨-x, ?_⟩
     simp
   · rintro ⟨y, hy⟩
     have h0 := hy 0
-    checkLabHint 27 "incompatible demands" after have h1 := hy 1
+    checkLabHint "Logic" 27 "incompatible demands" after have h1 := hy 1
     have h1 := hy 1
     linarith
 
 example (p q : Prop) : q → p ∨ q := by
   intro evidence
-  checkLabHint 6 "Use Retry" after left
+  checkLabHint "Logic" 6 "Use Retry" after left
   right
   exact evidence
 
 example (p q : Prop) (h : p ∧ ¬p) : q := by
-  checkLabHint 8 "still packed" after exfalso
+  checkLabHint "Logic" 8 "still packed" after exfalso
   exact absurd h.1 h.2
 
 example {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ x, P x y) : ∀ x, ∃ y, P x y := by
-  checkLabHint 25 "master key" after intro door
+  checkLabHint "Logic" 25 "master key" after intro door
   intro door
   obtain ⟨key, works⟩ := h
   exact ⟨key, works door⟩
 
 -- Replay single introductions with player-chosen names, including both halves of each ↔.
 example (p q r : Prop) : (p → q) → (q → r) → p → r := by
-  checkLabHint 5 "detector rule" after intro f1
+  checkLabHint "Logic" 5 "detector rule" after intro f1
   intro f1
-  checkLabHint 5 "Both rules" after intro f2
+  checkLabHint "Logic" 5 "Both rules" after intro f2
   intro f2
-  checkLabHint 5 "final result" after intro pulse
+  checkLabHint "Logic" 5 "final result" after intro pulse
   intro pulse
   exact f2 (f1 pulse)
 
 example (p q : Prop) : (p → q) ↔ (¬ q → ¬ p) := by
   constructor
-  · checkLabHint 13 "forward rule" after intro a
+  · checkLabHint "Logic" 13 "forward rule" after intro a
     intro a
-    checkLabHint 13 "aim for a contradiction" after intro a_1
+    checkLabHint "Logic" 13 "aim for a contradiction" after intro a_1
     intro a_1
-    checkLabHint 13 "in parentheses" after intro a_2
+    checkLabHint "Logic" 13 "in parentheses" after intro a_2
     intro a_2
     exact a_1 (a a_2)
-  · checkLabHint 13 "take the premise" after intro a_1
+  · checkLabHint "Logic" 13 "take the premise" after intro a_1
     intro a_1
-    checkLabHint 13 "rule usable" after intro a_2
+    checkLabHint "Logic" 13 "rule usable" after intro a_2
     intro a_2
     by_contra a
     exact a_1 a a_2
 
 example {X : Type} (P : X → Prop) : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x := by
   constructor
-  · checkLabHint 24 "assume one" after intro allGood
+  · checkLabHint "Logic" 24 "assume one" after intro allGood
     intro allGood
-    checkLabHint 24 "Unpack" after intro bad
+    checkLabHint "Logic" 24 "Unpack" after intro bad
     intro bad
-    checkLabHint 24 "very same object" after obtain ⟨y, hy⟩ := bad
+    checkLabHint "Logic" 24 "very same object" after obtain ⟨y, hy⟩ := bad
     obtain ⟨y, hy⟩ := bad
     exact hy (allGood y)
-  · checkLabHint 24 "arbitrary object" after intro noneBad
+  · checkLabHint "Logic" 24 "arbitrary object" after intro noneBad
     intro noneBad
-    checkLabHint 24 "failed the test" after intro y
+    checkLabHint "Logic" 24 "failed the test" after intro y
     intro y
     by_contra hy
     exact noneBad ⟨y, hy⟩
 
 open Schuller in
 example (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
-  checkLabHint 17 "both inner gates" after unfold Nand
+  checkLabHint "Logic" 17 "both inner gates" after unfold Nand
   exact nand_or p q
 
 open Schuller in
 example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
-  checkLabHint 18 "the inner gate" after unfold Nand
+  checkLabHint "Logic" 18 "the inner gate" after unfold Nand
   exact nand_imp p q
 
 /- Branch tactics are elaborated during the build. Reopen each strict visible
@@ -361,4 +361,35 @@ run_meta do
     if count == 0 then logError m!"No recovery checks in {name}"
     total := total + count
   logInfo m!"Checked {total} strict visible hints outside Logic"
+
+
+-- The quotient and continuity examples also check real moves and fresh names.
+open Schuller in
+example {A B : Type} (proj : A → B) (opens : Set (Set A)) (top : IsTopology opens) :
+    IsTopology (quotientTop proj opens) := by
+  checkLabHint "NewTopologies" 3 "open pre-image" after unfold quotientTop
+  obtain ⟨emptyOpen, allOpen, interOpen, unionOpen⟩ := top
+  refine ⟨emptyOpen, allOpen, ?_, ?_⟩
+  · intro U u V v
+    exact interOpen _ u _ v
+  · intro family sub
+    checkLabHint "NewTopologies" 3 "union lives in the target" after unfold quotientTop
+    exact (quotient_isTopology proj opens ⟨emptyOpen, allOpen, interOpen, unionOpen⟩).2.2.2 family sub
+
+open Schuller in
+example {M N P : Type} {OM : Set (Set M)} {ON : Set (Set N)} {OP : Set (Set P)}
+    (f : M → N) (g : N → P) (hf : IsCont OM ON f) (hg : IsCont ON OP g) :
+    IsCont OM OP (g ∘ f) := by
+  checkLabHint "Continuity" 3 "Pull it back" after unfold IsCont
+  intro U hU
+  checkLabHint "Continuity" 3 "No undo needed" after have pull := hg U hU
+  exact hf _ (hg U hU)
+
+open Schuller in
+example {X Y : Type} [MetricSpace X] [MetricSpace Y] (f : X → Y)
+    (hf : IsCont (Ostd X) (Ostd Y) f) :
+    ∀ a, ∀ ε > 0, ∃ δ > 0, ∀ x, dist x a < δ → dist (f x) (f a) < ε := by
+  intro point tol pos
+  checkLabHint "Continuity" 4 "double distances" after refine ⟨tol, pos, ?_⟩
+  exact to_epsilon_delta f hf point tol pos
 
