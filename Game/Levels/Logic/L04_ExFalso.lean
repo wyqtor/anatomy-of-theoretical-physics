@@ -15,6 +15,7 @@ Statement ex_falso (p q : Prop) (h : p ∧ ¬ p) : q := by
   Hint "Nothing here mentions `{q}`, so do not try to prove it. What is wrong with your two hypotheses?"
   Hint (hidden := true) "`exfalso` replaces the goal by `False`. Then remember that `{hnp}` is a function from proofs of `{p}` to `False`."
   exfalso
+  Hint (hidden := true) "Write the function first, then its input: `exact {hnp} {hp}`."
   exact hnp hp
 
 Conclusion "`absurd hp hnp` does both steps at once. Remember this level: it is the reason why one contradiction

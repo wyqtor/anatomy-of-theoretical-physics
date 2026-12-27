@@ -12,7 +12,9 @@ for each `x`.
 /-- If $\forall x\, \exists y : P(x,y)$, there is a map $f$ with $\forall x : P(x, f(x))$. -/
 Statement collecting {X Y : Type} (P : X → Y → Prop) (h : ∀ x, ∃ y, P x y) :
     ∃ f : X → Y, ∀ x, P x (f x) := by
+  Hint "`choose f hf using {h}`"
   choose f hf using h
+  Hint (hidden := true) "Offer the map together with the proof that it works: `exact ⟨{f}, {hf}⟩`."
   exact ⟨f, hf⟩
 
 Conclusion "That was suspiciously easy. An `x` may have many partners, so who decided which one `f` takes? You have just used the axiom of choice. Lecture 2 will come back to this."

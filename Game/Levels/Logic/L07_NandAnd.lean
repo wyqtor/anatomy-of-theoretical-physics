@@ -16,10 +16,12 @@ Statement nand_and (p q : Prop) : (p ∧ q) ↔ Nand (Nand p q) (Nand p q) := by
   unfold Nand
   constructor
   · intro h hn
+    Hint (hidden := true) "`{hn}` turns a proof of `{p} ∧ {q}` into `False`, and `{h}` is such a proof: `exact {hn} {h}`."
     exact hn h
   · intro h
     Hint "Getting rid of a double negation is where `by_contra` is needed."
     by_contra hn
+    Hint (hidden := true) "`{h}` is a function from proofs of `¬ ({p} ∧ {q})` to `False`, and `{hn}` is such a proof: `exact {h} {hn}`."
     exact h hn
 
 NewTactic rw

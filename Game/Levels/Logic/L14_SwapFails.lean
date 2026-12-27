@@ -24,4 +24,4 @@ Statement swap_fails : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ,
 
 Conclusion "`P(x, y)` is the same in both halves. Only the order of the quantifiers changed, and with it the truth value."
 
-NewTactic refine «have» simp linarith
+NewTactic refine simp linarith

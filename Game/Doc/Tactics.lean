@@ -1,7 +1,9 @@
 import GameApi
 
 /-- `exact e` closes the goal if `e` is a proof of exactly the goal. A hypothesis `h` is a proof, and so
-is a theorem with its arguments, like `h x hx`. -/
+is a theorem with its arguments, like `h x hx`.
+
+Lean reads a row of arguments from left to right: `g h hp` means `(g h) hp`. If one proof goes inside another, put it in parentheses: `g (h hp)`. -/
 TacticDoc exact
 /-- `intro x` for a goal `∀ x, …`, and `intro h` for a goal `P → Q` or `¬ P`. You get to assume what
 stands on the left, and the goal is what stands on the right. -/
@@ -12,7 +14,9 @@ TacticDoc obtain
 pattern `rfl` uses an equation right away to replace one side by the other. -/
 TacticDoc rintro
 /-- `rcases h with h1 | h2` splits a hypothesis `h : P ∨ Q` into two cases. With `rfl` in place of a name,
-an equation is used right away. `rcases n with _ | k` asks whether a number is zero or a successor. -/
+an equation is used right away. `rcases n with _ | k` asks whether a number is zero or a successor.
+
+An implication `h : P → Q` has no cases. Use it with `apply h`, or give it a proof `hp : P`: then `h hp` is a proof of `Q`. -/
 TacticDoc rcases
 /-- Like `exact`, but you may leave holes `?_`, and every hole becomes a new goal. For a goal
 `∃ x, P x`, write `refine ⟨x, ?_⟩`. -/
@@ -24,7 +28,7 @@ TacticDoc rw insert "rw [$,]"
 list, and `simp at h` simplifies a hypothesis. -/
 TacticDoc simp
 /-- `have h : P := proof` adds an intermediate fact. With `:= by` you prove it on the following lines, indented.
-You may leave out `: P` if the proof says what it proves. -/
+You may leave out `: P` if the proof says what it proves: `have hq := h hp`. -/
 TacticDoc «have» insert "have $_ : $+ := by $;"
 /-- Prove the left side of `P ∨ Q`. -/
 TacticDoc left

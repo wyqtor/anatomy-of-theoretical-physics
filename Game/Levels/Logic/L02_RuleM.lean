@@ -15,6 +15,7 @@ Statement modus_ponens (p q : Prop) (h : p ∧ (p → q)) : q := by
   exact hp
 
 Conclusion "`hpq hp` would also have been a proof of `q`: in Lean, an implication is a function that turns
-proofs of `p` into proofs of `q`."
+proofs of `p` into proofs of `q`. You write the function first, then its input, with a space between them. So `exact hpq hp`
+would have closed the goal in one step."
 
 NewTactic obtain apply

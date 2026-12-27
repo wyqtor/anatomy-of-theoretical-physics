@@ -13,6 +13,7 @@ Statement exists_forall_swap {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀
   obtain ⟨y, hy⟩ := h
   intro x
   Hint "Which `y` do you offer for `{x}`?"
+  Hint (hidden := true) "`{hy} {x}` is a proof of `{P} {x} {y}`, so `exact ⟨{y}, {hy} {x}⟩`."
   exact ⟨y, hy x⟩
 
 Conclusion "The witness you gave did not depend on `x`. That is exactly what the stronger statement promises."
