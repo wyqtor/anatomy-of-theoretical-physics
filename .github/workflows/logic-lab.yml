@@ -1,0 +1,71 @@
+# Test the experimental game without publishing or replacing the existing browser release.
+name: Logic Lab browser playtest
+on:
+  push:
+    branches: [logic-lab]
+    paths:
+      - 'Game.lean'
+      - 'Game/**'
+      - 'browser/**'
+      - '.github/workflows/logic-lab.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: logic-lab-browser
+  cancel-in-progress: true
+
+env:
+  # https://github.com/FawadHa1der/lean4game, branch `wasm64-port`, for Lean 4.36.0
+  LEAN4GAME: 5a42976783cbb3319cefc2b95f72b43c8b1688e3
+
+jobs:
+  build:
+    # the compiler that writes files for the browser runs on arm64 only
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: get the browser version of lean4game
+        run: |
+          df -h /
+          git init --quiet lean4game
+          cd lean4game
+          git fetch --quiet --depth 1 https://github.com/FawadHa1der/lean4game "$LEAN4GAME"
+          git checkout --quiet FETCH_HEAD
+          # without the scripts of packages: one of them compiles a file watcher, which fails on arm64
+          npm_config_ignore_scripts=true npm ci --no-audit --no-fund
+      - run: browser/setup.sh lean4game
+      - name: download the compiler and Mathlib, compile the game server
+        run: |
+          cd lean4game
+          wasm/build-from-source.sh --lanes preflight,release,trees --games schuller
+          df -h /
+      - name: compile the levels
+        run: cd lean4game && wasm/build-from-source.sh --lanes games --games schuller
+      - name: make the snapshot that the browser loads
+        run: |
+          cd lean4game
+          wasm/build-from-source.sh --lanes bake --games schuller --verify-snapshots
+          df -h /
+      - name: check the sample solution of every level in the browser's Lean
+        run: |
+          cd lean4game
+          node scripts/sweep/sweep.mjs all --games schuller || status=$?
+          cat wasm/out/sweep/SUMMARY.md
+          exit "${status:-0}"
+      - name: build the web page
+        run: cd lean4game && wasm/build-from-source.sh --lanes bundle --games schuller
+      - name: package the playtest
+        run: node browser/pack.mjs lean4game/client/dist geometric-anatomy-lab.game
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: logic-lab
+          path: geometric-anatomy-lab.game
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
