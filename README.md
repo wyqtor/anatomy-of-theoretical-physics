@@ -4,13 +4,15 @@ Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels
 topology sheet, and there are two levels from Lecture 9: 144 levels in 13 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
-## Try the Logic Lab branch
+## Play Logic Lab
+
+The `browser-version` branch publishes `geometric-anatomy.game` to the [browser release](https://github.com/wyqtor/anatomy-of-theoretical-physics/releases/tag/browser) after the sample solutions pass. Sites using the automatic updater can check for it at `/_updates`.
 
 **Local browser playtest.** Open a [successful Logic Lab browser run](https://github.com/wyqtor/anatomy-of-theoretical-physics/actions/workflows/logic-lab.yml?query=branch%3Alogic-lab) while signed in to GitHub. Under Artifacts, download `logic-lab` and extract the entire zip. Run `py play.py` on Windows or `python3 play.py` on macOS and Linux from that directory. The launcher uses Python 3.9+ with no installed packages. Keep its window open and use a recent desktop Edge or Chrome at [127.0.0.1:8765](http://127.0.0.1:8765/). Stop with Ctrl+C. Game progress lives in that browser profile. The download stays available for 14 days after each build. No upload or deployment is needed.
 
 **Codespaces.** Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Lecture 1 · Logic Lab**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
 
-The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. Boss levels 9, 18 and 30 start with all hints hidden. Try to solve them before opening help. The [original browser branch](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/browser-version) remains available for comparison. The experimental browser build uses a different game ID to keep the two sets of saved proofs separate.
+The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. Boss levels 9, 18 and 30 start with all hints hidden. Try to solve them before opening help. The [previous 16-level Logic version](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/72b77c552eea3aeacaa8d49a7237d6d68c11a153) remains available for comparison. Logic Lab uses a separate game ID so renumbered puzzles cannot load the wrong saved proofs. Links to the previous game open the Logic Lab map.
 
 ## What is covered
 

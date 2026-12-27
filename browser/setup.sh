@@ -28,8 +28,9 @@ mkdir -p "$port/wasm/out/pot-templates"
 cp "$repo/browser/catalog.json" "$port/wasm/catalog.json"
 rm -rf "$port/client/public/data/g" "$port/client/public/i18n/g"
 echo '{ "schema": "qed64.snapshot-index/v1", "snapshots": [] }' > "$port/client/public/snapshots/index.json"
-# Open the game right away, not the list of games
+# Open Logic Lab from the root and from old bookmarks. Level numbers changed,
+# so send old deep links to the map. Leave current game links alone.
 sed -i 's|<title>.*</title>|<title>Geometric Anatomy · Logic Lab</title>|' "$port/client/index.html"
-sed -i "0,/<head>/s||<head><script>if (['', '#', '#/'].includes(location.hash)) location.replace('#/g/wyqtor/anatomy-of-theoretical-physics-lab')</script>|" "$port/client/index.html"
+sed -i "0,/<head>/s||<head><script>if (['', '#', '#/', '#/g/wyqtor/anatomy-of-theoretical-physics'].includes(location.hash.split('/').slice(0, 4).join('/'))) location.replace('#/g/wyqtor/anatomy-of-theoretical-physics-lab')</script>|" "$port/client/index.html"
 grep -q "location.replace('#/g/wyqtor" "$port/client/index.html"
 (cd "$port" && node scripts/game-roots.mjs && node scripts/games-manifest.mjs --check)
