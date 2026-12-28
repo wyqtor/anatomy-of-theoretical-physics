@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 11
+World "Contraposition"
+Level 2
 Title "The missing log entry"
 
 Introduction "Whenever the detector fires, a log entry appears. The log is empty. Show that the detector never fired.

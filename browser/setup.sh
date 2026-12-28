@@ -8,6 +8,7 @@ set -euo pipefail
 
 port="$(cd "$1" && pwd)"
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+node "$repo/browser/prepare-client.mjs" "$port"
 src="$port/games-src/anatomy-of-theoretical-physics-lab"
 
 rm -rf "$src"

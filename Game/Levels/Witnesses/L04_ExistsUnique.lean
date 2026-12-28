@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 28
+World "Witnesses"
+Level 4
 Title "What makes a witness unique?"
 
 Introduction "A detector fired exactly once. You can exhibit one firing time and prove that any two firing times coincide. Or you can give a time `x` and say the detector fired at `y` precisely when `x = y`.

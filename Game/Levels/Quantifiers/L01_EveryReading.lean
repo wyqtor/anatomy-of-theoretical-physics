@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 20
+World "Quantifiers"
+Level 1
 Title "An arbitrary reading"
 
 Introduction "A predicate `P : X → Prop` assigns a proposition to each object. Think of `P x` as “reading `x` passed calibration”.

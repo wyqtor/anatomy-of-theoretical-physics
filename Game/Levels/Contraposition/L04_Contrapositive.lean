@@ -1,8 +1,8 @@
 import Game.Metadata
-import Game.Levels.Logic.L11_ForwardContra
+import Game.Levels.Contraposition.L02_ForwardContra
 
-World "Logic"
-Level 13
+World "Contraposition"
+Level 4
 Title "The contrapositive"
 
 Introduction "Schuller compares two truth-table columns. You will build a proof that goes in both directions. For a goal `A ↔ B`, `constructor` asks first for `A → B` and then `B → A`.

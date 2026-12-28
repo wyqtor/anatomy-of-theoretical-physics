@@ -34,20 +34,20 @@ Runner "MyGame" "Logic" 5 (difficulty := 2) (inventory := []) := by
   have hq := f hp
   exact g hq
 
-Runner "MyGame" "Logic" 6 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Cases" 1 (difficulty := 2) (inventory := []) := by
   intro hq
   right
   exact hq
 
-Runner "MyGame" "Logic" 7 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Cases" 2 (difficulty := 2) (inventory := []) := by
   rcases h with hp | hq
   exact Or.inr hp
   exact Or.inl hq
 
-Runner "MyGame" "Logic" 8 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Cases" 3 (difficulty := 2) (inventory := []) := by
   exact absurd h.1 h.2
 
-Runner "MyGame" "Logic" 9 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Cases" 4 (difficulty := 2) (inventory := []) := by
   intro report
   obtain ⟨fault, cleared⟩ := report
   rcases fault with cable | port
@@ -55,28 +55,28 @@ Runner "MyGame" "Logic" 9 (difficulty := 2) (inventory := []) := by
   exact cleared cable
   exact port
 
-Runner "MyGame" "Logic" 10 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Contraposition" 1 (difficulty := 2) (inventory := []) := by
   intro h
   constructor
   exact h.2
   exact h.1
 
-Runner "MyGame" "Logic" 11 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Contraposition" 2 (difficulty := 2) (inventory := []) := by
   intro hnq hp
   exact hnq (f hp)
 
-Runner "MyGame" "Logic" 12 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Contraposition" 3 (difficulty := 2) (inventory := []) := by
   by_contra hn
   exact h hn
 
-Runner "MyGame" "Logic" 13 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Contraposition" 4 (difficulty := 2) (inventory := []) := by
   constructor
   exact logic_contra_forward p q
   intro g hp
   by_contra hnq
   exact g hnq hp
 
-Runner "MyGame" "Logic" 14 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 1 (difficulty := 2) (inventory := []) := by
   unfold Nand
   constructor
   intro hn pair
@@ -84,7 +84,7 @@ Runner "MyGame" "Logic" 14 (difficulty := 2) (inventory := []) := by
   intro h hp
   exact h ⟨hp, hp⟩
 
-Runner "MyGame" "Logic" 15 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 2 (difficulty := 2) (inventory := []) := by
   rw [← nand_not]
   unfold Nand
   constructor
@@ -92,12 +92,12 @@ Runner "MyGame" "Logic" 15 (difficulty := 2) (inventory := []) := by
   exact deny pair
   exact logic_double_neg (p ∧ q)
 
-Runner "MyGame" "Logic" 16 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 3 (difficulty := 2) (inventory := []) := by
   by_cases hp : p
   exact onCase hp
   exact offCase hp
 
-Runner "MyGame" "Logic" 17 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 4 (difficulty := 2) (inventory := []) := by
   rw [← nand_not p, ← nand_not q]
   unfold Nand
   constructor
@@ -112,7 +112,7 @@ Runner "MyGame" "Logic" 17 (difficulty := 2) (inventory := []) := by
   by_contra hq
   exact h ⟨hp, hq⟩
 
-Runner "MyGame" "Logic" 18 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 5 (difficulty := 2) (inventory := []) := by
   rw [← nand_not q]
   unfold Nand
   constructor
@@ -123,25 +123,25 @@ Runner "MyGame" "Logic" 18 (difficulty := 2) (inventory := []) := by
   by_contra hnq
   exact h ⟨hp, hnq⟩
 
-Runner "MyGame" "Logic" 19 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Gates" 6 (difficulty := 2) (inventory := []) := by
   constructor
   decide
   decide
 
-Runner "MyGame" "Logic" 20 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Quantifiers" 1 (difficulty := 2) (inventory := []) := by
   intro x
   exact step x (h x)
 
-Runner "MyGame" "Logic" 21 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Quantifiers" 2 (difficulty := 2) (inventory := []) := by
   intro x
   refine ⟨x, ?_⟩
   rfl
 
-Runner "MyGame" "Logic" 22 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Quantifiers" 3 (difficulty := 2) (inventory := []) := by
   rintro ⟨a, ha⟩
   exact ⟨a, step a ha⟩
 
-Runner "MyGame" "Logic" 23 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Quantifiers" 4 (difficulty := 2) (inventory := []) := by
   constructor
   rintro ⟨x, hx⟩ h
   exact h x hx
@@ -151,7 +151,7 @@ Runner "MyGame" "Logic" 23 (difficulty := 2) (inventory := []) := by
   intro x hx
   exact hne ⟨x, hx⟩
 
-Runner "MyGame" "Logic" 24 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Quantifiers" 5 (difficulty := 2) (inventory := []) := by
   constructor
   rintro h ⟨x, hx⟩
   apply hx
@@ -160,17 +160,17 @@ Runner "MyGame" "Logic" 24 (difficulty := 2) (inventory := []) := by
   by_contra hx
   exact h ⟨x, hx⟩
 
-Runner "MyGame" "Logic" 25 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 1 (difficulty := 2) (inventory := []) := by
   intro x
   obtain ⟨y, hy⟩ := h
   exact ⟨y, hy x⟩
 
-Runner "MyGame" "Logic" 26 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 2 (difficulty := 2) (inventory := []) := by
   refine ⟨0, ?_⟩
   intro x
   simp
 
-Runner "MyGame" "Logic" 27 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 3 (difficulty := 2) (inventory := []) := by
   constructor
   intro x
   refine ⟨-x, ?_⟩
@@ -180,7 +180,7 @@ Runner "MyGame" "Logic" 27 (difficulty := 2) (inventory := []) := by
   have h1 := hy 1
   linarith
 
-Runner "MyGame" "Logic" 28 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 4 (difficulty := 2) (inventory := []) := by
   constructor
   rintro ⟨⟨x, hx⟩, hu⟩
   refine ⟨x, ?_⟩
@@ -197,11 +197,11 @@ Runner "MyGame" "Logic" 28 (difficulty := 2) (inventory := []) := by
   rintro y z ⟨hy, hz⟩
   rw [← (hx y).1 hy, ← (hx z).1 hz]
 
-Runner "MyGame" "Logic" 29 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 5 (difficulty := 2) (inventory := []) := by
   choose f hf using h
   exact ⟨f, hf⟩
 
-Runner "MyGame" "Logic" 30 (difficulty := 2) (inventory := []) := by
+Runner "MyGame" "Witnesses" 6 (difficulty := 2) (inventory := []) := by
   choose f hf using channels
   refine ⟨f, ?_⟩
   intro x
@@ -230,29 +230,29 @@ elab "checkLabHint " world:str idx:num snippet:str " after " seq:tacticSeq : tac
   before.restore
 
 example (p q : Prop) (h : p ∨ q) : q ∨ p := by
-  checkLabHint "Logic" 7 "before learning" after left
-  checkLabHint "Logic" 7 "too soon" after right
+  checkLabHint "Cases" 2 "before learning" after left
+  checkLabHint "Cases" 2 "too soon" after right
   rcases h with a | b
-  · checkLabHint "Logic" 7 "Retry the choice" after left
+  · checkLabHint "Cases" 2 "Retry the choice" after left
     exact Or.inr a
-  · checkLabHint "Logic" 7 "Retry the choice" after right
+  · checkLabHint "Cases" 2 "Retry the choice" after right
     exact Or.inl b
 
 example (p : Prop) (h : ¬ ¬ p) : p := by
-  checkLabHint "Logic" 12 "no denial" after exfalso
-  checkLabHint "Logic" 12 "double negation" after by_contra hn
+  checkLabHint "Contraposition" 3 "no denial" after exfalso
+  checkLabHint "Contraposition" 3 "double negation" after by_contra hn
   by_contra hn
   exact h hn
 
 example (p r : Prop) (a : p → r) (b : ¬ p → r) : r := by
-  checkLabHint "Logic" 16 "on route" after apply a
-  checkLabHint "Logic" 16 "cannot infer" after apply b
+  checkLabHint "Gates" 3 "on route" after apply a
+  checkLabHint "Gates" 3 "cannot infer" after apply b
   by_cases hp : p
   · exact a hp
   · exact b hp
 
 example : ∃ y : ℝ, ∀ x : ℝ, x + y = x := by
-  checkLabHint "Logic" 26 "adding one" after refine ⟨1, ?_⟩
+  checkLabHint "Witnesses" 2 "adding one" after refine ⟨1, ?_⟩
   refine ⟨0, ?_⟩
   intro x
   simp
@@ -261,27 +261,27 @@ example : ∃ y : ℝ, ∀ x : ℝ, x + y = x := by
 example : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ, ∀ x : ℝ, x + y = 0 := by
   constructor
   · intro x
-    checkLabHint "Logic" 27 "Zero preserves" after refine ⟨0, ?_⟩
+    checkLabHint "Witnesses" 3 "Zero preserves" after refine ⟨0, ?_⟩
     refine ⟨-x, ?_⟩
     simp
   · rintro ⟨y, hy⟩
     have h0 := hy 0
-    checkLabHint "Logic" 27 "incompatible demands" after have h1 := hy 1
+    checkLabHint "Witnesses" 3 "incompatible demands" after have h1 := hy 1
     have h1 := hy 1
     linarith
 
 example (p q : Prop) : q → p ∨ q := by
   intro evidence
-  checkLabHint "Logic" 6 "Use Retry" after left
+  checkLabHint "Cases" 1 "Use Retry" after left
   right
   exact evidence
 
 example (p q : Prop) (h : p ∧ ¬p) : q := by
-  checkLabHint "Logic" 8 "still packed" after exfalso
+  checkLabHint "Cases" 3 "still packed" after exfalso
   exact absurd h.1 h.2
 
 example {X Y : Type} (P : X → Y → Prop) (h : ∃ y, ∀ x, P x y) : ∀ x, ∃ y, P x y := by
-  checkLabHint "Logic" 25 "master key" after intro door
+  checkLabHint "Witnesses" 1 "master key" after intro door
   intro door
   obtain ⟨key, works⟩ := h
   exact ⟨key, works door⟩
@@ -298,44 +298,44 @@ example (p q r : Prop) : (p → q) → (q → r) → p → r := by
 
 example (p q : Prop) : (p → q) ↔ (¬ q → ¬ p) := by
   constructor
-  · checkLabHint "Logic" 13 "forward rule" after intro a
+  · checkLabHint "Contraposition" 4 "forward rule" after intro a
     intro a
-    checkLabHint "Logic" 13 "aim for a contradiction" after intro a_1
+    checkLabHint "Contraposition" 4 "aim for a contradiction" after intro a_1
     intro a_1
-    checkLabHint "Logic" 13 "in parentheses" after intro a_2
+    checkLabHint "Contraposition" 4 "in parentheses" after intro a_2
     intro a_2
     exact a_1 (a a_2)
-  · checkLabHint "Logic" 13 "take the premise" after intro a_1
+  · checkLabHint "Contraposition" 4 "take the premise" after intro a_1
     intro a_1
-    checkLabHint "Logic" 13 "rule usable" after intro a_2
+    checkLabHint "Contraposition" 4 "rule usable" after intro a_2
     intro a_2
     by_contra a
     exact a_1 a a_2
 
 example {X : Type} (P : X → Prop) : (∀ x, P x) ↔ ¬ ∃ x, ¬ P x := by
   constructor
-  · checkLabHint "Logic" 24 "assume one" after intro allGood
+  · checkLabHint "Quantifiers" 5 "assume one" after intro allGood
     intro allGood
-    checkLabHint "Logic" 24 "Unpack" after intro bad
+    checkLabHint "Quantifiers" 5 "Unpack" after intro bad
     intro bad
-    checkLabHint "Logic" 24 "very same object" after obtain ⟨y, hy⟩ := bad
+    checkLabHint "Quantifiers" 5 "very same object" after obtain ⟨y, hy⟩ := bad
     obtain ⟨y, hy⟩ := bad
     exact hy (allGood y)
-  · checkLabHint "Logic" 24 "arbitrary object" after intro noneBad
+  · checkLabHint "Quantifiers" 5 "arbitrary object" after intro noneBad
     intro noneBad
-    checkLabHint "Logic" 24 "failed the test" after intro y
+    checkLabHint "Quantifiers" 5 "failed the test" after intro y
     intro y
     by_contra hy
     exact noneBad ⟨y, hy⟩
 
 open Schuller in
 example (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
-  checkLabHint "Logic" 17 "both inner gates" after unfold Nand
+  checkLabHint "Gates" 4 "both inner gates" after unfold Nand
   exact nand_or p q
 
 open Schuller in
 example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
-  checkLabHint "Logic" 18 "the inner gate" after unfold Nand
+  checkLabHint "Gates" 5 "the inner gate" after unfold Nand
   exact nand_imp p q
 
 /- Branch tactics are elaborated during the build. Reopen each strict visible
@@ -344,9 +344,16 @@ example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
 set_option maxHeartbeats 4000000 in
 run_meta do
   let some game ← GameServer.getGame? `MyGame | throwError "missing game"
+  -- Check each part of the opening path, including the final level of each world.
+  let parts : List (Name × Nat) := [(`Logic, 5), (`Cases, 4), (`Contraposition, 4), (`Gates, 6), (`Quantifiers, 5), (`Witnesses, 6)]
+  for (id, size) in parts do
+    let some world := game.worlds.nodes.get? id | throwError "missing world {id}"
+    unless world.levels.size == size do throwError "wrong size for {id}"
+    for i in [1:size+1] do
+      unless world.levels.contains i do throwError "missing level {i} in {id}"
   let mut total : Nat := 0
   for (name, world) in game.worlds.nodes do
-    if name == `Logic then continue
+    if parts.any (fun p => p.1 == name) then continue
     let mut count : Nat := 0
     for (idx, level) in world.levels do
       for hint in level.hints do

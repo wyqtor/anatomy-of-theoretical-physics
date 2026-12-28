@@ -1,10 +1,10 @@
 import Game.Metadata
-import Game.Levels.Logic.L14_NandNot
+import Game.Levels.Gates.L01_NandNot
 
 open Schuller
 
-World "Logic"
-Level 18
+World "Gates"
+Level 5
 Title "Boss · The last gate"
 
 Introduction "A control circuit must reject exactly the row where the detector fired and the log stayed empty. Predict which gate in `p ↑ (q ↑ q)` detects the missing entry.

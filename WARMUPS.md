@@ -43,7 +43,7 @@ I marked nine levels **Try first** for a diagnostic question. The other 48 are a
 
 | Level | What arrives together | Missing exercise |
 | --- | --- | --- |
-| [1 · Only one empty set](Game/Levels/Axioms/L01_EmptyUnique.lean) · Watch | The ZF axioms supply witnesses and extensionality. Lean packages the uniqueness argument in `∃!` differently from Logic 28. | Given two sets with no members, prove them equal by comparing membership. Then the main task can concentrate on packaging uniqueness. |
+| [1 · Only one empty set](Game/Levels/Axioms/L01_EmptyUnique.lean) · Watch | The ZF axioms supply witnesses and extensionality. Lean packages the uniqueness argument in `∃!` differently from Choosing witnesses 4. | Given two sets with no members, prove them equal by comparing membership. Then the main task can concentrate on packaging uniqueness. |
 | [5 · A set with three elements](Game/Levels/Axioms/L05_ThreeElements.lean) · **Try first** | Constructing a singleton by pairing an element with itself, then flattening a pair of sets with the union axiom. | Supply the pair of sets `p = {a, b}` and `q = {c}`. Show that `c` belongs to the union of `{p, q}` by naming the intermediate set. This tests exactly how many layers the union removes. |
 | [7 · Restricted comprehension](Game/Levels/Axioms/L07_Comprehension.lean) · Watch | Replacement turns a functional relation into an image. The fallback construction also needs a separate empty case. | Supply a successful witness and `keep_or_send`. Show that every output of this relation on a member of `m` belongs to `m` and passes `P`. |
 

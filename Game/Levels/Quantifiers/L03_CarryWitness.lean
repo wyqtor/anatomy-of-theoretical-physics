@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 22
+World "Quantifiers"
+Level 3
 Title "Keep the same witness"
 
 Introduction "At least one sample passed calibration. Every calibrated sample is usable. Show that some sample is usable.

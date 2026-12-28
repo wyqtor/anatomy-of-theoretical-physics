@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 12
+World "Contraposition"
+Level 3
 Title "A classical step"
 
 Introduction "If denying `p` leads to a contradiction, can we conclude `p`? Schuller works in classical logic, where we can.

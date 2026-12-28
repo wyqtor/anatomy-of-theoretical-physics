@@ -1,10 +1,10 @@
 import Game.Metadata
-import Game.Levels.Logic.L14_NandNot
+import Game.Levels.Gates.L01_NandNot
 
 open Schuller
 
-World "Logic"
-Level 17
+World "Gates"
+Level 4
 Title "Invert both inputs"
 
 Introduction "Predict the output if you invert both inputs before sending them into a NAND gate. Replace the two inner gates by negations, keeping the outer one intact until the last moment.

@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 6
+World "Cases"
+Level 1
 Title "Which side can you prove?"
 
 Introduction "A lamp is green. Prove that it is red or green. Schuller’s `∨` is inclusive. At least one side must hold, and both are allowed.

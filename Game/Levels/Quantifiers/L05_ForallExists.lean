@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 24
+World "Quantifiers"
+Level 5
 Title "No counterexample"
 
 Introduction "“Every swan is white” and “There is no swan that is not white.” Prove the equivalence for any predicate.

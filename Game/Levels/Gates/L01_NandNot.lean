@@ -2,8 +2,8 @@ import Game.Metadata
 
 open Schuller
 
-World "Logic"
-Level 14
+World "Gates"
+Level 1
 Title "One gate, two identical inputs"
 
 Introduction "A NAND gate returns false precisely when both inputs are true. Schuller writes `p ↑ q`. In Lean, `Nand p q` is defined as `¬ (p ∧ q)`.

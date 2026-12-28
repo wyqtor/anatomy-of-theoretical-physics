@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 23
+World "Quantifiers"
+Level 4
 Title "What existence means"
 
 Introduction "Schuller defines existence by ruling out universal failure. Lean lets you present a witness. Show that these accounts agree in classical logic.

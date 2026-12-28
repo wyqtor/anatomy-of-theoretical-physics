@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 19
+World "Gates"
+Level 6
 Title "How many gates are possible?"
 
 Introduction "Take a breath and count. A binary gate has four rows, each with a choice of two outputs. Predict how many complete tables you can write.

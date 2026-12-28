@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 9
+World "Cases"
+Level 4
 Title "Boss · The silent port"
 
 Introduction "The fault is in the cable (`p`) or the port (`q`). A second test clears the cable. Prove that the port is faulty.

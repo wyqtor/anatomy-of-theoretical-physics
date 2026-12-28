@@ -1,8 +1,8 @@
 import Game.Metadata
-import Game.Levels.Logic.L09_Eliminate
+import Game.Levels.Cases
 
-World "Logic"
-Level 30
+World "Witnesses"
+Level 6
 Title "Boss · The detector array"
 
 Introduction "The lab has an array of detectors. For each detector `x`, at least one channel `y` carries a test pulse or a genuine signal. The test generator is disconnected. No channel carries a test pulse.

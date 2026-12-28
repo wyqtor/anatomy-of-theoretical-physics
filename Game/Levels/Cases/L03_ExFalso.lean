@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 8
+World "Cases"
+Level 3
 Title "From a contradiction, anything"
 
 Introduction "The log says the detector fired and that it did not fire. Can such a log rule out *any* conclusion?

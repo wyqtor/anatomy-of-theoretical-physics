@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 21
+World "Quantifiers"
+Level 2
 Title "Choose after seeing the input"
 
 Introduction "Imagine a game. I choose any `x`. You win if you can name a `y` equal to my choice.

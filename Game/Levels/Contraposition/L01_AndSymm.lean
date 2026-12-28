@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Logic"
-Level 10
+World "Contraposition"
+Level 1
 Title "Both parts, in reverse"
 
 Introduction "You know how to take an *and* apart. Now build one.
