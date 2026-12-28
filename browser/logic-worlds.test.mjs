@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { logicProgress, logicRoute } from "./logic-worlds.mjs";
+import { logicProgress, logicRoute, previousProof } from "./logic-worlds.mjs";
 
 const id = "g/wyqtor/anatomy-of-theoretical-physics-lab";
 const oldId = id.slice(0, -4);
@@ -51,4 +51,16 @@ test("ignore the separate 16-level game, introductions and unrelated links", () 
                        link("Maps", 6), [], id.split("/")]) {
     assert.equal(logicRoute(route), route);
   }
+});
+
+test("each new first level highlights the last proof from its predecessor", () => {
+  let previous;
+  for (const [world, size] of Object.entries(sizes)) {
+    if (previous) assert.ok(previousProof(world, 1, previous));
+    assert.ok(previousProof(world, 2, { world, level: 1 }));
+    assert.ok(!previousProof(world, 1, { world, level: 1 }));
+    previous = { world, level: size };
+  }
+  assert.ok(!previousProof("ProofTheory", 1, previous));
+  assert.ok(previousProof("ProofTheory", 2, { world: "ProofTheory", level: 1 }));
 });

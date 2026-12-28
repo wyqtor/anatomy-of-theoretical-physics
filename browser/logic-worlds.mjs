@@ -45,3 +45,13 @@ export function logicProgress(id, progress) {
   }
   return data ? { ...progress, data } : progress;
 }
+
+// Preserve the inventory's "just proved" highlight on entry to a new chapter.
+export function previousProof(world, level, tile) {
+  const index = chapters.findIndex(([id]) => id === world);
+  if (level === 1 && index > 0) {
+    const [prior, last] = locate(chapters[index - 1][1]);
+    return tile.world === prior && tile.level === last;
+  }
+  return tile.world === world && tile.level === level - 1;
+}

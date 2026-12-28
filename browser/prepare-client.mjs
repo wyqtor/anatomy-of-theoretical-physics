@@ -37,3 +37,16 @@ edit(tree, "return get(worldCompletedAtom(worldId)) ?? false",
 const pathModule = join(port, "node_modules/vscode/vscode/src/vs/base/common/path.js");
 edit(pathModule, "const platformIsWin32 = (platform === 'win32');",
   "import { isWindows } from './platform.js';\nconst platformIsWin32 = isWindows || (platform === 'win32');");
+
+// Add proof origins after every staging pass, including the client's prebuild.
+for (const file of ["logic-worlds.mjs", "link-logic.mjs"]) {
+  copyFileSync(new URL("./" + file, import.meta.url), join(port, "scripts", file));
+}
+const stage = join(port, "scripts/stage-game-assets.sh");
+const copy = '    cp "$SRC"/.lake/gamedata/*.json "$PUB/data/$id/"';
+edit(stage, copy, copy + '\n    node "$HERE/scripts/link-logic.mjs" "$PUB/data/$id"');
+const list = join(port, "client/src/components/inventory/inventory_list.tsx");
+edit(list, 'import React from "react"',
+  'import React from "react"\nimport { previousProof } from "../../store/logic-worlds.mjs"');
+edit(list, "x.world == worldId && x.level == levelId - 1",
+  "previousProof(worldId, levelId, x)");
