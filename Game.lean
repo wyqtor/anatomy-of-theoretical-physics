@@ -1,9 +1,6 @@
 import Game.Levels.Logic
-import Game.Levels.Cases
 import Game.Levels.Contraposition
-import Game.Levels.Gates
 import Game.Levels.Quantifiers
-import Game.Levels.Witnesses
 import Game.Levels.ProofTheory
 import Game.Levels.Axioms
 import Game.Levels.Constructions
@@ -24,13 +21,13 @@ Frederic Schuller's *Lectures on the Geometric Anatomy of Theoretical Physics*, 
 Lectures 1 to 4 are complete: every statement that the notes prove, most of those that they leave to you (*it is easy to check*), and the topology sheet. After that comes a
 glimpse of Lecture 9.
 
-**If you have never used Lean**, start with *Logic 1 · First proofs*. Lecture 1 opens with six short worlds. Their 30 levels include three boss proofs that use only tools you already have.
+**If you have never used Lean**, start with *Logic 1 · Proofs and cases*. Each of the three opening worlds has a boss proof using only tools you already have.
 
-**Evidence.** From your first implication to a fault diagnosis in *First proofs* and *Proof by cases*.
+**Proofs and cases** takes you from a single implication to diagnosing a faulty port.
 
-**Circuits.** Build proofs in both directions and reconstruct implication from NAND in *Contraposition* and *NAND gates*. Count the possible truth tables.
+**Implication and NAND** asks you to prove a rule in both directions, then build it from one kind of gate.
 
-**Quantifiers.** Choose witnesses and certify an entire detector array in *Quantifiers* and *Choosing witnesses*.
+**Quantifiers and choice** asks when you can choose a witness. Use your answer to certify a whole detector array.
 
 The asterisk on the map marks the next world due for revision.
 
@@ -49,10 +46,10 @@ What is not in here from Lectures 1 to 4:
 - that the circle in the plane and the circle as a quotient of the line are the same space
 "
 
-Dependency Logic → Cases → Contraposition → Gates → Quantifiers → Witnesses
-Dependency Witnesses → ProofTheory
-Dependency Witnesses → Axioms → Constructions
-Dependency Witnesses → Maps → Equivalence → Numbers
+Dependency Logic → Contraposition → Quantifiers
+Dependency Quantifiers → ProofTheory
+Dependency Quantifiers → Axioms → Constructions
+Dependency Quantifiers → Maps → Equivalence → Numbers
 Dependency Maps → Topology → StandardTopology → NewTopologies
 Dependency StandardTopology → Convergence → Continuity → TangentSpace
 

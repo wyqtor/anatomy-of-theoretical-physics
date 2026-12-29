@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Witnesses"
-Level 1
+World "Quantifiers"
+Level 6
 Title "One key for every door"
 
 Introduction "Let `P x y` mean that key `y` opens door `x`. You have a master key. Someone points to a door and demands a key for it.

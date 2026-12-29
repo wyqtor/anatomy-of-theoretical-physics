@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Witnesses"
-Level 3
+World "Quantifiers"
+Level 8
 Title "The swap that fails"
 
 Introduction "Change one symbol on the right. Instead of preserving `x`, the sum must now be zero. Predict which player can still win.
