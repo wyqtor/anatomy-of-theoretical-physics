@@ -37,6 +37,11 @@ Statement choice_for_free (x : V) (hne : ∀ a : V, a ∈ x → ∃ b : V, b ∈
   · Hint "Use `{hs}` from right to left: the pick must lie in the union and satisfy the predicate."
     exact (hs (c a ha)).2 ⟨mem_BigUnion.2 ⟨a, ha, hc a ha⟩, a, ha, rfl⟩
   · Hint "Suppose `b` is another element of both `{a}` and `{s}`. Being in `{s}`, it is the pick of some `a'`."
+    Branch
+      intro b packed
+      Hint (strict := true) "Unpack `{packed}` into membership of the original set and membership of the selector."
+      Hint (strict := true) (hidden := true) "`obtain ⟨hba, hbs⟩ := {packed}`"
+      obtain ⟨hba, hbs⟩ := packed
     rintro b ⟨hba, hbs⟩
     obtain ⟨-, a', ha', rfl⟩ := (hs b).1 hbs
     Hint "Either `{a'}` is `{a}`, or it is not. What does `{hdisj}` say in the second case?"

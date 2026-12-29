@@ -25,6 +25,11 @@ Statement keep_or_send (P : V → Prop) (w : V) :
   · Hint "Supply the value, the reason why it is related to `{x}`, and leave uniqueness for later: `refine ⟨_, Or.inl ⟨_, _⟩, ?_⟩`."
     refine ⟨x, Or.inl ⟨hx, rfl⟩, ?_⟩
     Hint "`rintro y (⟨-, h⟩ | ⟨h, -⟩)` takes another candidate `y` and the two reasons it might have."
+    Branch
+      intro y packed
+      Hint (strict := true) "Split `{packed}` according to whether the input passed the test. Keep the equality in the first case and the conflicting test result in the second."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with ⟨-, h⟩ | ⟨h, -⟩`"
+      rcases packed with ⟨-, h⟩ | ⟨h, -⟩
     rintro y (⟨-, h⟩ | ⟨h, -⟩)
     · Hint "`{h}` is the equation you need, the wrong way round. `h.symm` turns an equation `h` around."
       exact h.symm
@@ -33,6 +38,11 @@ Statement keep_or_send (P : V → Prop) (w : V) :
       refine ⟨x, ?_, ?_⟩
       Hint (strict := true) "The test failed. Keeping the input would require it to equal the fallback, which is not guaranteed. Retry `refine` and use the fallback."
     refine ⟨w, Or.inr ⟨hx, rfl⟩, ?_⟩
+    Branch
+      intro y packed
+      Hint (strict := true) "Split `{packed}` into the two ways to produce this output. Keep the conflicting test result or the fallback equality."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with ⟨h, -⟩ | ⟨-, h⟩`"
+      rcases packed with ⟨h, -⟩ | ⟨-, h⟩
     rintro y (⟨h, -⟩ | ⟨-, h⟩)
     · exact absurd h hx
     · exact h.symm

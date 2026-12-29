@@ -23,6 +23,11 @@ Statement representatives {M : Type} {r : M → M → Prop} (h : Equivalence r) 
     refine ⟨∅, ?_⟩
     Hint (strict := true) "Taking nobody leaves every inhabited class without a representative. Undo `refine`. Choose once per class, even if it has several names."
   have hne : ∀ c : Set M, (∃ m, c = cls r m) → ∃ x, x ∈ c := by
+    Branch
+      intro c packed
+      Hint (strict := true) "Unpack `{packed}` to name a representative and replace the class by its definition."
+      Hint (strict := true) (hidden := true) "`obtain ⟨m, rfl⟩ := {packed}`"
+      obtain ⟨m, rfl⟩ := packed
     rintro c ⟨m, rfl⟩
     exact ⟨m, h.refl m⟩
   choose g hg using hne
@@ -32,6 +37,11 @@ Statement representatives {M : Type} {r : M → M → Prop} (h : Equivalence r) 
   intro m
   refine ⟨g (cls r m) ⟨m, rfl⟩, ⟨⟨cls r m, ⟨m, rfl⟩, rfl⟩, hg (cls r m) ⟨m, rfl⟩⟩, ?_⟩
   Hint "Uniqueness: another element of `R` in this class is the pick of some class `cls {r} m'`."
+  Branch
+    intro y packed
+    Hint (strict := true) "Unpack `{packed}` to recover which class supplied this pick and why the pick also belongs to the class under consideration."
+    Hint (strict := true) (hidden := true) "`obtain ⟨⟨c, ⟨m', hm'⟩, hy⟩, hym⟩ := {packed}`"
+    obtain ⟨⟨c, ⟨m', hm'⟩, hy⟩, hym⟩ := packed
   rintro y ⟨⟨c, ⟨m', hm'⟩, hy⟩, hym⟩
   have hyc := hg c ⟨m', hm'⟩
   rw [← hy, hm'] at hyc

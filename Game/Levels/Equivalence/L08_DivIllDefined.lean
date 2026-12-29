@@ -13,6 +13,11 @@ open Schuller
 /-- There is no map $\star$ on classes with $[a] \star [b] = \frac a b$ for all $a, b$. -/
 Statement div_ill_defined : ¬ ∃ op : Set ℤ → Set ℤ → ℚ,
     ∀ a b : ℤ, op (cls SameParity a) (cls SameParity b) = (a : ℚ) / b := by
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to get the proposed operation and its rule for representatives."
+    Hint (strict := true) (hidden := true) "`obtain ⟨op, h⟩ := {packed}`"
+    obtain ⟨op, h⟩ := packed
   rintro ⟨op, h⟩
   Hint "Find two representatives of the same class. For example `[1] = [3]`:
   `have e1 : cls SameParity 1 = cls SameParity 3 := class_eq parity_equiv ⟨-1, rfl⟩`."

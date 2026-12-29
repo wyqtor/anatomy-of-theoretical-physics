@@ -15,6 +15,11 @@ variable {V : Type} [SchullerZF V]
 
 /-- There is no set $u$ with $\forall x,\ x \in u$. -/
 Statement no_universe : ¬ ∃ u : V, ∀ x : V, x ∈ u := by
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to name the universal set and its promise about every element."
+    Hint (strict := true) (hidden := true) "`obtain ⟨u, hu⟩ := {packed}`"
+    obtain ⟨u, hu⟩ := packed
   rintro ⟨u, hu⟩
   Hint "Carve something out of `{u}`. Which predicate would bring Russell back?"
   Hint (hidden := true) "`obtain ⟨r, hr⟩ := comprehension (fun x : V => x ∉ x) {u}`"

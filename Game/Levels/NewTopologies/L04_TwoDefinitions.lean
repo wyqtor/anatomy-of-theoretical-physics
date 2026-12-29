@@ -17,7 +17,12 @@ Statement two_definitions {M : Type} {r : M → M → Prop} (h : Equivalence r) 
     (hU : ∀ c ∈ U, ∃ m, c = cls r m) : ⋃₀ U = cls r ⁻¹' U := by
   ext x
   constructor
-  · rintro ⟨c, hc, hx⟩
+  · Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` to name the class that contains the point and belongs to the family."
+      Hint (strict := true) (hidden := true) "`obtain ⟨c, hc, hx⟩ := {packed}`"
+      obtain ⟨c, hc, hx⟩ := packed
+    rintro ⟨c, hc, hx⟩
     obtain ⟨m, rfl⟩ := hU c hc
     Hint "The goal is `[{x}] ∈ U`. You know `[{m}] ∈ U` and `{x} ∈ [{m}]`. Which theorem about classes helps?"
     rw [Set.mem_preimage, class_eq h hx]

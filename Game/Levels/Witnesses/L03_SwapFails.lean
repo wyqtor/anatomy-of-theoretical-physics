@@ -25,6 +25,11 @@ Statement swap_fails : (∀ x : ℝ, ∃ y : ℝ, x + y = 0) ∧ ¬ ∃ y : ℝ,
     simp
   · Hint "Suppose someone claims to have a universal inverse. What evidence must come with it?"
     Hint (hidden := true) "`rintro ⟨y, hy⟩`"
+    Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` to name the fixed inverse and the promise it makes for every input."
+      Hint (strict := true) (hidden := true) "`obtain ⟨y, hy⟩ := {packed}`"
+      obtain ⟨y, hy⟩ := packed
     rintro ⟨y, hy⟩
     Hint (strict := true) "One test can always be passed. What would two different tests force?"
     Hint (strict := true) (hidden := true) "Try zero with `have h0 := {hy} 0`."

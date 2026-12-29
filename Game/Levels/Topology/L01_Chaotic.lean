@@ -24,6 +24,14 @@ Statement chaotic : IsTopology ({∅, univ} : Set (Set M)) := by
   · simp
   · Hint "Two members of `\{∅, M}`, each of which is `∅` or `M`. `rintro U (rfl | rfl) V (rfl | rfl)` gives you all four combinations, and
     `<;> simp` after it closes each of them."
+    Branch
+      intro U hU
+      Hint (strict := true) "Use `{hU}` to split the first open set into cases. Repeat the split for the other set in each case."
+      Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl`"
+      intro V hV
+      Hint (strict := true) "Both open sets are named. Split on the first membership, then split on the second in each case."
+      Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl <;> rcases {hV} with rfl | rfl <;> simp`"
+      rcases hU with rfl | rfl <;> rcases hV with rfl | rfl <;> simp
     rintro U (rfl | rfl) V (rfl | rfl) <;> simp
   · Hint "Schuller splits on whether `M ∈ C`. Do the same with `by_cases`."
     intro C hC

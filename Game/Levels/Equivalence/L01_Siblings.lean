@@ -12,6 +12,11 @@ Take two siblings, Ann and Bob. Ann is a sibling of Bob, Bob is a sibling of Ann
 /-- If a relation is symmetric and transitive, and nobody is related to themselves, then nobody is related to anybody. -/
 Statement siblings {M : Type} (r : M → M → Prop) (hsymm : ∀ p q, r p q → r q p)
     (htrans : ∀ p q s, r p q ∧ r q s → r p s) (hirr : ∀ p, ¬ r p p) : ¬ ∃ p q, r p q := by
+  Branch
+    intro packed
+    Hint (strict := true) "Who are the two siblings? Unpack `{packed}` to get both people and the relation between them."
+    Hint (strict := true) (hidden := true) "`obtain ⟨p, q, h⟩ := {packed}`"
+    obtain ⟨p, q, h⟩ := packed
   rintro ⟨p, q, h⟩
   Hint "Who objects to `{r} {p} {p}`?"
   apply hirr p

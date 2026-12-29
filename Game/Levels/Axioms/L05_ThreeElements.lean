@@ -28,6 +28,11 @@ Statement three_elements (a b c : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a �
   rw [hu z]
   constructor
   · Hint "An element of the union lies in some `y ∈ {r}`. Which sets can that `y` be?"
+    Branch
+      intro packed
+      Hint (strict := true) "Which member of the family contains the point? Unpack `{packed}` to find it and both membership proofs."
+      Hint (strict := true) (hidden := true) "`obtain ⟨y, hy, hz⟩ := {packed}`"
+      obtain ⟨y, hy, hz⟩ := packed
     rintro ⟨y, hy, hz⟩
     rcases (hr y).1 hy with rfl | rfl
     · rcases (hp z).1 hz with h | h
@@ -38,6 +43,11 @@ Statement three_elements (a b c : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a �
       · exact Or.inr (Or.inr h)
       · exact Or.inr (Or.inr h)
   · Hint "In each of the three cases, say *which* of the two sets in `{r}` contains `{z}`."
+    Branch
+      intro packed
+      Hint (strict := true) "Split `{packed}` into three cases, one for each possible element."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with h | h | h`"
+      rcases packed with h | h | h
     rintro (h | h | h)
     · exact ⟨p, (hr p).2 (Or.inl rfl), (hp z).2 (Or.inl h)⟩
     · exact ⟨p, (hr p).2 (Or.inl rfl), (hp z).2 (Or.inr h)⟩

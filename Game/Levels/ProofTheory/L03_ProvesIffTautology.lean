@@ -13,7 +13,12 @@ open Schuller Schuller.Formula
 /-- $\vdash p$ if, and only if, $p$ is a tautology. -/
 Statement proves_iff_tautology (p : Formula) : Proves [] p ↔ Tautology p := by
   constructor
-  · rintro ⟨ls, h⟩
+  · Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` to get the preceding lines and the proof ending in the formula."
+      Hint (strict := true) (hidden := true) "`obtain ⟨ls, h⟩ := {packed}`"
+      obtain ⟨ls, h⟩ := packed
+    rintro ⟨ls, h⟩
     Hint "`{h}` is a proof whose last line is `{p}`. Use last level, and let `simp` check that `{p}` is one of its lines."
     apply every_line_tautology h
     simp

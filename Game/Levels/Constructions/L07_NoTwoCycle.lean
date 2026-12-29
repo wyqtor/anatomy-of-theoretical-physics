@@ -13,6 +13,11 @@ variable {V : Type} [SchullerZF V]
 /-- No two sets contain each other: $\neg(a \in b \wedge b \in a)$. -/
 Statement no_two_cycle (a b : V) : ¬ (a ∈ b ∧ b ∈ a) := by
   Hint "Assume both memberships hold."
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` into the two directions of the membership loop."
+    Hint (strict := true) (hidden := true) "`obtain ⟨hab, hba⟩ := {packed}`"
+    obtain ⟨hab, hba⟩ := packed
   rintro ⟨hab, hba⟩
   Hint "Foundation needs a *non-empty* set to act on. Last time it was `\{x}`. Which set built from `{a}` and `{b}` do you feed it now?"
   Hint (hidden := true) "`obtain ⟨y, hy, hdisj⟩ := foundation' (Pair {a} {b}) ⟨{a}, mem_Pair.2 (Or.inl rfl)⟩`"

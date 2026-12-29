@@ -13,6 +13,11 @@ open Schuller
 Statement circle_point_not_open :
     {x : ↥UnitCircle | (x : Rd 2) = pt 1 0} ∉ induced UnitCircle (Ostd (Rd 2)) := by
   Hint "Suppose there is an open `U` that cuts out this point: `rintro ⟨U, hU, h⟩`."
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to name the open set in the plane and the equation describing its restriction."
+    Hint (strict := true) (hidden := true) "`obtain ⟨U, hU, h⟩ := {packed}`"
+    obtain ⟨U, hU, h⟩ := packed
   rintro ⟨U, hU, h⟩
   Hint "Read `{h}` point by point: `have key : ∀ x : ↥UnitCircle, (x : Rd 2) = pt 1 0 ↔ (x : Rd 2) ∈ {U} := Set.ext_iff.1 {h}`."
   have key : ∀ x : ↥UnitCircle, (x : Rd 2) = pt 1 0 ↔ (x : Rd 2) ∈ U := Set.ext_iff.1 h

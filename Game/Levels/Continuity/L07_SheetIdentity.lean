@@ -35,7 +35,12 @@ Statement sheet_identity :
       Hint "`{h3}` is `1 = 0` in disguise."
       have h4 : (1 : Fin 4) = 0 := h3
       exact absurd h4 (by decide)
-  · rintro S (rfl | rfl)
+  · Branch
+      intro S packed
+      Hint (strict := true) "Use `{packed}` to replace the target open set by the empty set or the whole space."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with rfl | rfl`"
+      rcases packed with rfl | rfl
+    rintro S (rfl | rfl)
     · simp
     · simp
 

@@ -29,10 +29,20 @@ Statement comprehension (P : V → Prop) (m : V) : ∃ s : V, ∀ z : V, z ∈ s
     rw [hs z]
     constructor
     · Hint "`{z}` is the image of some `x ∈ {m}`. Either `x` was kept, or it was sent to `{w}`."
+      Branch
+        intro packed
+        Hint (strict := true) "Unpack `{packed}` to recover the input and separate the two ways to produce the output."
+        Hint (strict := true) (hidden := true) "`obtain ⟨x, hx, ⟨hPx, rfl⟩ | ⟨-, rfl⟩⟩ := {packed}`"
+        obtain ⟨x, hx, ⟨hPx, rfl⟩ | ⟨-, rfl⟩⟩ := packed
       rintro ⟨x, hx, ⟨hPx, rfl⟩ | ⟨-, rfl⟩⟩
       · exact ⟨hx, hPx⟩
       · exact ⟨hwm, hw⟩
-    · rintro ⟨hz, hPz⟩
+    · Branch
+        intro packed
+        Hint (strict := true) "Unpack `{packed}` to see why the input belongs and why it passes the test."
+        Hint (strict := true) (hidden := true) "`obtain ⟨hz, hPz⟩ := {packed}`"
+        obtain ⟨hz, hPz⟩ := packed
+      rintro ⟨hz, hPz⟩
       Hint "Which `x` is sent to `{z}`?"
       exact ⟨z, hz, Or.inl ⟨hPz, rfl⟩⟩
   · Hint "Nothing in `{m}` satisfies `{P}`. Which set should the answer be?"

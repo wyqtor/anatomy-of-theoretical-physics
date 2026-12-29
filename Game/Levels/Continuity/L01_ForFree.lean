@@ -22,6 +22,8 @@ Statement for_free {M N : Type} (OM : Set (Set M)) (ON : Set (Set N)) (hM : IsTo
   · Hint "Only two sets to check. What are their pre-images?"
     Branch
       intro S hS
+      Hint (strict := true) "Split `{hS}` into the two possible open sets. What is the pre-image in each case?"
+      Hint (strict := true) (hidden := true) "`rcases {hS} with rfl | rfl`"
       exfalso
       Hint (strict := true) "The target has two perfectly good open sets. Undo `exfalso` and split `{hS}`. Which two pre-images must every topology contain?"
     rintro S (rfl | rfl)

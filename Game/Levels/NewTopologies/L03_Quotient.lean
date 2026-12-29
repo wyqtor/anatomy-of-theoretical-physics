@@ -28,6 +28,11 @@ Statement quotient_isTopology {M Q : Type} (q : M → Q) (O : Set (Set M)) (hO :
       unfold Schuller.quotientTop
       Hint (strict := true) "The union lives in the target. The union axiom you have lives in the source. Undo `unfold` to return to the shorter display, then use `{h3}` on the family of pre-images. What does `preim_union` say about its union?"
     have h := h3 {S | ∃ V ∈ C, S = q ⁻¹' V} (by
+      Branch
+        intro S packed
+        Hint (strict := true) "Unpack `{packed}` to recover the target set and replace the source set by its pre-image."
+        Hint (strict := true) (hidden := true) "`obtain ⟨V, hV, rfl⟩ := {packed}`"
+        obtain ⟨V, hV, rfl⟩ := packed
       rintro S ⟨V, hV, rfl⟩
       exact hC hV)
     Hint "And its union is the pre-image of the union: `preim_union`, read from right to left."

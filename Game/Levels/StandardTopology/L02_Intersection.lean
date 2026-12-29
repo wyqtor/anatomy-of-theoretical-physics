@@ -12,6 +12,11 @@ open Schuller
 Statement std_inter {X : Type} [MetricSpace X] (U : Set X) (hU : U ∈ Ostd X) (V : Set X) (hV : V ∈ Ostd X) :
     U ∩ V ∈ Ostd X := by
   rw [mem_Ostd] at *
+  Branch
+    intro p packed
+    Hint (strict := true) "Unpack `{packed}` into the two membership proofs. Each one lets you ask for a radius."
+    Hint (strict := true) (hidden := true) "`obtain ⟨hpU, hpV⟩ := {packed}`"
+    obtain ⟨hpU, hpV⟩ := packed
   rintro p ⟨hpU, hpV⟩
   Hint "Get the two radii."
   obtain ⟨r₁, hr₁, h₁⟩ := hU p hpU

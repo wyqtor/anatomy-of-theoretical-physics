@@ -18,7 +18,12 @@ Statement coarsest_finest {M : Type} (O : Set (Set M)) (hO : IsTopology O) :
     Hint (strict := true) "The chaotic and discrete examples show these axioms are consistent. Undo `exfalso`. Which two sets must every topology contain?"
   obtain ⟨h0, h1, h2, h3⟩ := hO
   constructor
-  · rintro U (rfl | rfl)
+  · Branch
+      intro U packed
+      Hint (strict := true) "Use `{packed}` to split into the empty set and the whole space."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with rfl | rfl`"
+      rcases packed with rfl | rfl
+    rintro U (rfl | rfl)
     · exact h0
     · exact h1
   · intro U hU

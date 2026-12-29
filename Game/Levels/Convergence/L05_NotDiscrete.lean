@@ -11,6 +11,11 @@ open Schuller Set
 
 /-- $q(n) = 1 - \frac{1}{n+1}$ converges to no point of $(\mathbb R, \mathcal P(\mathbb R))$. -/
 Statement not_discrete : ¬ ∃ a, ConvergesTo (univ : Set (Set ℝ)) (fun n : ℕ => 1 - 1 / ((n : ℝ) + 1)) a := by
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to name the proposed limit and its convergence proof."
+    Hint (strict := true) (hidden := true) "`obtain ⟨a, h⟩ := {packed}`"
+    obtain ⟨a, h⟩ := packed
   rintro ⟨a, h⟩
   Branch
     unfold ConvergesTo at h

@@ -16,6 +16,11 @@ variable {V : Type} [SchullerZF V]
 /-- There is no set $u$ with $\forall x : (x \notin x \Leftrightarrow x \in u)$. -/
 Statement russell : ¬ ∃ u : V, ∀ x : V, x ∉ x ↔ x ∈ u := by
   Hint "A goal `¬ P` is the implication `P → False`. Assume such a `u` exists and take it apart."
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to name the proposed set and its membership rule."
+    Hint (strict := true) (hidden := true) "`obtain ⟨u, hu⟩ := {packed}`"
+    obtain ⟨u, hu⟩ := packed
   rintro ⟨u, hu⟩
   Hint "`{hu}` holds for *every* `x`. Substitute the one that hurts."
   Hint (hidden := true) "`have h := {hu} {u}`"

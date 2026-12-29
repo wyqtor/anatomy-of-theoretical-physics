@@ -12,6 +12,11 @@ open Schuller
 Statement two_sets :
     ¬ IsFinTopology ({∅, {0}, {1}, {0, 1, 2, 3}} : Finset (Finset (Fin 4))) := by
   Hint "`decide` would do it, but it would not tell you *why*. Assume that it is a topology and take out the axioms: `rintro ⟨h0, h1, h2, h3⟩`."
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` into all four topology axioms. Which one lets you combine the two singletons?"
+    Hint (strict := true) (hidden := true) "`obtain ⟨h0, h1, h2, h3⟩ := {packed}`"
+    obtain ⟨h0, h1, h2, h3⟩ := packed
   rintro ⟨h0, h1, h2, h3⟩
   Hint "Which subfamily `C` causes trouble? `have h := {h3} \{...} (by decide)` tells you that its union is open."
   Hint (hidden := true) "`have h := {h3} \{\{0}, \{1}} (by decide)`"

@@ -14,6 +14,19 @@ Statement exists_def {X : Type} (P : X → Prop) : (∃ x, P x) ↔ ¬ ∀ x, ¬
   constructor
   · Hint "How many successes does it take to refute universal failure?"
     Hint (hidden := true) "`rintro ⟨x, hx⟩ h`"
+    Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` to name the successful candidate and the proof of success."
+      Hint (strict := true) (hidden := true) "`obtain ⟨x, hx⟩ := {packed}`"
+      obtain ⟨x, hx⟩ := packed
+      Hint (strict := true) "Now introduce the claim of universal failure."
+      Hint (strict := true) (hidden := true) "`intro h`"
+      intro h
+    Branch
+      intro packed h
+      Hint (strict := true) "Unpack `{packed}` to name the successful candidate and the proof of success."
+      Hint (strict := true) (hidden := true) "`obtain ⟨x, hx⟩ := {packed}`"
+      obtain ⟨x, hx⟩ := packed
     rintro ⟨x, hx⟩ h
     Hint "Test the universal claim on the witness."
     Hint (hidden := true) "`exact {h} {x} {hx}`. The first input produces a denial that takes the second input."

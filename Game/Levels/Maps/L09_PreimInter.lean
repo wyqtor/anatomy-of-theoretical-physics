@@ -11,7 +11,12 @@ Statement preim_inter {A B : Type} (φ : A → B) (C : Set (Set B)) :
     φ ⁻¹' (⋂₀ C) = ⋂₀ {S | ∃ V ∈ C, S = φ ⁻¹' V} := by
   ext a
   constructor
-  · rintro h S ⟨V, hV, rfl⟩
+  · Branch
+      intro h S packed
+      Hint (strict := true) "Unpack `{packed}` to recover the set whose pre-image you are testing. Use the equation to substitute that pre-image."
+      Hint (strict := true) (hidden := true) "`obtain ⟨V, hV, rfl⟩ := {packed}`"
+      obtain ⟨V, hV, rfl⟩ := packed
+    rintro h S ⟨V, hV, rfl⟩
     exact h V hV
   · intro h V hV
     Hint "Feed `{h}` the right member of the family."

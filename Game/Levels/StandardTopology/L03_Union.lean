@@ -11,6 +11,11 @@ Statement std_union {X : Type} [MetricSpace X] (C : Set (Set X)) (hC : C ⊆ Ost
     ⋃₀ C ∈ Ostd X := by
   rw [mem_Ostd]
   Hint "A point of the union lies in some member of `{C}`: `rintro p ⟨U, hUC, hpU⟩`."
+  Branch
+    intro p packed
+    Hint (strict := true) "Which open set contains the point? Unpack `{packed}` into a set, its place in the family and the point’s membership in it."
+    Hint (strict := true) (hidden := true) "`obtain ⟨U, hUC, hpU⟩ := {packed}`"
+    obtain ⟨U, hUC, hpU⟩ := packed
   rintro p ⟨U, hUC, hpU⟩
   Hint "`{hC}` turns a member of `{C}` into an open set."
   Branch

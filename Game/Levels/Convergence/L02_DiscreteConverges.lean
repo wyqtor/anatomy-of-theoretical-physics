@@ -18,7 +18,20 @@ Statement discrete_converges {M : Type} (q : ℕ → M) (a : M) :
       refine ⟨0, ?_⟩
       Hint (strict := true) "A convergent sequence may start with a long run of other values. Undo `refine`. Let convergence supply the cutoff by testing the singleton of the limit."
     exact h {a} trivial rfl
-  · rintro ⟨N, hN⟩ U hU ha
+  · Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` to name the cutoff and its guarantee for all later terms."
+      Hint (strict := true) (hidden := true) "`obtain ⟨N, hN⟩ := {packed}`"
+      obtain ⟨N, hN⟩ := packed
+      Hint (strict := true) "Now take any open set containing the limit."
+      Hint (strict := true) (hidden := true) "`intro U hU ha`"
+      intro U hU ha
+    Branch
+      intro packed U hU ha
+      Hint (strict := true) "Unpack `{packed}` to name the cutoff and its guarantee for all later terms."
+      Hint (strict := true) (hidden := true) "`obtain ⟨N, hN⟩ := {packed}`"
+      obtain ⟨N, hN⟩ := packed
+    rintro ⟨N, hN⟩ U hU ha
     refine ⟨N, ?_⟩
     intro n hn
     rw [hN n hn]

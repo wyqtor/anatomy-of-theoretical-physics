@@ -17,8 +17,9 @@ Statement forall_iff_not_exists {X : Type} (P : X → Prop) : (∀ x, P x) ↔ �
       intro h
       Hint "To rule out a counterexample, assume one with `intro counter`."
       intro counter
-      Hint "Which object is supposed to fail? Unpack the counterexample."
-      Hint (hidden := true) "`obtain ⟨x, hx⟩ := {counter}`"
+      Hint (strict := true) "Which object is supposed to fail? Unpack the counterexample."
+      Hint (strict := true) (hidden := true) "`obtain ⟨x, hx⟩ := {counter}`"
+      obtain ⟨x, hx⟩ := counter
     rintro h ⟨x, hx⟩
     Hint (strict := true) "Put both claims to the test on the very same object."
     Hint (strict := true) (hidden := true) "`exact {hx} ({h} {x})`. The parentheses make the result of `{h} {x}` the input to `{hx}`."

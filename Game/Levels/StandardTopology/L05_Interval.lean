@@ -15,6 +15,11 @@ open Schuller Set
 /-- $(a, b) \in \mathcal O_{\mathrm{std}}$. -/
 Statement interval_open (a b : ℝ) : Ioo a b ∈ Ostd ℝ := by
   rw [mem_Ostd_real]
+  Branch
+    intro p packed
+    Hint (strict := true) "Unpack `{packed}` into a lower and an upper bound. Which endpoint is closer?"
+    Hint (strict := true) (hidden := true) "`obtain ⟨h1, h2⟩ := {packed}`"
+    obtain ⟨h1, h2⟩ := packed
   rintro p ⟨h1, h2⟩
   Hint "Draw the line with `{a}`, `{p}` and `{b}` on it. How far can you go from `{p}` in both directions?"
   Hint (hidden := true) "`refine ⟨min ({p} - {a}) ({b} - {p}), lt_min (by linarith) (by linarith), ?_⟩`"
@@ -25,6 +30,11 @@ Statement interval_open (a b : ℝ) : Ioo a b ∈ Ostd ℝ := by
     refine ⟨b - p, by linarith, ?_⟩
     Hint (strict := true) "What if the left endpoint is closer? Retry `refine` with a radius that cannot cross either endpoint."
   refine ⟨min (p - a) (b - p), lt_min (by linarith) (by linarith), ?_⟩
+  Branch
+    intro x packed
+    Hint (strict := true) "Unpack `{packed}` into the two bounds on this new point. Compare each bound with the corresponding endpoint."
+    Hint (strict := true) (hidden := true) "`obtain ⟨h3, h4⟩ := {packed}`"
+    obtain ⟨h3, h4⟩ := packed
   rintro x ⟨h3, h4⟩
   Hint "`linarith` needs to be told what `min` has to do with it: `min_le_left` and `min_le_right`."
   have h5 := min_le_left (p - a) (b - p)

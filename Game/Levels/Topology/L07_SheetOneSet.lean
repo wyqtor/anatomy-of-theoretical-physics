@@ -16,6 +16,14 @@ Statement one_set {M : Type} (A : Set M) : IsTopology ({∅, A, univ} : Set (Set
   · simp
   · simp
   · Hint "Nine combinations this time, but the pattern from the chaotic topology still works."
+    Branch
+      intro U hU
+      Hint (strict := true) "Use `{hU}` to split the first open set into cases. Repeat the split for the other set in each case."
+      Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl | rfl`"
+      intro V hV
+      Hint (strict := true) "Both open sets are named. Split on the first membership, then split on the second in each case."
+      Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl | rfl <;> rcases {hV} with rfl | rfl | rfl <;> simp`"
+      rcases hU with rfl | rfl | rfl <;> rcases hV with rfl | rfl | rfl <;> simp
     rintro U (rfl | rfl | rfl) V (rfl | rfl | rfl) <;> simp
   · intro C hC
     Hint "Who decides what the union is? First ask for `M`, then for `A`."
@@ -35,7 +43,12 @@ Statement one_set {M : Type} (A : Set M) : IsTopology ({∅, A, univ} : Set (Set
         Hint "The union is `{A}`: everything in it comes from a member of `{C}`, and each member is `∅` or `{A}`."
         ext x
         constructor
-        · rintro ⟨U, hU, hx⟩
+        · Branch
+            intro packed
+            Hint (strict := true) "Unpack `{packed}` to find a member of the family that contains the point. Which of the three sets can it be?"
+            Hint (strict := true) (hidden := true) "`obtain ⟨U, hU, hx⟩ := {packed}`"
+            obtain ⟨U, hU, hx⟩ := packed
+          rintro ⟨U, hU, hx⟩
           rcases hC hU with rfl | rfl | rfl
           · exact hx.elim
           · exact hx

@@ -11,9 +11,19 @@ Statement preim_diff {A B : Type} (φ : A → B) (U V : Set B) :
   ext a
   Hint "Membership in `{U} \\ {V}` is a pair: a proof of `∈ {U}` and a proof of `∉ {V}`."
   constructor
-  · rintro ⟨h1, h2⟩
+  · Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` into membership of the first set and exclusion from the second. Reuse those two facts in order."
+      Hint (strict := true) (hidden := true) "`obtain ⟨h1, h2⟩ := {packed}`"
+      obtain ⟨h1, h2⟩ := packed
+    rintro ⟨h1, h2⟩
     exact ⟨h1, h2⟩
-  · rintro ⟨h1, h2⟩
+  · Branch
+      intro packed
+      Hint (strict := true) "Unpack `{packed}` into membership of the first set and exclusion from the second. Reuse those two facts in order."
+      Hint (strict := true) (hidden := true) "`obtain ⟨h1, h2⟩ := {packed}`"
+      obtain ⟨h1, h2⟩ := packed
+    rintro ⟨h1, h2⟩
     exact ⟨h1, h2⟩
 
 Conclusion "Every step in the chain of equivalences in the notes just unfolds a definition, and so does yours. `rfl` would have done it too."

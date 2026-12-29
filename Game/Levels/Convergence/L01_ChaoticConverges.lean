@@ -20,6 +20,14 @@ Statement chaotic_converges {M : Type} (q : ℕ → M) (a : M) :
     intro U hU ha
     exfalso
     Hint (strict := true) "The whole space does contain the limit, so these assumptions can all hold. Undo `exfalso`. Split the open-set membership into the empty and whole cases."
+  Branch
+    intro U hU
+    Hint (strict := true) "Split `{hU}` into the two possible open sets. Take the membership of the limit in each case."
+    Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl <;> intro ha`"
+    intro ha
+    Hint (strict := true) "Which of the two open sets could contain the limit? Split `{hU}`."
+    Hint (strict := true) (hidden := true) "`rcases {hU} with rfl | rfl`"
+    rcases hU with rfl | rfl
   rintro U (rfl | rfl) ha
   · Hint "`{ha}` says that `{a}` is an element of the empty set."
     exact ha.elim

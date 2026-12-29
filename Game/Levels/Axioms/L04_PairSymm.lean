@@ -20,9 +20,19 @@ Statement pair_symm {x y p q : V} (hp : ∀ z : V, z ∈ p ↔ (z = x ∨ z = y)
   rw [hp z, hq z]
   Hint "This is a statement of pure logic now."
   constructor
-  · rintro (h | h)
+  · Branch
+      intro packed
+      Hint (strict := true) "Split `{packed}` into the two possible equalities. Where does each one occur in the goal?"
+      Hint (strict := true) (hidden := true) "`rcases {packed} with h | h`"
+      rcases packed with h | h
+    rintro (h | h)
     · exact Or.inr h
     · exact Or.inl h
-  · rintro (h | h)
+  · Branch
+      intro packed
+      Hint (strict := true) "Split `{packed}` into the two possible equalities. Where does each one occur in the goal?"
+      Hint (strict := true) (hidden := true) "`rcases {packed} with h | h`"
+      rcases packed with h | h
+    rintro (h | h)
     · exact Or.inr h
     · exact Or.inl h

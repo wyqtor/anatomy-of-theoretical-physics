@@ -22,7 +22,12 @@ Statement relation_to_map {A B : Type} (R : A → B → Prop) (h : ∀ a, ∃! b
   · intro hb
     Hint "`{hu} {a} {b}` compares `{b}` with `{φ} {a}`. Mind the direction of the equation: `.symm` turns one around."
     exact (hu a b hb).symm
-  · rintro rfl
+  · Branch
+      intro packed
+      Hint (strict := true) "Use the equation in `{packed}` to replace the output by the chosen value."
+      Hint (strict := true) (hidden := true) "`rcases {packed} with rfl`"
+      rcases packed with rfl
+    rintro rfl
     exact hφ a
 
 NewDefinition symm

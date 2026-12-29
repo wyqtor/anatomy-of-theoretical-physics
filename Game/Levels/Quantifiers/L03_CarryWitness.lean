@@ -11,6 +11,11 @@ An existential assumption unpacks like a pair. This time its first component is 
 /-- $(\exists x,\ P(x)) \Rightarrow (\exists x,\ Q(x))$ given $\forall x,\ P(x) \Rightarrow Q(x)$. -/
 Statement logic_carry {X : Type} (P Q : X → Prop) (step : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x := by
   Hint (hidden := true) "Introduce and unpack in one step with `rintro ⟨a, ha⟩`."
+  Branch
+    intro packed
+    Hint (strict := true) "Unpack `{packed}` to name the sample and the evidence that it passed calibration."
+    Hint (strict := true) (hidden := true) "`obtain ⟨a, ha⟩ := {packed}`"
+    obtain ⟨a, ha⟩ := packed
   rintro ⟨a, ha⟩
   Hint "Which sample do you have evidence for?"
   Hint (hidden := true) "`refine ⟨{a}, ?_⟩`"
