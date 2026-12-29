@@ -59,6 +59,8 @@ jobs:
           cd lean4game
           node scripts/sweep/sweep.mjs all --games schuller || status=$?
           cat wasm/out/sweep/SUMMARY.md
+          # the script itself accepts a solution that fails in both versions of Lean
+          grep -Eq '^([0-9]+) levels\. pass \1, ' wasm/out/sweep/SUMMARY.md || status=1
           exit "${status:-0}"
       - name: build the web page
         run: cd lean4game && wasm/build-from-source.sh --lanes bundle --games schuller

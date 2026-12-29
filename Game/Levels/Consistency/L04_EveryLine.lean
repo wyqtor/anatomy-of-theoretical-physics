@@ -58,9 +58,9 @@ Statement every_line_tautology {ls : List Formula} (h : IsProof [] ls) :
         rcases hq with hA | hT | hM
         · simp at hA
         · exact hT
-        · Hint (hidden := true) "`obtain ⟨a, b, ha, hb, hM⟩ := {hM}`"
-          obtain ⟨a, b, ha, hb, hM⟩ := hM
-          exact M_preserves_tautology (hls_ih a ha) (hls_ih b hb) hM
+        Hint (hidden := true) "`obtain ⟨a, b, ha, hb, hM⟩ := {hM}`"
+        obtain ⟨a, b, ha, hb, hM⟩ := hM
+        exact M_preserves_tautology (hls_ih a ha) (hls_ih b hb) hM
       rcases hq with hA | hT | ⟨a, b, ha, hb, hM⟩
       · Hint "Reason (A). But there are no axioms, so `{hA}` is absurd. `simp` sees that."
         Hint (hidden := true) "`simp at {hA}`"

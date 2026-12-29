@@ -43,6 +43,6 @@ Statement (p q r : Prop) : p ∧ (q ∨ r) → (p ∧ q) ∨ (p ∧ r) := by
     Branch
       constructor
       · exact hp
-      · Hint (hidden := true) "`exact {hr}`"
-        exact hr
+      Hint (hidden := true) "`exact {hr}`"
+      exact hr
     exact ⟨hp, hr⟩
