@@ -28,11 +28,7 @@ Statement pair_symm {x y p q : V} (hp : ∀ z : V, z ∈ p ↔ (z = x ∨ z = y)
     rintro (h | h)
     · exact Or.inr h
     · exact Or.inl h
-  · Branch
-      intro packed
-      Hint (strict := true) "Split `{packed}` into the two possible equalities. Where does each one occur in the goal?"
-      Hint (strict := true) (hidden := true) "`rcases {packed} with h | h`"
-      rcases packed with h | h
-    rintro (h | h)
+  -- Swapping x with y and p with q gives the same hint pattern in this half.
+  · rintro (h | h)
     · exact Or.inr h
     · exact Or.inl h

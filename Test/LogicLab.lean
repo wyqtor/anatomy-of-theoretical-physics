@@ -400,3 +400,105 @@ example {X Y : Type} [MetricSpace X] [MetricSpace Y] (f : X → Y)
   checkLabHint "Continuity" 4 "double distances" after refine ⟨tol, pos, ?_⟩
   exact to_epsilon_delta f hf point tol pos
 
+
+-- Also check that optional help actually matches the player's current context.
+elab "checkLabHelp " world:str idx:num snippet:str " after " seq:tacticSeq : tactic => do
+  let some level ← GameServer.getLevel? ⟨`MyGame, Name.mkSimple world.getString, idx.getNat⟩
+    | throwError "missing {world.getString} level {idx.getNat}"
+  let before ← saveState
+  evalTactic seq
+  let hints ← GameServer.findHints (← getMainGoal) level
+  let hidden := (hints.filter (fun h => h.hidden)).map (fun h => h.text)
+  unless hidden.size == 1 && hidden.any (fun s => s.contains snippet.getString) do
+    throwError "unexpected optional help at {world.getString} {idx.getNat}: {hidden.toList}"
+  before.restore
+
+open Schuller in
+example (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
+  unfold Nand
+  checkLabHint "Gates" 4 "One input holds" after constructor
+  constructor
+  · intro choice pair
+    obtain ⟨leftOff, rightOff⟩ := pair
+    rcases choice with yes | yes
+    · exact leftOff ⟨yes, yes⟩
+    · exact rightOff ⟨yes, yes⟩
+  · checkLabHint "Gates" 4 "Which input holds" after skip
+    intro deny
+    by_cases signal : p
+    · exact Or.inl signal
+    · right
+      by_contra absent
+      exact deny ⟨fun pp => signal pp.1, fun qq => absent qq.1⟩
+
+open Schuller in
+example (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
+  unfold Nand
+  checkLabHelp "Gates" 5 "Take the rule" after constructor
+  constructor
+  · checkLabHelp "Gates" 5 "inputPair" after intro rule inputPair
+    intro rule inputPair
+    obtain ⟨positive, deny⟩ := inputPair
+    exact deny ⟨rule positive, rule positive⟩
+  · checkLabHelp "Gates" 5 "firing detector" after skip
+    intro deny signal
+    by_contra absent
+    exact deny ⟨signal, fun qq => absent qq.1⟩
+
+-- Use different names from the model solutions. The concrete command must
+-- mention the player's hypothesis and disappear once the player unpacks it.
+open Schuller in
+example {X : Type} [MetricSpace X] (U : Set X) (hU : U ∈ Ostd X)
+    (V : Set X) (hV : V ∈ Ostd X) : U ∩ V ∈ Ostd X := by
+  checkLabHint "StandardTopology" 2 "membership proofs" after
+    rw [mem_Ostd] at *
+    intro x hx
+  checkLabHelp "StandardTopology" 2 "obtain ⟨hpU, hpV⟩ := hx" after
+    rw [mem_Ostd] at *
+    intro x hx
+  checkLabHint "StandardTopology" 2 "two radii" after
+    rw [mem_Ostd] at *
+    intro x hx
+    obtain ⟨a, b⟩ := hx
+  exact std_inter U hU V hV
+
+open Schuller in
+example {X : Type} [MetricSpace X] (C : Set (Set X)) (hC : C ⊆ Ostd X) :
+    ⋃₀ C ∈ Ostd X := by
+  checkLabHelp "StandardTopology" 3 "obtain ⟨U, hUC, hpU⟩ := hx" after
+    rw [mem_Ostd]
+    intro x hx
+  exact std_union C hC
+
+open Schuller Set in
+example (a b : ℝ) : Ioo a b ∈ Ostd ℝ := by
+  checkLabHelp "StandardTopology" 5 "obtain ⟨h1, h2⟩ := hx" after
+    rw [mem_Ostd_real]
+    intro x hx
+  exact interval_open a b
+
+example {A B : Type} (φ : A → B) (C : Set (Set B)) :
+    φ ⁻¹' (⋃₀ C) = ⋃₀ {S | ∃ V ∈ C, S = φ ⁻¹' V} := by
+  checkLabHelp "Maps" 8 "obtain ⟨V, hV, ha⟩ := hx" after
+    ext x
+    constructor
+    intro hx
+  exact preim_union φ C
+
+example {M : Type} (r : M → M → Prop) (hsymm : ∀ p q, r p q → r q p)
+    (htrans : ∀ p q s, r p q ∧ r q s → r p s) (hirr : ∀ p, ¬ r p p) : ¬ ∃ p q, r p q := by
+  checkLabHelp "Equivalence" 1 "obtain ⟨p, q, h⟩ := siblingsFound" after intro siblingsFound
+  exact siblings r hsymm htrans hirr
+
+open Schuller in
+example : Equivalence SameAngle := by
+  refine ⟨circle_relation.refl, ?_, ?_⟩
+  · checkLabHelp "NewTopologies" 5 "obtain ⟨n, hn⟩ := hx" after intro x y hx
+    intro x y hx
+    exact circle_relation.symm hx
+  · checkLabHelp "NewTopologies" 5 "obtain ⟨n, hn⟩ := hFirst" after intro x y z hFirst hNext
+    checkLabHelp "NewTopologies" 5 "obtain ⟨m, hm⟩ := hNext" after
+      intro x y z hFirst hNext
+      obtain ⟨k, hk⟩ := hFirst
+    intro x y z hxy hyz
+    exact circle_relation.trans hxy hyz

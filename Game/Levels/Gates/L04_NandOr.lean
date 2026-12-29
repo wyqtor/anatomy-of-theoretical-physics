@@ -17,7 +17,7 @@ Statement nand_or (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
   Hint (hidden := true) "`rw [← nand_not {p}, ← nand_not {q}]`"
   Branch
     unfold Nand
-    Hint (strict := true) "Both inverters are open. Keep going with `constructor`. Each inner gate now rejects a pair of identical inputs."
+    Hint (strict := true) "You expanded both inner gates. Keep going with `constructor`. Each inner denial now takes two copies of one input."
     Hint (strict := true) (hidden := true) "For the shorter route, retry the expansion and first use `rw [← nand_not {p}, ← nand_not {q}]`."
     constructor
     · Hint (strict := true) "One input holds. The forbidden pair denies that either input can be supplied twice."

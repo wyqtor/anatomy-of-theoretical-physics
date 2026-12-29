@@ -16,6 +16,7 @@ Statement nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
   Hint (hidden := true) "Simplify the repeated input with `rw [← nand_not {q}]`."
   Branch
     unfold Nand
+    Hint (strict := true) "You expanded the inner gate too. You can continue from here. Both directions have optional help."
     Hint (strict := true) (hidden := true) "Keep the inner gate open and use `constructor`. For the shortcut, retry the expansion and use `rw [← nand_not {q}]` first."
     constructor
     · Hint (strict := true) (hidden := true) "Take the rule and the forbidden pair with `intro f blocked`. How many copies of the output does the inner gate need?"
