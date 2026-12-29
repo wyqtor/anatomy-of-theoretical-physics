@@ -2,7 +2,7 @@
 name: Logic Lab browser playtest
 on:
   push:
-    branches: [logic-lab]
+    branches: [logic-lab, math-academy]
     paths:
       - 'Game.lean'
       - 'Game/**'
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: logic-lab-browser
+  group: logic-lab-browser-${{ github.ref_name }}
   cancel-in-progress: true
 
 env:
@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: check that saved games and bookmarks from earlier layouts still work
+        run: node --test browser/logic-worlds.test.mjs
       - name: get the browser version of lean4game
         run: |
           df -h /

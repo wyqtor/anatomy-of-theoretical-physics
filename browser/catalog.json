@@ -11,7 +11,7 @@
    "source": null,
    "leanOptions": ["linter.all=false", "pp.showLetValues=true", "tactic.hygienic=false"],
    "runnerOptions": ["linter.tacticAnalysis.introMerge=false"],
-   "probe": { "world": "Logic", "level": 1, "proof": "intro h\nexact h" },
+   "probe": { "world": "Implication", "level": 1, "proof": "intro h\nexact h" },
    "expectedRaw": null
   }
  ]

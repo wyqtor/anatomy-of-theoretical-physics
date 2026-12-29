@@ -1,23 +1,20 @@
 # Where would a warm-up actually help?
 
-**Review for playtesting · 114 levels after Logic, 12 worlds. No new levels.** Numbers refer to the current game. Each link opens the original challenge and its sample proof.
+**Review for playtesting · 85 levels after Lecture 2, 9 worlds. No new levels.** Numbers refer to the current game. Lectures 1 and 2 are not on the list any more: their new version contains the exercises that were missing here. Each link opens the original challenge and its sample proof.
 
 A level makes the list when a player could understand one new step and still need a second, independent explanation to finish. I counted a new definition when the player must use it, even if Lean can hide the work behind `rfl` or `decide`. I counted a tactic when it changes how the player approaches the goal. Two names for the same operation, repeated cases and a long calculation do not by themselves earn a warm-up.
 
 ## What to watch first
 
-1. **Proof Theory 2.** Can the player say what the induction hypothesis covers? If so, and the sticking point is `ls ++ [q]`, practise the list split alone. If the induction hypothesis itself is the mystery, start with the empty proof and the one-step extension.
-2. **Maps 8 → New Topologies 3.** Ask which space the family `C` lives in, then which family the union axiom can accept. If the player cannot name the latter, practise transporting a family once in Maps. Reuse it at the quotient. If the player can name it but cannot show its members are open, use the short quotient exercise below.
-3. **Continuity 1 → 3 → 4.** Ask for the type of `h S hS` before typing. If the direction of the pre-image is unclear, practise that at 1. If composition is the first sticking point, trace a point through both maps at 3. If both go well, save the time for the choice of ball at 4.
+1. **Maps 8 → New Topologies 3.** Ask which space the family `C` lives in, then which family the union axiom can accept. If the player cannot name the latter, practise transporting a family once in Maps. Reuse it at the quotient. If the player can name it but cannot show its members are open, use the short quotient exercise below.
+2. **Continuity 1 → 3 → 4.** Ask for the type of `h S hS` before typing. If the direction of the pre-image is unclear, practise that at 1. If composition is the first sticking point, trace a point through both maps at 3. If both go well, save the time for the choice of ball at 4.
 
 **Use the first repeated stall to pick one exercise.** Record the last move, the remaining goal, and what the player expected. Try the recovery hint first. A player who can explain the mathematics and needs only the spelling of a command is usually better served by a hidden hint.
 
-## Nine questions to try during play
+## Seven questions to try during play
 
 | Level | Ask before opening a hint |
 | --- | --- |
-| Proof Theory 2 | Can the induction hypothesis tell you about the new line, or only earlier lines? |
-| Axioms 5 | In the union of `{{a,b},{c}}`, which set witnesses membership of `c`? |
 | Maps 8 | What is one *set* in the family on the right? |
 | Numbers 12 | Why would multiplying the goal by `s` help? |
 | New Topologies 3 | Can the source union axiom accept `C` itself? |
@@ -28,40 +25,13 @@ A level makes the list when a player could understand one new step and still nee
 
 ## Candidate warm-ups
 
-I marked nine levels **Try first** for a diagnostic question. The other 48 are a **Watch** list. The existing hints, another path through the game or a quick prediction on paper may be enough. I would keep all 57 intact until play shows where help is needed. The last column describes the smallest exercise I would try if the difficulty recurs. Where there are three skills, the warm-up supplies some of them as givens.
-
-### Lecture 1 · Proof theory
-
-| Level | What arrives together | Missing exercise |
-| --- | --- | --- |
-| [1 · Rule (M) keeps tautologies](Game/Levels/ProofTheory/L01_MKeepsTautologies.lean) · Watch | Formulas as data, evaluation in a Boolean row, then truth in every row. | Given one row `v` and `eval v a = true`, compute `eval v (neg a)`. Leave universal quantification to the main level. |
-| [2 · Every line is a tautology](Game/Levels/ProofTheory/L02_EveryLine.lean) · **Try first** | Induction on an `IsProof` derivation, splitting a list into prefix and last line, and the three reasons a line is valid. | Given `x ∈ ls ++ [q]`, show `x ∈ ls ∨ x = q`. If induction itself is the obstacle, give the list split as a lemma and practise induction by copying an `IsProof` derivation with `nil` and `snoc`. |
-| [3 · Provable means tautology](Game/Levels/ProofTheory/L03_ProvesIffTautology.lean) · Watch | `Proves` hides a prefix. Building a proof with `snoc` requires a separate justification for its last line. | Given `Tautology p`, construct `IsProof [] [p]`. Make the player identify the empty prefix before wrapping it as an existential. |
-| [7 · a careless rule (M)](Game/Levels/ProofTheory/L07_LooseReading.lean) · Watch | The weakened rule allows an existential valuation. Different lines can exploit different rows. | Given a tautology already on the list, justify just `var 0` with one explicit valuation under the loose rule. Leave the opposite row and the explosion for the bonus. |
-
-### Lecture 2 · Sets
-
-| Level | What arrives together | Missing exercise |
-| --- | --- | --- |
-| [1 · Only one empty set](Game/Levels/Axioms/L01_EmptyUnique.lean) · Watch | The ZF axioms supply witnesses and extensionality. Lean packages the uniqueness argument in `∃!` differently from Choosing witnesses 4. | Given two sets with no members, prove them equal by comparing membership. Then the main task can concentrate on packaging uniqueness. |
-| [5 · A set with three elements](Game/Levels/Axioms/L05_ThreeElements.lean) · **Try first** | Constructing a singleton by pairing an element with itself, then flattening a pair of sets with the union axiom. | Supply the pair of sets `p = {a, b}` and `q = {c}`. Show that `c` belongs to the union of `{p, q}` by naming the intermediate set. This tests exactly how many layers the union removes. |
-| [7 · Restricted comprehension](Game/Levels/Axioms/L07_Comprehension.lean) · Watch | Replacement turns a functional relation into an image. The fallback construction also needs a separate empty case. | Supply a successful witness and `keep_or_send`. Show that every output of this relation on a member of `m` belongs to `m` and passes `P`. |
-
-### Lecture 2 · Constructions
-
-| Level | What arrives together | Missing exercise |
-| --- | --- | --- |
-| [1 · The natural numbers exist](Game/Levels/Constructions/L01_NaturalNumbers.lean) · Watch | The definition of inductive set and the construction of the least one by filtering an arbitrary inductive set. | Given `IsInductive I`, prove `Single ∅ ∈ I` using its two fields. |
-| [6 · No set contains itself](Game/Levels/Constructions/L06_NoSelfMember.lean) · Watch | The foundation axiom and the trick of restricting its choice to a singleton. | Given the disjointness clause of foundation for `x` and its chosen member `y`, prove `a ∈ x → a ∉ y`. Leave the choice of the set to the player in level 6. |
-| [9 · Ordered pairs](Game/Levels/Constructions/L09_OrderedPair.lean) · Watch | The asymmetric coding of an ordered pair and the use of membership cycles to rule out a swapped match. | From `x = Pair a b` and `a = Pair x y`, derive a two-cycle. Supply the two equalities, so there is no case tree yet. |
-| [10 · The Cartesian product](Game/Levels/Constructions/L10_Product.lean) · Watch | Power sets and big unions as membership tests, plus designing a bound for this particular ordered-pair encoding. | Given `a ∈ U` and `b ∈ U`, prove `Pair a b ∈ Power U`. Then ask which of the two members of `OPair a b` needs that larger set. |
-| [12 · Choice for free](Game/Levels/Constructions/L12_ChoiceForFree.lean) · Watch | A choice function takes a membership proof as input. Disjointness must then force two picks back to the same set. | Supply `c` and its specification. Show one chosen value belongs to `BigUnion x` and can be recorded as a pick. Leave uniqueness for the original proof. |
+I marked seven levels **Try first** for a diagnostic question. The other 38 are a **Watch** list. The existing hints, another path through the game or a quick prediction on paper may be enough. I would keep all 45 intact until play shows where help is needed. The last column describes the smallest exercise I would try if the difficulty recurs. Where there are three skills, the warm-up supplies some of them as givens.
 
 ### Lecture 3 · Maps
 
 | Level | What arrives together | Missing exercise |
 | --- | --- | --- |
-| [1 · A map is a relation](Game/Levels/Maps/L01_RelationToMap.lean) · Watch | Reading `∃!` on a route that can skip Axioms, then using `choose` to collect both a function and its uniqueness rule. | For one input `a`, unpack `∃! b, R a b`. Given two successful outputs, prove they agree. Skip this if Axioms 1 already made it routine. |
+| [1 · A map is a relation](Game/Levels/Maps/L01_RelationToMap.lean) · Watch | Reading `∃!` on a route that can skip Axioms, then using `choose` to collect both a function and its uniqueness rule. | For one input `a`, unpack `∃! b, R a b`. Given two successful outputs, prove they agree. Skip this if Sets 1, level 5, already made it routine. |
 | [2 · Composition is associative](Game/Levels/Maps/L02_CompAssoc.lean) · Watch | Function composition and the new tactic `funext`. | For arbitrary `f`, prove `(fun x => f x) = f` by comparing values at one argument. Use only if the player cannot explain why a new variable appears. |
 | [3 · A bijection has an inverse](Game/Levels/Maps/L03_InverseExists.lean) · Watch | Using surjectivity to build a right inverse and using injectivity to recover the other direction. | Give `ψ` and `∀ b, φ (ψ b) = b`. Prove `ψ (φ a) = a` for one `a` using injectivity. |
 | [4 · There is only one inverse](Game/Levels/Maps/L04_InverseUnique.lean) · Watch | Evaluating a function equality with `congrFun` and choosing the intermediate composite that simplifies in two ways. | Given `ψ ∘ φ = id`, derive `ψ (φ a) = a`. Let the player decide which input to use in the main proof. |
@@ -149,7 +119,7 @@ I marked nine levels **Try first** for a diagnostic question. The other 48 are a
 
 ## Levels I would keep together
 
-- **Constructions 4** and **Topology 7** have many branches, each repeating the same membership test. The useful feedback is about choosing a side too early.
+- **Topology 7** has many branches, each repeating the same membership test. The useful feedback is about choosing a side too early.
 - **Numbers 13 and 14** practise finding coefficients after Numbers 12. Extra arithmetic alone does not require another introduction.
 - **Continuity 3** has one new move once the pre-image rule is understood. Pull the set back through the second map first. If this is surprising, check pointwise membership in the composite pre-image before adding a level.
 - **Continuity 5** reverses the construction from 4 using an open neighbourhood, a move also seen in Convergence 3. If the player reuses the output radius as the input radius, the recovery hint tests that misunderstanding directly.

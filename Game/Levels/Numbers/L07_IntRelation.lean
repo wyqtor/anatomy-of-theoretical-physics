@@ -20,8 +20,10 @@ Statement same_diff_equiv : Equivalence SameDiff := by
     exact h.symm
   · Hint "Transitivity: add the two equations and cancel what appears on both sides."
     intro a b c h1 h2
+    Hint (hidden := true) "First replace the name by what it stands for: `unfold SameDiff at *`. Then `omega`."
     unfold SameDiff at *
     Hint "`omega` does linear arithmetic with whole numbers, cancelling included."
     omega
 
+NewTactic unfold
 NewDefinition Schuller.SameDiff

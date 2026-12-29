@@ -1,7 +1,7 @@
 # Geometric Anatomy · Logic Lab
 
 Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
-topology sheet, and there are two levels from Lecture 9: 144 levels in 15 worlds.
+topology sheet, and there are two levels from Lecture 9: 229 levels in 28 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## Play Logic Lab
@@ -10,20 +10,20 @@ The `browser-version` branch publishes `geometric-anatomy.game` to the [browser 
 
 **Local browser playtest.** Open a [successful Logic Lab browser run](https://github.com/wyqtor/anatomy-of-theoretical-physics/actions/workflows/logic-lab.yml?query=branch%3Alogic-lab) while signed in to GitHub. Under Artifacts, download `logic-lab` and extract the entire zip. Run `py play.py` on Windows or `python3 play.py` on macOS and Linux from that directory. The launcher uses Python 3.9+ with no installed packages. Keep its window open and use a recent desktop Edge or Chrome at [127.0.0.1:8765](http://127.0.0.1:8765/). Stop with Ctrl+C. Game progress lives in that browser profile. The download stays available for 14 days after each build. No upload or deployment is needed.
 
-**Codespaces.** Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Logic 1 · Proofs and cases**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
+**Codespaces.** Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Logic 1 · If, then**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
 
-The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. The bosses in Proofs and cases (9), Implication and NAND (9) and Quantifiers and choice (11) start with all hints hidden. Try to solve them before opening help. The [previous 16-level Logic version](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/72b77c552eea3aeacaa8d49a7237d6d68c11a153) remains available for comparison. Logic Lab uses a separate game ID so renumbered puzzles cannot load the wrong saved proofs. Links to the previous game open the Logic Lab map.
+## How Lectures 1 and 2 are built
 
-This playtest groups the same 30 lessons into three worlds. Each has a natural
-pause before the second topic. The game ID and proof order are unchanged.
-The browser reads saves and bookmarks from both earlier Logic Lab layouts.
-The asterisk still marks the first world awaiting a full revision.
+144 short levels, written along the lines of Justin Skycak's *The Math Academy Way*:
 
-| Original Logic levels | Playtest world | Same level numbers | Moved levels from the six-world map |
-| --- | --- | --- | --- |
-| 1–9 | 1 · Proofs and cases | `Logic` 1–5 | `Cases` 1–4 → 6–9 |
-| 10–19 | 2 · Implication and NAND | `Contraposition` 1–4 | `Gates` 1–6 → 5–10 |
-| 20–30 | 3 · Quantifiers and choice | `Quantifiers` 1–5 | `Witnesses` 1–6 → 6–11 |
+- **One new thing per level.** The introduction shows a worked example with other letters. The level asks for the same move.
+- **Layers.** A level uses what came before it, and names the earlier level when an idea returns after a while.
+- **Bosses** end most worlds. They bring no new move and start with all hints hidden.
+- **Quizzes** (`QuizLogic`, `QuizSets`) show no hints that contain commands. Each hint names the level to go back to. They work best a day or two later.
+- **Side roads.** `Nand`, `Proofs` and `Consistency` can wait. Nothing else depends on them.
+
+Every theorem from the earlier layouts is still there with the same statement. Saved proofs, drafts and bookmarks from all earlier Logic Lab layouts
+move to the new places when the page loads (`browser/logic-worlds.mjs`).
 
 ## What is covered
 
@@ -51,82 +51,206 @@ Not covered:
 
 ## Levels
 
-### Logic 1 · Proofs and cases (`Logic`, 9 levels)
+### Logic 1 · If, then (`Implication`, 9 levels)
 
-1. A first tautology
-2. Which proof fits?
-3. Two facts in one
-4. Run an implication backwards
-5. Two links in a chain
-6. Which side can you prove?
-7. Or does not care about order
-8. From a contradiction, anything
-9. Boss · The silent port
+1. Assume it, hand it in
+2. Two assumptions
+3. Use an implication
+4. A rule with two inputs
+5. Where the parentheses go
+6. Two links in a chain
+7. Name what you have found
+8. Start from the goal
+9. Boss · One input, two rules
 
-### Logic 2 · Implication and NAND (`Contraposition`, 10 levels)
+### Logic 2 · And, or (`AndOr`, 9 levels)
 
-1. Both parts, in reverse
-2. The missing log entry
-3. A classical step
-4. The contrapositive
-5. One gate, two identical inputs
-6. Inverting the output
-7. The unknown switch
-8. Invert both inputs
-9. Boss · The last gate
-10. How many gates are possible?
+1. Use an and
+2. A fact and a rule
+3. Prove an and
+4. Prove an and in one line
+5. An and inside an and
+6. Prove an or
+7. Use an or
+8. Two roads, one goal
+9. Boss · And over or
 
-### Logic 3 · Quantifiers and choice (`Quantifiers`, 11 levels)
+### Logic 3 · Not (`Negation`, 6 levels)
 
-1. An arbitrary reading
-2. Choose after seeing the input
-3. Keep the same witness
-4. What existence means
-5. No counterexample
-6. One key for every door
-7. Commit before the input
-8. The swap that fails
-9. What makes a witness unique?
-10. A keyring is a function
+1. Use a not
+2. From a contradiction, anything
+3. Prove a not
+4. The missing log entry
+5. Not either
+6. Boss · The silent port
+
+### Logic 4 · If and only if (`Classical`, 9 levels)
+
+1. Prove an equivalence
+2. Use one direction
+3. Replace equals by equals
+4. Argue by contradiction
+5. The other half
+6. The contrapositive
+7. One row at a time
+8. An implication in disguise
+9. Boss · Not both
+
+### Logic · NAND gates (`Nand`, 6 levels)
+
+1. How many gates are possible?
+2. Open the box
+3. Not from nand
+4. And from nand
+5. Or from nand
+6. Boss · Implication from nand
+
+### Logic 5 · For all, there is (`Predicates`, 11 levels)
+
+1. Use a for-all
+2. Prove a for-all
+3. Prove a there-is
+4. The answer may depend on the question
+5. Let Lean do the arithmetic
+6. Use a there-is
+7. Introduce and unpack at once
+8. No example at all
+9. There must be one
+10. Schuller's definition of there-is
+11. Boss · No counterexample
+
+### Logic 6 · Order, uniqueness, choice (`Order`, 11 levels)
+
+1. One key for every door
+2. Choose first
+3. Two equations that can't both hold
+4. The swap that fails
+5. Use an equation
+6. Exactly one, the short way
+7. Exactly one, the long way
+8. Two definitions, one meaning
+9. Lean's exactly one
+10. A key ring is a function
 11. Boss · The detector array
 
-### Lecture 1: what is a proof? (`ProofTheory`, 7 levels)
+### Lecture 1: what is a proof? (`Proofs`, 8 levels)
 
-1. Rule (M) keeps tautologies
-2. Every line is a tautology
-3. Provable means tautology
-4. A contradiction proves everything
-5. Tautologies are useless as axioms
-6. Propositional logic is consistent
-7. Bonus: a careless rule (M)
+1. True in every row
+2. One bad row is enough
+3. Rule (M) keeps tautologies
+4. Reason (A): an axiom
+5. Reason (T): a tautology
+6. Two axioms on two lines
+7. Reason (M): from two earlier lines
+8. Boss · A contradiction proves everything
 
-### Lecture 2: the ZF axioms (`Axioms`, 10 levels)
+### Lecture 1: propositional logic is consistent (`Consistency`, 7 levels)
 
-1. Only one empty set
-2. Equal means included both ways
-3. Russell's paradox
-4. Pairs have no order
-5. A set with three elements
-6. Replace the bad ones
-7. Restricted comprehension
-8. No set of all sets
-9. The complement
-10. The intersection
+1. Induction on a proof
+2. Tautologies are useless as axioms
+3. An old line or the new one
+4. Every line is a tautology
+5. Provable means tautology
+6. Boss · Propositional logic is consistent
+7. Bonus · A careless rule (M)
 
-### Lecture 2: building with sets (`Constructions`, 12 levels)
+### Quiz · Lecture 1 (`QuizLogic`, 6 levels)
 
-1. The natural numbers exist
-2. The successor is injective
-3. Zero is not a successor
-4. The subsets of a pair
-5. All four are subsets
-6. No set contains itself
-7. No membership loops
-8. Cancelling in a pair
-9. Ordered pairs
-10. The Cartesian product
-11. A mistake in the notes
-12. Choice for free
+1. Problem 1
+2. Problem 2
+3. Problem 3
+4. Problem 4
+5. Problem 5
+6. Problem 6, a hard one
+
+### Sets 1 · Elements and equality (`Sets`, 5 levels)
+
+1. What a subset is
+2. The first axiom: same elements, same set
+3. Equal means included both ways
+4. Two empty sets are equal
+5. Boss · Only one empty set
+
+### Sets 2 · Pairs and unions (`Pairs`, 8 levels)
+
+1. Put an element in
+2. What an element must be
+3. Pairs have no order
+4. A set with one element
+5. Into a union
+6. Out of a union
+7. The union of two sets
+8. Boss · A set with three elements
+
+### Sets 3 · Russell and replacement (`Comprehension`, 9 levels)
+
+1. A sentence that denies itself
+2. Russell's paradox
+3. The axiom of replacement
+4. Write down a relation
+5. Replace the bad ones: the good case
+6. Replace the bad ones: both cases
+7. Nothing to keep
+8. Something to keep
+9. Restricted comprehension
+
+### Sets 4 · Carving out sets (`Carving`, 5 levels)
+
+1. The common part of two sets
+2. The complement
+3. The barber
+4. The intersection of many sets
+5. Boss · No set of all sets
+
+### Sets 5 · Names and power sets (`PowerSets`, 7 levels)
+
+1. What is certainly in there
+2. The empty set is a subset
+3. Element of, subset of
+4. Four subsets of a pair
+5. Recognise a singleton
+6. Recognise a pair
+7. Boss · The subsets of a pair
+
+### Sets 6 · Infinity and the numbers (`Infinity`, 5 levels)
+
+1. The successor is injective
+2. Zero is not a successor
+3. Inductive sets
+4. What two inductive sets have in common
+5. Boss · The natural numbers exist
+
+### Sets 7 · Foundation and ordered pairs (`Foundation`, 9 levels)
+
+1. Nothing in common
+2. Force foundation's hand
+3. No set contains itself
+4. Two possible picks
+5. No membership loops
+6. Cancelling in a pair
+7. A pair is not its own element
+8. The strange scenario
+9. Boss · Ordered pairs
+
+### Sets 8 · Products and choice (`Products`, 8 levels)
+
+1. A pair in the power set
+2. Where ordered pairs live
+3. The Cartesian product
+4. What the notes would need
+5. Boxes in boxes
+6. Boss · A mistake in the notes
+7. The set of picks
+8. Bonus · Choice for free
+
+### Quiz · Lecture 2 (`QuizSets`, 6 levels)
+
+1. Problem 1
+2. Problem 2
+3. Problem 3
+4. Problem 4
+5. Problem 5
+6. Problem 6, a hard one
 
 ### Lecture 3: maps (`Maps`, 12 levels)
 
@@ -252,6 +376,13 @@ both.
 
 If a level uses a theorem from an earlier level of the same world, import that level. If the theorem comes from another world, import the
 whole world (`import Game.Levels.Maps`, not one of its levels), or that world loses its title and introduction on the map.
+
+## Tests
+
+- `python3 Test/unlocked.py`: replays every sample solution under the normal rules, where a tactic or theorem that has not been introduced yet is an error
+- `lake env lean Test/FollowHints.lean`: finishes the levels of Lectures 1 and 2 with nothing but the hidden hints, and reports hints that stay on screen after they have been used
+- `lake env lean Test/LogicLab.lean`: takes some typical wrong turns and checks which hint appears
+- `node --test browser/logic-worlds.test.mjs`: saved games and bookmarks from earlier layouts
 
 ## Scratch/ (experiments, not game levels)
 These files import all of Mathlib. In a codespace, run `lake exe cache get` first to download the rest of it.

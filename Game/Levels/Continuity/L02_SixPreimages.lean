@@ -16,3 +16,5 @@ Statement six_preimages :
       (Finset.univ.filter fun m : Fin 3 => (![1, 0, 1] : Fin 3 → Fin 3) m ∈ S) ∈
         ({∅, {1}, {0, 2}, {0, 1, 2}} : Finset (Finset (Fin 3))) := by
   decide
+
+NewTactic decide

@@ -31,4 +31,4 @@ Statement not_discrete : ¬ ∃ a, ConvergesTo (univ : Set (Set ℝ)) (fun n : �
     one_div_lt_one_div_of_lt (by positivity) (by linarith)
   linarith
 
-NewTactic push_cast
+NewTactic push_cast unfold

@@ -221,8 +221,73 @@ logic_detector_array {X Y : Type} (T S : X → Y → Prop)
 ``` -/
 TheoremDoc logic_detector_array as "logic_detector_array" in "Logic"
 
+/-- $(p \wedge q) \wedge r \Rightarrow p \wedge (q \wedge r)$.
 
-/-! ### ProofTheory -/
+```
+logic_and_assoc (p q r : Prop) : (p ∧ q) ∧ r → p ∧ (q ∧ r)
+``` -/
+TheoremDoc logic_and_assoc as "logic_and_assoc" in "Logic"
+
+/-- $\neg(p \wedge \neg p)$.
+
+```
+logic_no_clash (p : Prop) : ¬ (p ∧ ¬ p)
+``` -/
+TheoremDoc logic_no_clash as "logic_no_clash" in "Logic"
+
+/-- $(\neg q \Rightarrow \neg p) \Rightarrow (p \Rightarrow q)$.
+
+```
+logic_contra_backward (p q : Prop) (g : ¬ q → ¬ p) : p → q
+``` -/
+TheoremDoc logic_contra_backward as "logic_contra_backward" in "Logic"
+
+/-- $(p \Rightarrow q) \Leftrightarrow (\neg p \vee q)$.
+
+```
+logic_imp_or (p q : Prop) : (p → q) ↔ (¬ p ∨ q)
+``` -/
+TheoremDoc logic_imp_or as "logic_imp_or" in "Logic"
+
+/-- $(\forall x,\ \neg P(x)) \Rightarrow \neg(\exists x,\ P(x))$.
+
+```
+logic_none {X : Type} (P : X → Prop) (h : ∀ x, ¬ P x) : ¬ ∃ x, P x
+``` -/
+TheoremDoc logic_none as "logic_none" in "Logic"
+
+/-- $\neg(\forall x,\ \neg P(x)) \Rightarrow \exists x,\ P(x)$.
+
+```
+logic_some {X : Type} (P : X → Prop) (h : ¬ ∀ x, ¬ P x) : ∃ x, P x
+``` -/
+TheoremDoc logic_some as "logic_some" in "Logic"
+
+/-- From the long definition of $\exists!$ to the short one.
+
+```
+unique_long_short {X : Type} (P : X → Prop) (x : X) (hx : P x)
+    (hu : ∀ y z, P y ∧ P z → y = z) : ∃ x, ∀ y, P y ↔ x = y
+``` -/
+TheoremDoc unique_long_short as "unique_long_short" in "Logic"
+
+/-- From the short definition of $\exists!$ to the long one.
+
+```
+unique_short_long {X : Type} (P : X → Prop) (x : X) (hx : ∀ y, P y ↔ x = y) :
+    P x ∧ ∀ y z, P y ∧ P z → y = z
+``` -/
+TheoremDoc unique_short_long as "unique_short_long" in "Logic"
+
+/-- Exactly one $y$ is equal to $x$.
+
+```
+logic_exactly_one {X : Type} (x : X) : ∃! y : X, x = y
+``` -/
+TheoremDoc logic_exactly_one as "logic_exactly_one" in "Logic"
+
+
+/-! ### What a proof is -/
 
 /-- If $a$, $b$ and $a \wedge b \Rightarrow q$ are tautologies, then so is $q$.
 
@@ -276,8 +341,38 @@ loose_reading_explodes (q : Formula) : ∃ ls, IsLooseProof [] (ls ++ [q])
 ``` -/
 TheoremDoc loose_reading_explodes as "loose_reading_explodes" in "Proofs"
 
+/-- An axiom may be written down as the next line.
 
-/-! ### Axioms -/
+```
+proof_add_axiom {ax ls : List Formula} {p : Formula} (h : IsProof ax ls) (hp : p ∈ ax) :
+    IsProof ax (ls ++ [p])
+``` -/
+TheoremDoc proof_add_axiom as "proof_add_axiom" in "Proofs"
+
+/-- Every tautology has a proof without axioms.
+
+```
+proof_of_tautology {p : Formula} (hp : Tautology p) : Proves [] p
+``` -/
+TheoremDoc proof_of_tautology as "proof_of_tautology" in "Proofs"
+
+/-- Two axioms, written below each other, are a proof.
+
+```
+proof_two_axioms {ax : List Formula} {a b : Formula} (ha : a ∈ ax) (hb : b ∈ ax) :
+    IsProof ax [a, b]
+``` -/
+TheoremDoc proof_two_axioms as "proof_two_axioms" in "Proofs"
+
+/-- Every line of the longer list is an old line, or the new one.
+
+```
+line_old_or_new {ls : List Formula} {p q : Formula} (h : q ∈ ls ++ [p]) : q ∈ ls ∨ q = p
+``` -/
+TheoremDoc line_old_or_new as "line_old_or_new" in "Proofs"
+
+
+/-! ### Sets -/
 
 /-- There is exactly one set with no elements: $\exists!\, e,\ \forall y,\ y \notin e$.
 
@@ -350,8 +445,6 @@ intersection {V : Type} [SchullerZF V] (x : V) (hx : ∃ b, b ∈ x) : ∃ i, �
 ``` -/
 TheoremDoc intersection as "intersection" in "ZF"
 
-
-/-! ### Constructions -/
 
 /-- There is an inductive set that is contained in every inductive set.
 
@@ -443,6 +536,166 @@ choice_for_free {V : Type} [SchullerZF V] (x : V) (hne : ∀ a ∈ x, ∃ b, b �
   (hdisj : ∀ (a a' : V), a ∈ x → a' ∈ x → a ≠ a' → ¬∃ z ∈ a, z ∈ a') : ∃ s, ∀ a ∈ x, ∃! b, b ∈ a ∧ b ∈ s
 ``` -/
 TheoremDoc choice_for_free as "choice_for_free" in "ZF"
+
+/-- If $x \subseteq y$ and $y \subseteq x$, then $x = y$.
+
+```
+eq_of_subsets {x y : V} (h1 : x ⊆ y) (h2 : y ⊆ x) : x = y
+``` -/
+TheoremDoc eq_of_subsets as "eq_of_subsets" in "ZF"
+
+/-- Two sets without elements are equal.
+
+```
+empty_sets_equal {e e' : V} (he : ∀ y : V, y ∉ e) (he' : ∀ y : V, y ∉ e') : e = e'
+``` -/
+TheoremDoc empty_sets_equal as "empty_sets_equal" in "ZF"
+
+/-- For every $a$ there is a set whose only element is $a$.
+
+```
+singleton_exists (a : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a
+``` -/
+TheoremDoc singleton_exists as "singleton_exists" in "ZF"
+
+/-- For all $a, b$ there is a set whose elements are those of $a$ and those of $b$.
+
+```
+binary_union (a b : V) : ∃ u : V, ∀ z : V, z ∈ u ↔ z ∈ a ∨ z ∈ b
+``` -/
+TheoremDoc binary_union as "binary_union" in "ZF"
+
+/-- No proposition is equivalent to its own negation.
+
+```
+no_self_denial (p : Prop) : ¬ (¬ p ↔ p)
+``` -/
+TheoremDoc no_self_denial as "no_self_denial" in "ZF"
+
+/-- For a map $f$, the image $\{f(x) \mid x \in m\}$ is a set.
+
+```
+image_exists (f : V → V) (m : V) : ∃ i : V, ∀ y : V, y ∈ i ↔ ∃ x : V, x ∈ m ∧ f x = y
+``` -/
+TheoremDoc image_exists as "image_exists" in "ZF"
+
+/-- If $P(x)$, the only $y$ with $(P(x) \wedge x = y) \vee (\neg P(x) \wedge w = y)$ is $x$.
+
+```
+keep_good (P : V → Prop) (w x : V) (hx : P x) :
+    ∃! y : V, (P x ∧ x = y) ∨ (¬ P x ∧ w = y)
+``` -/
+TheoremDoc keep_good as "keep_good" in "ZF"
+
+/-- If no element of $m$ has the property $P$, then $\{z \in m \mid P(z)\}$ is a set.
+
+```
+comprehension_none (P : V → Prop) (m : V) (h : ¬ ∃ w : V, w ∈ m ∧ P w) :
+    ∃ s : V, ∀ z : V, z ∈ s ↔ (z ∈ m ∧ P z)
+``` -/
+TheoremDoc comprehension_none as "comprehension_none" in "ZF"
+
+/-- If some $w \in m$ has the property $P$, then $\{z \in m \mid P(z)\}$ is a set.
+
+```
+comprehension_some (P : V → Prop) (m w : V) (hwm : w ∈ m) (hw : P w) :
+    ∃ s : V, ∀ z : V, z ∈ s ↔ (z ∈ m ∧ P z)
+``` -/
+TheoremDoc comprehension_some as "comprehension_some" in "ZF"
+
+/-- $\emptyset \in \mathcal P(x)$.
+
+```
+empty_mem_power (x : V) : ∅ ∈ Power x
+``` -/
+TheoremDoc empty_mem_power as "empty_mem_power" in "ZF"
+
+/-- $\{a\} \in \mathcal P(x) \Leftrightarrow a \in x$.
+
+```
+single_mem_power (a x : V) : Single a ∈ Power x ↔ a ∈ x
+``` -/
+TheoremDoc single_mem_power as "single_mem_power" in "ZF"
+
+/-- If $a \in c$ and every element of $c$ is $a$, then $c = \{a\}$.
+
+```
+eq_single {a c : V} (ha : a ∈ c) (hc : ∀ z : V, z ∈ c → z = a) : c = Single a
+``` -/
+TheoremDoc eq_single as "eq_single" in "ZF"
+
+/-- If $c \subseteq \{a, b\}$ contains $a$ and $b$, then $c = \{a, b\}$.
+
+```
+eq_pair {a b c : V} (h : c ⊆ Pair a b) (ha : a ∈ c) (hb : b ∈ c) : c = Pair a b
+``` -/
+TheoremDoc eq_pair as "eq_pair" in "ZF"
+
+/-- $x$ and $\{x\}$ have no common element.
+
+```
+foundation_single (x : V) : ¬ ∃ z : V, z ∈ x ∧ z ∈ Single x
+``` -/
+TheoremDoc foundation_single as "foundation_single" in "ZF"
+
+/-- $a$ or $b$ has no element in common with $\{a, b\}$.
+
+```
+foundation_pair (a b : V) :
+    (¬ ∃ z : V, z ∈ a ∧ z ∈ Pair a b) ∨ (¬ ∃ z : V, z ∈ b ∧ z ∈ Pair a b)
+``` -/
+TheoremDoc foundation_pair as "foundation_pair" in "ZF"
+
+/-- $\{x, y\} \neq x$.
+
+```
+pair_ne_first (x y : V) : Pair x y ≠ x
+``` -/
+TheoremDoc pair_ne_first as "pair_ne_first" in "ZF"
+
+/-- It is impossible that $x = \{a, b\}$ and $\{x, y\} = a$.
+
+```
+pair_trap {x y a b : V} (h1 : x = Pair a b) (h2 : Pair x y = a) : False
+``` -/
+TheoremDoc pair_trap as "pair_trap" in "ZF"
+
+/-- If $a, b \in U$, then $\{a, b\} \in \mathcal P(U)$.
+
+```
+pair_mem_power {a b U : V} (ha : a ∈ U) (hb : b ∈ U) : Pair a b ∈ Power U
+``` -/
+TheoremDoc pair_mem_power as "pair_mem_power" in "ZF"
+
+/-- If $a, b \in U$, then $(a, b) \subseteq U \cup \mathcal P(U)$.
+
+```
+opair_subset {a b U : V} (ha : a ∈ U) (hb : b ∈ U) :
+    OPair a b ⊆ BigUnion (Pair U (Power U))
+``` -/
+TheoremDoc opair_subset as "opair_subset" in "ZF"
+
+/-- If $(a, b) \in \mathcal P(\mathcal P(U))$, then $a \subseteq U$.
+
+```
+first_subset {a b U : V} (h : OPair a b ∈ Power (Power U)) : a ⊆ U
+``` -/
+TheoremDoc first_subset as "first_subset" in "ZF"
+
+/-- $\emptyset \notin \{\{\emptyset\}\}$.
+
+```
+empty_not_in_box : (∅ : V) ∉ Single (Single (∅ : V))
+``` -/
+TheoremDoc empty_not_in_box as "empty_not_in_box" in "ZF"
+
+/-- If $c$ picks an element from each $a \in x$, the picks form a set.
+
+```
+picks_exist (x : V) (c : ∀ a : V, a ∈ x → V) (hc : ∀ (a : V) (h : a ∈ x), c a h ∈ a) :
+    ∃ s : V, ∀ z : V, z ∈ s ↔ ∃ a, ∃ h : a ∈ x, z = c a h
+``` -/
+TheoremDoc picks_exist as "picks_exist" in "ZF"
 
 
 /-! ### Maps -/

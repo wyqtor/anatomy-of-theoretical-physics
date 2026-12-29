@@ -39,4 +39,5 @@ Statement quotient_isTopology {M Q : Type} (q : M → Q) (O : Set (Set M)) (hO :
     rw [← preim_union] at h
     exact h
 
+NewTactic unfold
 NewDefinition Schuller.quotientTop

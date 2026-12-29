@@ -30,4 +30,5 @@ Statement for_free {M N : Type} (OM : Set (Set M)) (ON : Set (Set N)) (hM : IsTo
     · exact hM.1
     · exact hM.2.1
 
+NewTactic unfold
 NewDefinition Schuller.IsCont

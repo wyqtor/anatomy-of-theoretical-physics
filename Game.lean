@@ -1,9 +1,22 @@
-import Game.Levels.Logic
-import Game.Levels.Contraposition
-import Game.Levels.Quantifiers
-import Game.Levels.ProofTheory
-import Game.Levels.Axioms
-import Game.Levels.Constructions
+import Game.Levels.Implication
+import Game.Levels.AndOr
+import Game.Levels.Negation
+import Game.Levels.Classical
+import Game.Levels.Nand
+import Game.Levels.Predicates
+import Game.Levels.Order
+import Game.Levels.Proofs
+import Game.Levels.Consistency
+import Game.Levels.QuizLogic
+import Game.Levels.Sets
+import Game.Levels.Pairs
+import Game.Levels.Comprehension
+import Game.Levels.Carving
+import Game.Levels.PowerSets
+import Game.Levels.Infinity
+import Game.Levels.Foundation
+import Game.Levels.Products
+import Game.Levels.QuizSets
 import Game.Levels.Maps
 import Game.Levels.Equivalence
 import Game.Levels.Numbers
@@ -21,17 +34,13 @@ Frederic Schuller's *Lectures on the Geometric Anatomy of Theoretical Physics*, 
 Lectures 1 to 4 are complete: every statement that the notes prove, most of those that they leave to you (*it is easy to check*), and the topology sheet. After that comes a
 glimpse of Lecture 9.
 
-**If you have never used Lean**, start with *Logic 1 · Proofs and cases*. Each of the three opening worlds has a boss proof using only tools you already have.
+**If you have never used Lean**, start with *Logic 1 · If, then*. Nothing is assumed.
 
-**Proofs and cases** takes you from a single implication to diagnosing a faulty port.
+**Lectures 1 and 2 are a course in small steps.** Each level adds one new thing, shows you a worked example of it, and then it is your turn. Most proofs take one to six lines. Later levels use what you have learned without explaining it again. The last level of a world is a *boss*: it brings everything together, and there you decide yourself what to use.
 
-**Implication and NAND** asks you to prove a rule in both directions, then build it from one kind of gate.
+**If you are stuck**, there is usually a hint, and nearly always a second one that you have to click on, with the exact next step. In a boss level, try for a while before you open it.
 
-**Quantifiers and choice** asks when you can choose a witness. Use your answer to certify a whole detector array.
-
-The asterisk on the map marks the next world due for revision.
-
-**If you are stuck**, there is usually a hint, and often a second one that you have to click on. Open it for a concrete next step.
+**Two quizzes** mix the problems and give no commands away. Do each of them a day or two after you finish the lecture. That feels harder, and it is what makes things stay. Nothing waits for the quizzes, for *NAND gates* or for *What is a proof?*, so they are also good for a short session.
 
 **Where the notes are wrong**, there is a level about it. You will find out for yourself.
 "
@@ -46,10 +55,12 @@ What is not in here from Lectures 1 to 4:
 - that the circle in the plane and the circle as a quotient of the line are the same space
 "
 
-Dependency Logic → Contraposition → Quantifiers
-Dependency Quantifiers → ProofTheory
-Dependency Quantifiers → Axioms → Constructions
-Dependency Quantifiers → Maps → Equivalence → Numbers
+Dependency Implication → AndOr → Negation → Classical → Predicates → Order
+Dependency Classical → Nand
+Dependency Predicates → Proofs → Consistency
+Dependency Order → QuizLogic
+Dependency Order → Sets → Pairs → Comprehension → Carving → PowerSets → Infinity → Foundation → Products → QuizSets
+Dependency Order → Maps → Equivalence → Numbers
 Dependency Maps → Topology → StandardTopology → NewTopologies
 Dependency StandardTopology → Convergence → Continuity → TangentSpace
 

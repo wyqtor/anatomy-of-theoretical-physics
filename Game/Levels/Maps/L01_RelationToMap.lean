@@ -29,5 +29,3 @@ Statement relation_to_map {A B : Type} (R : A → B → Prop) (h : ∀ a, ∃! b
       rcases packed with rfl
     rintro rfl
     exact hφ a
-
-NewDefinition symm

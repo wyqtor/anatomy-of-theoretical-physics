@@ -20,4 +20,5 @@ Statement three_points :
 
 Conclusion "Only `{a} ∪ {b}` was a danger, and `{a, b}` is there. Drop it from the list, and the rest is no topology any more."
 
+NewTactic decide
 NewDefinition Schuller.IsFinTopology Fin
