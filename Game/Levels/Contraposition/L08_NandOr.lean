@@ -1,10 +1,10 @@
 import Game.Metadata
-import Game.Levels.Gates.L01_NandNot
+import Game.Levels.Contraposition.L05_NandNot
 
 open Schuller
 
-World "Gates"
-Level 4
+World "Contraposition"
+Level 8
 Title "Invert both inputs"
 
 Introduction "Predict the output if you invert both inputs before sending them into a NAND gate. Replace the two inner gates by negations, keeping the outer one intact until the last moment.

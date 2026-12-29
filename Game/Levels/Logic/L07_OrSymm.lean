@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Cases"
-Level 2
+World "Logic"
+Level 7
 Title "Or does not care about order"
 
 Introduction "Now the *assumption* is an or. Picking a favourite would throw away a possibility. You must cover both cases.

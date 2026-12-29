@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Witnesses"
-Level 2
+World "Quantifiers"
+Level 7
 Title "Commit before the input"
 
 Introduction "In the echo game you could copy my move. Now I will give you a real number. Before you see it, pick a single number to add that always leaves my number unchanged.

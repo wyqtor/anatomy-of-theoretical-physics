@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Witnesses"
-Level 5
+World "Quantifiers"
+Level 10
 Title "A keyring is a function"
 
 Introduction "Every door has some key. Build a keyring indexed by door, so looking up `x` returns a key `f x` with evidence that it works.

@@ -1,7 +1,7 @@
 import Game.Metadata
 
-World "Gates"
-Level 3
+World "Contraposition"
+Level 7
 Title "The unknown switch"
 
 Introduction "The switch position is unknown. A technician can get a reading if it is on, and another can get a reading if it is off. Can you guarantee a reading?

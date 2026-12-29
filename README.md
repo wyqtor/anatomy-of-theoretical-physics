@@ -1,7 +1,7 @@
 # Geometric Anatomy · Logic Lab
 
 Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
-topology sheet, and there are two levels from Lecture 9: 144 levels in 18 worlds.
+topology sheet, and there are two levels from Lecture 9: 144 levels in 15 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## Play Logic Lab
@@ -10,20 +10,20 @@ The `browser-version` branch publishes `geometric-anatomy.game` to the [browser 
 
 **Local browser playtest.** Open a [successful Logic Lab browser run](https://github.com/wyqtor/anatomy-of-theoretical-physics/actions/workflows/logic-lab.yml?query=branch%3Alogic-lab) while signed in to GitHub. Under Artifacts, download `logic-lab` and extract the entire zip. Run `py play.py` on Windows or `python3 play.py` on macOS and Linux from that directory. The launcher uses Python 3.9+ with no installed packages. Keep its window open and use a recent desktop Edge or Chrome at [127.0.0.1:8765](http://127.0.0.1:8765/). Stop with Ctrl+C. Game progress lives in that browser profile. The download stays available for 14 days after each build. No upload or deployment is needed.
 
-**Codespaces.** Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Logic 1 · First proofs**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
+**Codespaces.** Start a [new Codespace on `logic-lab`](https://codespaces.new/wyqtor/anatomy-of-theoretical-physics/tree/logic-lab). Wait for the first build, then open the forwarded port 3000 and choose **Logic 1 · Proofs and cases**. The first launch may take several minutes. Stop the Codespace after playing to stop using compute time.
 
-The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. The bosses in Proof by cases (4), NAND gates (5) and Choosing witnesses (6) start with all hints hidden. Try to solve them before opening help. The [previous 16-level Logic version](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/72b77c552eea3aeacaa8d49a7237d6d68c11a153) remains available for comparison. Logic Lab uses a separate game ID so renumbered puzzles cannot load the wrong saved proofs. Links to the previous game open the Logic Lab map.
+The original 16 Logic results are still here. The other 14 levels introduce a smaller step or bring an old idea back in a new setting. The bosses in Proofs and cases (9), Implication and NAND (9) and Quantifiers and choice (11) start with all hints hidden. Try to solve them before opening help. The [previous 16-level Logic version](https://github.com/wyqtor/anatomy-of-theoretical-physics/tree/72b77c552eea3aeacaa8d49a7237d6d68c11a153) remains available for comparison. Logic Lab uses a separate game ID so renumbered puzzles cannot load the wrong saved proofs. Links to the previous game open the Logic Lab map.
 
-The six opening worlds use the existing Logic Lab game ID. Bookmarks and saved Logic Lab proofs follow the level numbers in the table below. The asterisk marks the first world still awaiting a full revision.
+This playtest groups the same 30 lessons into three worlds. Each has a natural
+pause before the second topic. The game ID and proof order are unchanged.
+The browser reads saves and bookmarks from both earlier Logic Lab layouts.
+The asterisk still marks the first world awaiting a full revision.
 
-| Former Logic levels | New world | Local levels |
-| --- | --- | --- |
-| 1–5 | 1 · First proofs | 1–5 |
-| 6–9 | 2 · Proof by cases | 1–4 |
-| 10–13 | 3 · Contraposition | 1–4 |
-| 14–19 | 4 · NAND gates | 1–6 |
-| 20–24 | 5 · Quantifiers | 1–5 |
-| 25–30 | 6 · Choosing witnesses | 1–6 |
+| Original Logic levels | Playtest world | Same level numbers | Moved levels from the six-world map |
+| --- | --- | --- | --- |
+| 1–9 | 1 · Proofs and cases | `Logic` 1–5 | `Cases` 1–4 → 6–9 |
+| 10–19 | 2 · Implication and NAND | `Contraposition` 1–4 | `Gates` 1–6 → 5–10 |
+| 20–30 | 3 · Quantifiers and choice | `Quantifiers` 1–5 | `Witnesses` 1–6 → 6–11 |
 
 ## What is covered
 
@@ -51,53 +51,44 @@ Not covered:
 
 ## Levels
 
-### Logic 1 · First proofs (`Logic`, 5 levels)
+### Logic 1 · Proofs and cases (`Logic`, 9 levels)
 
 1. A first tautology
 2. Which proof fits?
 3. Two facts in one
 4. Run an implication backwards
 5. Two links in a chain
+6. Which side can you prove?
+7. Or does not care about order
+8. From a contradiction, anything
+9. Boss · The silent port
 
-### Logic 2 · Proof by cases (`Cases`, 4 levels)
-
-1. Which side can you prove?
-2. Or does not care about order
-3. From a contradiction, anything
-4. Boss · The silent port
-
-### Logic 3 · Contraposition (`Contraposition`, 4 levels)
+### Logic 2 · Implication and NAND (`Contraposition`, 10 levels)
 
 1. Both parts, in reverse
 2. The missing log entry
 3. A classical step
 4. The contrapositive
+5. One gate, two identical inputs
+6. Inverting the output
+7. The unknown switch
+8. Invert both inputs
+9. Boss · The last gate
+10. How many gates are possible?
 
-### Logic 4 · NAND gates (`Gates`, 6 levels)
-
-1. One gate, two identical inputs
-2. Inverting the output
-3. The unknown switch
-4. Invert both inputs
-5. Boss · The last gate
-6. How many gates are possible?
-
-### Logic 5 · Quantifiers (`Quantifiers`, 5 levels)
+### Logic 3 · Quantifiers and choice (`Quantifiers`, 11 levels)
 
 1. An arbitrary reading
 2. Choose after seeing the input
 3. Keep the same witness
 4. What existence means
 5. No counterexample
-
-### Logic 6 · Choosing witnesses (`Witnesses`, 6 levels)
-
-1. One key for every door
-2. Commit before the input
-3. The swap that fails
-4. What makes a witness unique?
-5. A keyring is a function
-6. Boss · The detector array
+6. One key for every door
+7. Commit before the input
+8. The swap that fails
+9. What makes a witness unique?
+10. A keyring is a function
+11. Boss · The detector array
 
 ### Lecture 1: what is a proof? (`ProofTheory`, 7 levels)
 

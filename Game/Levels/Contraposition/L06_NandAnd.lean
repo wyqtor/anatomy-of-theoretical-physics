@@ -1,11 +1,11 @@
 import Game.Metadata
-import Game.Levels.Contraposition
-import Game.Levels.Gates.L01_NandNot
+import Game.Levels.Contraposition.L03_DoubleNegation
+import Game.Levels.Contraposition.L05_NandNot
 
 open Schuller
 
-World "Gates"
-Level 2
+World "Contraposition"
+Level 6
 Title "Inverting the output"
 
 Introduction "Feed the output of one NAND gate into both inputs of another. Find the repeated expression before expanding anything.
