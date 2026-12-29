@@ -34,9 +34,12 @@ jobs:
         run: |
           lake build
 
-      - name: Check Logic inventory, alternative proofs and recovery hints
-        if: github.ref_name == 'logic-lab'
-        run: lake env lean Test/LogicLab.lean
+      - name: check that every solution uses only what is unlocked, and check the hints
+        if: contains(fromJSON('["logic-lab", "math-academy"]'), github.ref_name)
+        run: |
+          python3 Test/unlocked.py
+          lake env lean Test/FollowHints.lean
+          lake env lean Test/LogicLab.lean
 
       # A ready-built copy of the game, which `.devcontainer/post-create.sh` downloads, so that a
       # new codespace doesn't have to compile all levels. It is an asset of the release `prebuilt`.
