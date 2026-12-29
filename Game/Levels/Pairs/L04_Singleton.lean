@@ -43,8 +43,6 @@ Statement singleton_exists (a : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a := 
       exact Or.inl h
   constructor
   · Hint (hidden := true) "`intro hz`"
-    Branch
-      intro hz
     intro hz
     Hint "Two cases, but they say the same."
     Hint (strict := true) (hidden := true) "`rcases ({hp} {z}).1 {hz} with h | h`"

@@ -24,8 +24,6 @@ Statement (p q : Prop) : ¬ (p ∧ q) ↔ (¬ p ∨ ¬ q) := by
     · Hint (hidden := true) "`right`"
       right
       Hint (hidden := true) "Prove a *not* (Not, level 3). `intro hq`"
-      Branch
-        intro hq
       intro hq
       Hint (hidden := true) "`exact {h} ⟨{hp}, {hq}⟩`"
       Branch
@@ -40,8 +38,6 @@ Statement (p q : Prop) : ¬ (p ∧ q) ↔ (¬ p ∨ ¬ q) := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "The goal is a *not*. `intro hpq`"
-    Branch
-      intro hpq
     intro hpq
     Hint (hidden := true) "Take both assumptions apart: `obtain ⟨hp, hq⟩ := {hpq}`, then `rcases {h} with hnp | hnq`."
     obtain ⟨hp, hq⟩ := hpq

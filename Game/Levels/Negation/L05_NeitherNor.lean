@@ -10,8 +10,6 @@ Introduction "Prove a *not*, use a *not*, and prove an *or* on the way."
 /-- $\neg(p \vee q) \Rightarrow \neg q$. -/
 Statement (p q : Prop) (h : ¬ (p ∨ q)) : ¬ q := by
   Hint (hidden := true) "`intro hq`"
-  Branch
-    intro hq
   intro hq
   Hint "`{h}` is a rule that wants a proof of `{p} ∨ {q}`. Start from the goal."
   Hint (hidden := true) "`apply {h}`"

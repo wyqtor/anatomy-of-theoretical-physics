@@ -19,8 +19,6 @@ Statement nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
     · Hint (strict := true) (hidden := true) "`intro f`"
       intro f
       Hint (strict := true) (hidden := true) "`intro hn`"
-      Branch
-        intro hn
       intro hn
       Hint (strict := true) (hidden := true) "`obtain ⟨hp, hnq⟩ := {hn}`"
       obtain ⟨hp, hnq⟩ := hn
@@ -33,8 +31,6 @@ Statement nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
     · Hint (strict := true) (hidden := true) "`intro h`"
       intro h
       Hint (strict := true) (hidden := true) "`intro hp`"
-      Branch
-        intro hp
       intro hp
       Hint (strict := true) (hidden := true) "`by_contra hnq`"
       by_contra hnq
@@ -67,8 +63,6 @@ Statement nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
   · Hint (hidden := true) "`intro f`"
     intro f
     Hint (hidden := true) "`intro hn`"
-    Branch
-      intro hn
     intro hn
     Hint (hidden := true) "`obtain ⟨hp, hnq⟩ := {hn}`"
     obtain ⟨hp, hnq⟩ := hn
@@ -81,8 +75,6 @@ Statement nand_imp (p q : Prop) : (p → q) ↔ Nand p (Nand q q) := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "`intro hp`"
-    Branch
-      intro hp
     intro hp
     Hint (hidden := true) "Argue by contradiction (If and only if, level 4). `by_contra hnq`"
     by_contra hnq

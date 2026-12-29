@@ -26,12 +26,8 @@ Statement contrapositive (p q : Prop) : (p → q) ↔ (¬ q → ¬ p) := by
     Branch
       intro f
       Hint (hidden := true) "`intro hnq`"
-      Branch
-        intro hnq
       intro hnq
       Hint (hidden := true) "`intro hp`"
-      Branch
-        intro hp
       intro hp
       Hint (strict := true) "Feed `{hnq}` a proof of `{q}`."
       Hint (strict := true) (hidden := true) "`exact {hnq} ({f} {hp})`. The parentheses make the result of `{f} {hp}` the input of `{hnq}`."
@@ -49,8 +45,6 @@ Statement contrapositive (p q : Prop) : (p → q) ↔ (¬ q → ¬ p) := by
     Branch
       intro g
       Hint (hidden := true) "`intro hp`"
-      Branch
-        intro hp
       intro hp
       Hint (hidden := true) "`by_contra hnq`"
       by_contra hnq

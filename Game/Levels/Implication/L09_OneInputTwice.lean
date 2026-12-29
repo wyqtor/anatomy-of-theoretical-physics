@@ -14,8 +14,6 @@ Statement (p q r : Prop) : (p → q → r) → (p → q) → p → r := by
   Hint (hidden := true) "`intro g`"
   intro g
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint (hidden := true) "`{f}` needs two inputs (level 4), and `{g} {hp}` is the second one (level 5). `exact {f} {hp} ({g} {hp})`"
   Branch

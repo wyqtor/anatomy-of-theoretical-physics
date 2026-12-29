@@ -30,14 +30,10 @@ Statement comprehension_none (P : V → Prop) (m : V) (h : ¬ ∃ w : V, w ∈ m
   Hint (hidden := true) "`constructor`"
   constructor
   · Hint (hidden := true) "`intro hz`"
-    Branch
-      intro hz
     intro hz
     Hint (hidden := true) "`exact absurd {hz} ({he} {z})`"
     exact absurd hz (he z)
   · Hint (hidden := true) "`intro hz`"
-    Branch
-      intro hz
     intro hz
     Hint "`{z}` would be an example, and `{h}` says that there is none."
     Hint (hidden := true) "`exact absurd ⟨{z}, {hz}⟩ {h}`"

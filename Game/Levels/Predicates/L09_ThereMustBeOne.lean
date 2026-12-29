@@ -20,8 +20,6 @@ Statement logic_some {X : Type} (P : X → Prop) (h : ¬ ∀ x, ¬ P x) : ∃ x,
   Hint (hidden := true) "`intro x`"
   intro x
   Hint (hidden := true) "`intro hx`"
-  Branch
-    intro hx
   intro hx
   Hint "Now you do have an example. What does `{hne}` say to that?"
   Hint (hidden := true) "`exact {hne} ⟨{x}, {hx}⟩`"

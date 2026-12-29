@@ -22,8 +22,6 @@ Statement unique_long_short {X : Type} (P : X → Prop) (x : X) (hx : P x)
   Hint (hidden := true) "`constructor`"
   constructor
   · Hint (hidden := true) "`intro hy`"
-    Branch
-      intro hy
     intro hy
     Hint "`{hu}` takes two objects, and then the *and* of two proofs."
     Hint (hidden := true) "`exact {hu} {x} {y} ⟨{hx}, {hy}⟩`"

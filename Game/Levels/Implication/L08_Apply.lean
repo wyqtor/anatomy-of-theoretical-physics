@@ -22,8 +22,6 @@ The implication is not reversed. Only your question has changed."
 /-- A chain of three implications. -/
 Statement (p q r s : Prop) (f : p → q) (g : q → r) (k : r → s) : p → s := by
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint "Which rule ends in `{s}`? Apply it."
   Hint (hidden := true) "`apply {k}`"

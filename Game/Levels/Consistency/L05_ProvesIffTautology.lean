@@ -17,8 +17,6 @@ Statement proves_iff_tautology (p : Formula) : Proves [] p ↔ Tautology p := by
   · Hint "`Proves` is a *there-is*. Unpack it."
     Hint (hidden := true) "`rintro ⟨ls, h⟩`"
     Branch
-      Branch
-        intro packed
       intro packed
       Hint (strict := true) (hidden := true) "`obtain ⟨ls, h⟩ := {packed}`"
       obtain ⟨ls, h⟩ := packed

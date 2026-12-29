@@ -19,8 +19,6 @@ Statement nand_not (p : Prop) : ¬ p ↔ Nand p p := by
   Hint (hidden := true) "`constructor`"
   constructor
   · Hint (hidden := true) "`intro hnp`"
-    Branch
-      intro hnp
     intro hnp
     Hint (hidden := true) "`intro h`"
     intro h
@@ -33,8 +31,6 @@ Statement nand_not (p : Prop) : ¬ p ↔ Nand p p := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "`intro hp`"
-    Branch
-      intro hp
     intro hp
     Hint "`{h}` wants a pair. You may use `{hp}` twice."
     Hint (hidden := true) "`exact {h} ⟨{hp}, {hp}⟩`"

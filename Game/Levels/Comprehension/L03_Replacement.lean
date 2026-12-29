@@ -37,8 +37,6 @@ Statement (R : V → V → Prop) (hR : ∀ x : V, ∃! y : V, R x y) (m a b : V)
     Hint "This is one direction of the rule."
     Hint (hidden := true) "`exact ({hi} {y}).1`"
     Branch
-      Branch
-        intro hy
       intro hy
       Hint (hidden := true) "`exact ({hi} {y}).1 {hy}`"
       exact (hi y).1 hy

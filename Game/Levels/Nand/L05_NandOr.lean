@@ -19,8 +19,6 @@ Statement nand_or (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
     · Hint (strict := true) (hidden := true) "`intro h`"
       intro h
       Hint (strict := true) (hidden := true) "`intro hn`"
-      Branch
-        intro hn
       intro hn
       Hint (strict := true) (hidden := true) "`obtain ⟨hnp, hnq⟩ := {hn}`"
       obtain ⟨hnp, hnq⟩ := hn
@@ -82,8 +80,6 @@ Statement nand_or (p q : Prop) : (p ∨ q) ↔ Nand (Nand p p) (Nand q q) := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "`intro hn`"
-    Branch
-      intro hn
     intro hn
     Hint (hidden := true) "`obtain ⟨hnp, hnq⟩ := {hn}`"
     obtain ⟨hnp, hnq⟩ := hn

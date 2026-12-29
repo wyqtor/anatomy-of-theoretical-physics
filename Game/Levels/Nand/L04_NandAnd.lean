@@ -44,8 +44,6 @@ Statement nand_and (p q : Prop) : (p ∧ q) ↔ Nand (Nand p q) (Nand p q) := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "`intro hn`"
-    Branch
-      intro hn
     intro hn
     Hint (hidden := true) "`exact {hn} {h}`"
     Branch

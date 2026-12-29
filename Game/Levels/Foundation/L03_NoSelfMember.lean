@@ -16,8 +16,6 @@ variable {V : Type} [SchullerZF V]
 /-- $x \notin x$. -/
 Statement no_self_member (x : V) : x ∉ x := by
   Hint (hidden := true) "`intro hx`"
-  Branch
-    intro hx
   intro hx
   Hint (strict := true) "Contradict `foundation_single {x}`: name an element that lies in `{x}` and in `\{{x}}`."
   Hint (hidden := true) "`exact foundation_single {x} ⟨{x}, {hx}, mem_Single.2 rfl⟩`"

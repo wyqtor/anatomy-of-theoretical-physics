@@ -46,8 +46,6 @@ Statement logic_imp_or (p q : Prop) : (p → q) ↔ (¬ p ∨ q) := by
   · Hint (hidden := true) "`intro h`"
     intro h
     Hint (hidden := true) "`intro hp`"
-    Branch
-      intro hp
     intro hp
     Hint "Here you *have* an *or*."
     Hint (hidden := true) "`rcases {h} with hnp | hq`"

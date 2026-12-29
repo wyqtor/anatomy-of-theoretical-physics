@@ -10,13 +10,9 @@ Introduction "Same two tactics. Read `p → q → p` as `p → (q → p)`: after
 /-- $p \Rightarrow (q \Rightarrow p)$. -/
 Statement logic_keep_first (p q : Prop) : p → q → p := by
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint "The goal is an arrow again. Assume its left side too."
   Hint (hidden := true) "`intro hq`"
-  Branch
-    intro hq
   intro hq
   Hint "Which assumption proves exactly the goal?"
   Hint (hidden := true) "`exact {hp}`. Hand in the proof `{hp}`, not the proposition `{p}`."

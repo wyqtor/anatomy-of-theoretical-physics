@@ -16,8 +16,6 @@ Statement logic_compose (p q r : Prop) : (p → q) → (q → r) → p → r := 
   Hint (hidden := true) "`intro g`"
   intro g
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint (strict := true) "This is the situation of the last level."
   Hint (strict := true) (hidden := true) "`exact {g} ({f} {hp})`"

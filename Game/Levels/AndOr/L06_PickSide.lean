@@ -19,8 +19,6 @@ exact hr
 /-- $q \Rightarrow (p \vee q)$. -/
 Statement logic_offer_right (p q : Prop) : q → p ∨ q := by
   Hint (hidden := true) "`intro hq`"
-  Branch
-    intro hq
   intro hq
   Hint "Which side can you prove?"
   Hint (hidden := true) "`right`"

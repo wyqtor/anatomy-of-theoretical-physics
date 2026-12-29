@@ -12,13 +12,9 @@ Introduction "Whenever the detector fires (`p`), there is a log entry (`q`). The
 /-- $(p \Rightarrow q) \Rightarrow (\neg q \Rightarrow \neg p)$. -/
 Statement logic_contra_forward (p q : Prop) (f : p → q) : ¬ q → ¬ p := by
   Hint (hidden := true) "`intro hnq`"
-  Branch
-    intro hnq
   intro hnq
   Hint "The goal `¬ {p}` is again an implication."
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint (strict := true) "You have been here before, in level 1."
   Hint (strict := true) (hidden := true) "`exact {hnq} ({f} {hp})`"

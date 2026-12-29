@@ -36,15 +36,11 @@ Statement eq_of_subsets {x y : V} (h1 : x ⊆ y) (h2 : y ⊆ x) : x = y := by
   constructor
   · Hint "This is what `{h1}` says about `{z}`."
     Branch
-      Branch
-        intro hz
       intro hz
       exact h1 z hz
     exact h1 z
   · Hint (hidden := true) "`exact {h2} {z}`"
     Branch
-      Branch
-        intro hz
       intro hz
       Hint (hidden := true) "`exact {h2} {z} {hz}`"
       exact h2 z hz

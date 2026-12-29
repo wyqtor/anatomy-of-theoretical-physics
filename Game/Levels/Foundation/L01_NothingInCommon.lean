@@ -22,8 +22,6 @@ variable {V : Type} [SchullerZF V]
 /-- If $y$ and $x$ have no common element and $a \in y$, then $a \notin x$. -/
 Statement (x y a : V) (hdisj : ¬ ∃ z : V, z ∈ y ∧ z ∈ x) (ha : a ∈ y) : a ∉ x := by
   Hint (hidden := true) "`intro hx`"
-  Branch
-    intro hx
   intro hx
   Hint "Now `{a}` is in both."
   Hint (hidden := true) "`exact {hdisj} ⟨{a}, {ha}, {hx}⟩`"

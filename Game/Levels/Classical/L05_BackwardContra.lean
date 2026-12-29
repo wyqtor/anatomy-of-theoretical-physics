@@ -10,8 +10,6 @@ Introduction "This is the half of the contrapositive that was missing. Start wit
 /-- $(\neg q \Rightarrow \neg p) \Rightarrow (p \Rightarrow q)$. -/
 Statement logic_contra_backward (p q : Prop) (g : ¬ q → ¬ p) : p → q := by
   Hint (hidden := true) "`intro hp`"
-  Branch
-    intro hp
   intro hp
   Hint "`{g}` would help if you had `¬ {q}`. How do you get to assume that?"
   Hint (hidden := true) "`by_contra hnq`"

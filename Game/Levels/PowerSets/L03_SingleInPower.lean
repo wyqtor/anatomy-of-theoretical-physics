@@ -34,8 +34,6 @@ Statement single_mem_power (a x : V) : Single a ∈ Power x ↔ a ∈ x := by
       exact mem_Single.2 rfl
     exact h a (mem_Single.2 rfl)
   · Hint (hidden := true) "`intro ha`"
-    Branch
-      intro ha
     intro ha
     Hint "Behind `⊆` stands a *for all*."
     Hint (hidden := true) "`intro z hz`"
