@@ -40,13 +40,13 @@ Statement every_line_tautology {ls : List Formula} (h : IsProof [] ls) :
     Branch
       rcases List.mem_append.1 hq' with h | h
       · exact hls_ih q' h
-      · Hint (hidden := true) "`rw [List.mem_singleton] at {h}`"
-        rw [List.mem_singleton] at h
-        rw [h]
-        rcases hq with hA | hT | ⟨a, b, ha, hb, hM⟩
-        · simp at hA
-        · exact hT
-        · exact M_preserves_tautology (hls_ih a ha) (hls_ih b hb) hM
+      Hint (hidden := true) "`rw [List.mem_singleton] at {h}`"
+      rw [List.mem_singleton] at h
+      rw [h]
+      rcases hq with hA | hT | ⟨a, b, ha, hb, hM⟩
+      · simp at hA
+      · exact hT
+      · exact M_preserves_tautology (hls_ih a ha) (hls_ih b hb) hM
     rcases line_old_or_new hq' with h | h
     · Hint (hidden := true) "An old line. `exact {hls_ih} {q'} {h}`"
       exact hls_ih q' h
