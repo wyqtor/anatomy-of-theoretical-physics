@@ -5,9 +5,11 @@ World "Proofs"
 Level 5
 Title "Reason (T): a tautology"
 
-Introduction "`Proves ax p` is Schuller's `ax ⊢ p`. It says that there is a list `ls` such that `ls ++ [p]` is a proof, so `p` is the last line.
+Introduction "Schuller writes `ax ⊢ p` and reads it as *`ax` proves `p`*: from the axioms `ax` there is a proof of `p`. In this game it is called `Proves ax p`. It says that there is a list `ls` such that `ls ++ [p]` is a proof, so `p` is the last line.
 
-It is a *there-is*. You offer the lines that come **before** `p`. For a proof with a single line, that is the empty list `[]`."
+It is a *there-is*. You offer the lines that come **before** `p`. For a proof with a single line, that is the empty list `[]`.
+
+**The same sign, two uses.** In the worked examples, `⊢` marks an open task: with what stands on the left, prove what stands on the right. Schuller's `⊢` is a claim, and like every claim it can be true or false."
 
 
 open Schuller Schuller.Formula

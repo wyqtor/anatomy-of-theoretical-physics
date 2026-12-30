@@ -13,7 +13,9 @@ Title "Logic 1 · If, then"
 
 Introduction "Every lesson here works the same way. You read one **worked example**, you repeat its move on a new statement, and later levels mix the moves.
 
-**How to play.** Type one tactic per line and press Enter. In the examples, `⊢` points to the goal, which is what is still left to prove. What stands before it are your assumptions.
+**How to play.** Type one tactic per line and press Enter.
+
+**The sign `⊢`**, a T lying on its side, is called *turnstile*. In the examples it separates what you have from what you want: read `h : r ⊢ s` as *you have `h : r`, now prove `s`*. If nothing stands to the left of it, there is no assumption yet.
 
 **If you are stuck**, first compare your screen with the worked example, line by line. Then click *Show more help!* for the exact command. If a move leads nowhere, press *Retry* next to it.
 

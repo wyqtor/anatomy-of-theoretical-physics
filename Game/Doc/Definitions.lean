@@ -3,6 +3,17 @@ import Game.Defs
 
 /-! ### Lecture 1 -/
 
+/-- `⊢` is called *turnstile*. What you start from stands on its left, what you get from it stands on its right.
+
+- **In the worked examples and in Lean's messages** it marks an open task. `h : r ⊢ s` means: you have `h : r`, now prove
+`s`. If nothing stands on the left, there is no assumption yet. On a wide screen, the page draws this sign between your assumptions and
+the goal, as a long line with a small dash.
+- **In Schuller's Lecture 1** it is a claim. `a₁, a₂, …, a_N ⊢ p` is read *`a₁, a₂, …, a_N` proves `p`*: from these axioms there is a
+proof of `p`. In this game that is `Proves [a₁, a₂, …, a_N] p`.
+
+You never have to type it. -/
+DefinitionDoc Turnstile as "⊢"
+
 /-- `rfl : a = a`, the proof that a thing equals itself. Also a pattern: `rcases h with rfl` replaces
 one side of the equation `h` by the other everywhere. -/
 DefinitionDoc rfl as "rfl"
@@ -51,7 +62,7 @@ DefinitionDoc Schuller.IsProof.nil as "IsProof.nil"
 /-- `IsProof.snoc hls hq` : if `hls` says that `ls` is a proof and `hq : ValidLine ax ls q`, then `ls ++ [q]` is a proof. -/
 DefinitionDoc Schuller.IsProof.snoc as "IsProof.snoc"
 
-/-- `Proves ax p` : there is a proof that ends with the line `p`, so `ax ⊢ p`. -/
+/-- `Proves ax p` : there is a proof from the axioms `ax` that ends with the line `p`. Schuller writes `ax ⊢ p`. -/
 DefinitionDoc Schuller.Proves as "Proves"
 
 /-- `Consistent ax` : there is a formula that cannot be proven, `∃ q, ¬ Proves ax q`. -/

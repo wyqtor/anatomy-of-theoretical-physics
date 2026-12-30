@@ -5,7 +5,9 @@ World "Consistency"
 Level 5
 Title "Provable means tautology"
 
-Introduction "The notes: all we can prove in propositional logic are tautologies. The converse holds too, and you have shown it already: `proof_of_tautology`."
+Introduction "The notes: all we can prove in propositional logic are tautologies. The converse holds too, and you have shown it already: `proof_of_tautology`.
+
+Propositional logic has no axioms, so nothing stands before the `⊢` in the statement: `⊢ p` says that `p` has a proof without axioms, here `Proves [] p`."
 
 
 open Schuller Schuller.Formula
