@@ -6,7 +6,7 @@ Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## Play Logic Lab
 
-The `browser-version` branch publishes `geometric-anatomy.game` to the [browser release](https://github.com/wyqtor/anatomy-of-theoretical-physics/releases/tag/browser) after the sample solutions pass. Sites using the automatic updater can check for it at `/_updates`.
+The `browser-version` branch publishes `geometric-anatomy.game` to the [browser release](https://github.com/wyqtor/anatomy-of-theoretical-physics/releases/tag/browser) after the sample solutions pass. Sites using the automatic updater can check for it at `/_updates`. The game shows its version and the date of the last change to the left of the map, and the release page names the newest one.
 
 **Local browser playtest.** Open a [successful Logic Lab browser run](https://github.com/wyqtor/anatomy-of-theoretical-physics/actions/workflows/logic-lab.yml?query=branch%3Alogic-lab) while signed in to GitHub. Under Artifacts, download `logic-lab` and extract the entire zip. Run `py play.py` on Windows or `python3 play.py` on macOS and Linux from that directory. The launcher uses Python 3.9+ with no installed packages. Keep its window open and use a recent desktop Edge or Chrome at [127.0.0.1:8765](http://127.0.0.1:8765/). Stop with Ctrl+C. Game progress lives in that browser profile. The download stays available for 14 days after each build. No upload or deployment is needed.
 

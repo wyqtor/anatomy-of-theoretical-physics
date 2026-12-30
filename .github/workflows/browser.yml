@@ -62,6 +62,9 @@ jobs:
         run: |
           du -sh lean4game/client/dist/* | sort -h
           node browser/pack.mjs lean4game/client/dist geometric-anatomy.game
+          node browser/version.mjs > notes.md
           gh release view browser > /dev/null 2>&1 || gh release create browser --target "$GITHUB_SHA" \
-            --title "Browser version" --notes "Upload the file at the address /_upload of the site."
+            --title "Browser version" --notes-file notes.md
           gh release upload browser geometric-anatomy.game --clobber
+          # the game shows the same version next to the map
+          gh release edit browser --notes-file notes.md

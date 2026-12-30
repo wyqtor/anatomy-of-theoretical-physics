@@ -2,6 +2,7 @@
 // Fail early if the upstream code changes and a patch needs review.
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { version } from "./version.mjs";
 
 const port = process.argv[2];
 const store = join(port, "client/src/store");
@@ -50,3 +51,20 @@ edit(list, 'import React from "react"',
   'import React from "react"\nimport { previousProof } from "../../store/logic-worlds.mjs"');
 edit(list, "x.world == worldId && x.level == levelId - 1",
   "previousProof(worldId, levelId, x)");
+
+// Say above the introduction which version this is. The date is shown in the player's own time zone.
+// The site's security policy forbids the page to ask GitHub, so a link leads to the newest version.
+writeFileSync(join(store, "version.ts"), "export const version = " + JSON.stringify(version) + ";\n");
+const welcome = join(port, "client/src/components/welcome.tsx");
+edit(welcome, "import { mobileAtom } from '../store/preferences-atoms'",
+  `import { mobileAtom } from '../store/preferences-atoms'
+import { version } from '../store/version'`);
+edit(welcome, `    <div className="chat">
+      {text?.map(`, `    <div className="chat">
+      <p className="game-version" style={{ margin: ".7rem .6rem", fontSize: ".85rem", opacity: .8 }}>
+        Version <b>{version.id}</b>, last changed on {new Intl.DateTimeFormat("en-GB",
+          { dateStyle: "long", timeStyle: "short" }).format(new Date(version.changed))}.{" "}
+        <a href="https://github.com/wyqtor/anatomy-of-theoretical-physics/releases/tag/browser"
+          target="_blank" rel="noopener noreferrer">Is this the newest?</a>
+      </p>
+      {text?.map(`);
