@@ -1,8 +1,8 @@
 import Game.Metadata
-import Game.Levels.Classical.L07_Split
+import Game.Levels.Classical.L08_PickSide
 
 World "Classical"
-Level 8
+Level 9
 Title "An implication in disguise"
 
 Introduction "Why is `p → q` true whenever `p` is false? Because in classical logic it says the same as *not `p`, or `q`*.

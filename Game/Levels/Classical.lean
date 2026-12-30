@@ -5,8 +5,9 @@ import Game.Levels.Classical.L04_DoubleNegation
 import Game.Levels.Classical.L05_BackwardContra
 import Game.Levels.Classical.L06_Contrapositive
 import Game.Levels.Classical.L07_Split
-import Game.Levels.Classical.L08_ImpliesAsOr
-import Game.Levels.Classical.L09_DeMorgan
+import Game.Levels.Classical.L08_PickSide
+import Game.Levels.Classical.L09_ImpliesAsOr
+import Game.Levels.Classical.L10_DeMorgan
 
 World "Classical"
 Title "Logic 4 · If and only if"

@@ -2,7 +2,8 @@ import Game.Levels.Infinity.L01_SuccInjective
 import Game.Levels.Infinity.L02_ZeroNotSucc
 import Game.Levels.Infinity.L03_Inductive
 import Game.Levels.Infinity.L04_CommonPart
-import Game.Levels.Infinity.L05_NaturalNumbers
+import Game.Levels.Infinity.L05_InAll
+import Game.Levels.Infinity.L06_NaturalNumbers
 
 World "Infinity"
 Title "Sets 6 · Infinity and the numbers"

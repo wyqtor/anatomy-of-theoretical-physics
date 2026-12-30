@@ -1,13 +1,13 @@
 import Game.Metadata
-import Game.Levels.Infinity.L04_CommonPart
+import Game.Levels.Infinity.L05_InAll
 
 World "Infinity"
-Level 5
+Level 6
 Title "Boss · The natural numbers exist"
 
 Introduction "The notes conclude that the set from the axiom of infinity *is* `{∅, {∅}, {{∅}}, …}`. But it might contain extra elements. The honest `ℕ` is the **smallest** inductive set: the elements that lie in *every* inductive set.
 
-The axiom is `infinity' V`, and it says `∃ I, IsInductive I`. After that it is the last level again, with *all* inductive sets instead of two."
+The axiom is `infinity' V`, and it says `∃ I, IsInductive I`. Carve `N` out of `I`, so that it has the rule from the last level. Three things are left to prove, and you have just done the longest one."
 
 
 

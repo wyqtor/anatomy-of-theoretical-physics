@@ -1,7 +1,7 @@
 # Geometric Anatomy · Logic Lab
 
 Schuller's *Geometric Anatomy of Theoretical Physics* as Lean Game Server levels. Lectures 1 to 4 are complete, with the
-topology sheet, and there are two levels from Lecture 9: 229 levels in 28 worlds.
+topology sheet, and there are two levels from Lecture 9: 236 levels in 28 worlds.
 Pinned to Lean `v4.36.0`, Mathlib `v4.36.0`, GameServer `v4.36.0`.
 
 ## Play Logic Lab
@@ -14,7 +14,7 @@ The `browser-version` branch publishes `geometric-anatomy.game` to the [browser 
 
 ## How Lectures 1 and 2 are built
 
-144 short levels, written along the lines of Justin Skycak's *The Math Academy Way*:
+151 short levels, written along the lines of Justin Skycak's *The Math Academy Way*:
 
 - **One new thing per level.** The introduction shows a worked example with other letters. The level asks for the same move.
 - **Layers.** A level uses what came before it, and names the earlier level when an idea returns after a while.
@@ -84,7 +84,7 @@ Not covered:
 5. Not either
 6. Boss · The silent port
 
-### Logic 4 · If and only if (`Classical`, 9 levels)
+### Logic 4 · If and only if (`Classical`, 10 levels)
 
 1. Prove an equivalence
 2. Use one direction
@@ -93,8 +93,9 @@ Not covered:
 5. The other half
 6. The contrapositive
 7. One row at a time
-8. An implication in disguise
-9. Boss · Not both
+8. Pick a side in each row
+9. An implication in disguise
+10. Boss · Not both
 
 ### Logic · NAND gates (`Nand`, 6 levels)
 
@@ -171,7 +172,7 @@ Not covered:
 4. Two empty sets are equal
 5. Boss · Only one empty set
 
-### Sets 2 · Pairs and unions (`Pairs`, 8 levels)
+### Sets 2 · Pairs and unions (`Pairs`, 9 levels)
 
 1. Put an element in
 2. What an element must be
@@ -179,8 +180,9 @@ Not covered:
 4. A set with one element
 5. Into a union
 6. Out of a union
-7. The union of two sets
-8. Boss · A set with three elements
+7. Which member was it?
+8. The union of two sets
+9. Boss · Three objects, one set
 
 ### Sets 3 · Russell and replacement (`Comprehension`, 9 levels)
 
@@ -194,33 +196,37 @@ Not covered:
 8. Something to keep
 9. Restricted comprehension
 
-### Sets 4 · Carving out sets (`Carving`, 5 levels)
+### Sets 4 · Carving out sets (`Carving`, 6 levels)
 
 1. The common part of two sets
 2. The complement
 3. The barber
-4. The intersection of many sets
-5. Boss · No set of all sets
+4. In every member, so in the union
+5. The intersection of many sets
+6. Boss · No set of all sets
 
-### Sets 5 · Names and power sets (`PowerSets`, 7 levels)
+### Sets 5 · Names and power sets (`PowerSets`, 9 levels)
 
 1. What is certainly in there
 2. The empty set is a subset
 3. Element of, subset of
-4. Four subsets of a pair
+4. Four candidates
 5. Recognise a singleton
 6. Recognise a pair
-7. Boss · The subsets of a pair
+7. The subsets of a singleton
+8. One in, one out
+9. Boss · The subsets of a pair
 
-### Sets 6 · Infinity and the numbers (`Infinity`, 5 levels)
+### Sets 6 · Infinity and the numbers (`Infinity`, 6 levels)
 
 1. The successor is injective
 2. Zero is not a successor
 3. Inductive sets
 4. What two inductive sets have in common
-5. Boss · The natural numbers exist
+5. What all inductive sets have in common
+6. Boss · The natural numbers exist
 
-### Sets 7 · Foundation and ordered pairs (`Foundation`, 9 levels)
+### Sets 7 · Foundation and ordered pairs (`Foundation`, 10 levels)
 
 1. Nothing in common
 2. Force foundation's hand
@@ -230,7 +236,8 @@ Not covered:
 6. Cancelling in a pair
 7. A pair is not its own element
 8. The strange scenario
-9. Boss · Ordered pairs
+9. What is in an ordered pair
+10. Boss · Ordered pairs
 
 ### Sets 8 · Products and choice (`Products`, 8 levels)
 

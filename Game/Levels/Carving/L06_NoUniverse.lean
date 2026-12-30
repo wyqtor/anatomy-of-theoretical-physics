@@ -1,8 +1,8 @@
 import Game.Metadata
-import Game.Levels.Carving.L04_Intersection
+import Game.Levels.Carving.L05_Intersection
 
 World "Carving"
-Level 5
+Level 6
 Title "Boss · No set of all sets"
 
 Introduction "Comprehension only carves sets out of a set that you already have. If there were a set of *all* sets, that restriction would be no restriction at all, and somebody would come back.

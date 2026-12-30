@@ -6,7 +6,8 @@ import Game.Levels.Foundation.L05_NoTwoCycle
 import Game.Levels.Foundation.L06_PairCancel
 import Game.Levels.Foundation.L07_PairNeFirst
 import Game.Levels.Foundation.L08_PairTrap
-import Game.Levels.Foundation.L09_OrderedPair
+import Game.Levels.Foundation.L09_InOPair
+import Game.Levels.Foundation.L10_OrderedPair
 
 World "Foundation"
 Title "Sets 7 · Foundation and ordered pairs"

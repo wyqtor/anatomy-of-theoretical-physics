@@ -631,6 +631,13 @@ eq_pair {a b c : V} (h : c ⊆ Pair a b) (ha : a ∈ c) (hb : b ∈ c) : c = Pai
 ``` -/
 TheoremDoc eq_pair as "eq_pair" in "ZF"
 
+/-- If $c \subseteq \{a, b\}$ contains $a$ but not $b$, then $c = \{a\}$.
+
+```
+eq_single_left {a b c : V} (h : c ⊆ Pair a b) (ha : a ∈ c) (hb : b ∉ c) : c = Single a
+``` -/
+TheoremDoc eq_single_left as "eq_single_left" in "ZF"
+
 /-- $x$ and $\{x\}$ have no common element.
 
 ```

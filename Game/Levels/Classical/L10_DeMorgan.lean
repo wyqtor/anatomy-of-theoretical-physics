@@ -1,8 +1,8 @@
 import Game.Metadata
-import Game.Levels.Classical.L08_ImpliesAsOr
+import Game.Levels.Classical.L09_ImpliesAsOr
 
 World "Classical"
-Level 9
+Level 10
 Title "Boss · Not both"
 
 Introduction "If `p` and `q` don't hold together, then at least one of them fails. One half needs a classical step, the other doesn't."

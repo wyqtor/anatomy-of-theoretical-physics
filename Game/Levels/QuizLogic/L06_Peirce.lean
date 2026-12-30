@@ -9,7 +9,7 @@ Introduction "Peirce's law. It uses nothing but *if, then*, and still you can't 
 
 /-- $((p \Rightarrow q) \Rightarrow p) \Rightarrow p$. -/
 Statement (p q : Prop) : ((p → q) → p) → p := by
-  Hint (hidden := true) "Look again at *Logic 4 · If and only if*, levels 5 to 8: assume `¬ p`, or split into the cases `p` and `¬ p`. If `p` is false, what can you say about `p → q`?"
+  Hint (hidden := true) "Look again at *Logic 4 · If and only if*, levels 5 to 9: assume `¬ p`, or split into the cases `p` and `¬ p`. If `p` is false, what can you say about `p → q`?"
   intro h
   by_contra hp
   apply hp

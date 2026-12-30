@@ -1,13 +1,13 @@
 import Game.Metadata
-import Game.Levels.Pairs.L06_OutOfUnion
+import Game.Levels.Pairs.L07_WhichMember
 
 World "Pairs"
-Level 7
+Level 8
 Title "The union of two sets"
 
 Introduction "`a ∪ b` isn't an axiom either. The axiom `union' r` joins the members of **one** set `r`. So first pack `a` and `b` into a pair, then take its union: `a ∪ b := ⋃ {a, b}`.
 
-The plan: 1. make the pair, 2. make the union, 3. offer it, 4. check both directions with its rule."
+The plan: 1. make the pair, 2. make the union, 3. offer it, 4. check both directions with its rule. One of the two directions is the last level."
 
 
 

@@ -1,15 +1,15 @@
 import Game.Metadata
-import Game.Levels.Carving.L03_Barber
+import Game.Levels.Carving.L04_InEvery
 
 World "Carving"
-Level 4
+Level 5
 Title "The intersection of many sets"
 
 Introduction "`⋂ x` is supposed to contain what lies in *every* member of `x`. To carve, you need a set to carve from. The notes take `⋃ x`:
 
 `⋂ x := {a ∈ ⋃ x | ∀ b ∈ x : a ∈ b}`
 
-The goal here doesn't mention `⋃ x`. So you also have to show that whatever lies in every member lies in the union. That is true if `x` has at least one member."
+The goal here doesn't mention `⋃ x`. So at one point you have to show that whatever lies in every member lies in the union. That is the last level."
 
 
 

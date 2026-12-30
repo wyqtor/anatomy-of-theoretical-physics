@@ -3,9 +3,9 @@ import Game.Levels.PowerSets.L03_SingleInPower
 
 World "PowerSets"
 Level 4
-Title "Four subsets of a pair"
+Title "Four candidates"
 
-Introduction "The example from the notes: `P({a, b}) = {∅, {a}, {b}, {a, b}}`. In this level: each of the four really is a subset of `{a, b}`.
+Introduction "The example from the notes: `P({a, b}) = {∅, {a}, {b}, {a, b}}`. In this level: each of the four really is a subset of `{a, b}`. (If `a = b`, some of them are the same set under two names. That does no harm.)
 
 `rcases h with rfl | rfl | rfl | rfl` makes four cases, and in each of them writes the known set in place of `c`."
 

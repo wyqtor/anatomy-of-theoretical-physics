@@ -1,9 +1,9 @@
 import Game.Metadata
-import Game.Levels.Pairs.L07_BinaryUnion
+import Game.Levels.Pairs.L08_BinaryUnion
 
 World "Pairs"
-Level 8
-Title "Boss · A set with three elements"
+Level 9
+Title "Boss · Three objects, one set"
 
 Introduction "The notes build `{a, b, c}` as `⋃ {{a, b}, {c}}`, which is `{a, b} ∪ {c}`. You have made all the parts by now."
 
@@ -45,7 +45,7 @@ Statement three_elements (a b c : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a �
       · exact Or.inl (Or.inr h)
       · exact Or.inr (Or.inl h)
   obtain ⟨q, hq⟩ := singleton_exists c
-  Hint (strict := true) (hidden := true) "Join the two (level 7). `obtain ⟨u, hu⟩ := binary_union {p} {q}`"
+  Hint (strict := true) (hidden := true) "Join the two (level 8). `obtain ⟨u, hu⟩ := binary_union {p} {q}`"
   obtain ⟨u, hu⟩ := binary_union p q
   Hint (hidden := true) "`refine ⟨{u}, ?_⟩`"
   refine ⟨u, ?_⟩
@@ -83,4 +83,6 @@ Statement three_elements (a b c : V) : ∃ s : V, ∀ z : V, z ∈ s ↔ z = a �
     · Hint (hidden := true) "`exact Or.inr {h}`"
       exact Or.inr h
 
-Conclusion "Continue like this and you get `{a₁, …, a_N}` for every `N`, which is the recursive definition in the notes."
+Conclusion "Does this set have three elements? Only if `a`, `b` and `c` are all different. Nobody said so, and the theorem doesn't need it: if `a = b`, then `{a, b, c}` is the same set as `{a, c}`.
+
+Continue like this and you get `{a₁, …, a_N}` for every `N`, which is the recursive definition in the notes."

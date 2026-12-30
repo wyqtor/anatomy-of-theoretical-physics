@@ -1,13 +1,13 @@
 import Game.Metadata
-import Game.Levels.PowerSets.L06_WholePair
+import Game.Levels.PowerSets.L08_OneInOneOut
 
 World "PowerSets"
-Level 7
+Level 9
 Title "Boss · The subsets of a pair"
 
-Introduction "Somebody hands you a subset `c` of `{a, b}`. Which of the four is it? You can find out with two questions.
+Introduction "Somebody hands you a subset `c` of `{a, b}`. Which of the four is it? Two questions decide: is `a` in it, is `b` in it?
 
-`empty_sets_equal`, `eq_single` and `eq_pair` recognise the answer. Use `refine … ?_` where one of them needs a proof that you don't have yet."
+That gives four cases. You have done two of them already (levels 6 and 8). The other two are like something you have done."
 
 
 
@@ -36,29 +36,29 @@ Statement subset_pair (a b c : V) (h : c ⊆ Pair a b) :
         Hint (hidden := true) "`exact eq_pair {h} {ha} {hb}`"
         exact eq_pair h ha hb
       exact Or.inr (Or.inr (Or.inr (eq_pair h ha hb)))
-    · Hint (hidden := true) "Only `{a}` is in (level 5). `right`, `left`, then `refine eq_single {ha} ?_`"
-      right
-      Hint (hidden := true) "`left`"
-      left
-      Hint (hidden := true) "`refine eq_single {ha} ?_`"
-      refine eq_single ha ?_
-      Hint (hidden := true) "`intro z hz`"
+    · Hint (hidden := true) "Only `{a}` is in (level 8). `exact Or.inr (Or.inl (eq_single_left {h} {ha} {hb}))`"
       Branch
-        intro z
-        Hint (hidden := true) "`intro hz`"
-        intro hz
-      intro z hz
-      Hint (strict := true) (hidden := true) "`{z}` lies in the pair, because `{c}` is a subset. `rcases mem_Pair.1 ({h} {z} {hz}) with e | e`"
-      rcases mem_Pair.1 (h z hz) with e | e
-      · Hint (hidden := true) "`exact {e}`"
-        exact e
-      · Hint (hidden := true) "But `{b}` is not in `{c}`. `rw [{e}] at {hz}`"
-        rw [e] at hz
-        Hint (hidden := true) "`exact absurd {hz} {hb}`"
-        exact absurd hz hb
+        right
+        Hint (hidden := true) "`left`"
+        left
+        Hint (hidden := true) "`exact eq_single_left {h} {ha} {hb}`"
+        Branch
+          refine eq_single ha ?_
+          Hint (hidden := true) "`intro z hz`"
+          intro z hz
+          Hint (strict := true) (hidden := true) "`{z}` lies in the pair, because `{c}` is a subset. `rcases mem_Pair.1 ({h} {z} {hz}) with e | e`"
+          rcases mem_Pair.1 (h z hz) with e | e
+          · Hint (hidden := true) "`exact {e}`"
+            exact e
+          Hint (hidden := true) "But `{b}` is not in `{c}`. `rw [{e}] at {hz}`"
+          rw [e] at hz
+          Hint (hidden := true) "`exact absurd {hz} {hb}`"
+          exact absurd hz hb
+        exact eq_single_left h ha hb
+      exact Or.inr (Or.inl (eq_single_left h ha hb))
   · Hint (strict := true) (hidden := true) "`by_cases hb : {b} ∈ {c}`"
     by_cases hb : b ∈ c
-    · Hint (hidden := true) "Only `{b}` is in. `right`, `right`, `left`, then `refine eq_single {hb} ?_`"
+    · Hint (hidden := true) "Only `{b}` is in. That is level 8 with the roles swapped, so do its proof again for `{b}`. `right`, `right`, `left`, then `refine eq_single {hb} ?_`"
       right
       Hint (hidden := true) "`right`, `left`, then `refine eq_single {hb} ?_`"
       right
@@ -80,7 +80,7 @@ Statement subset_pair (a b c : V) (h : c ⊆ Pair a b) :
         exact absurd hz ha
       · Hint (hidden := true) "`exact {e}`"
         exact e
-    · Hint (hidden := true) "Neither is in, so nothing is. `left`"
+    · Hint (hidden := true) "Neither is in, so nothing is (level 7). `left`"
       left
       Hint (hidden := true) "Two sets without elements are equal. `refine empty_sets_equal ?_ not_mem_empty`"
       refine empty_sets_equal ?_ not_mem_empty
@@ -95,10 +95,22 @@ Statement subset_pair (a b c : V) (h : c ⊆ Pair a b) :
       · Hint (hidden := true) "`rw [{e}] at {hz}`"
         rw [e] at hz
         Hint (hidden := true) "`exact {ha} {hz}`"
+        Branch
+          apply ha
+          Hint (hidden := true) "`exact {hz}`"
+          exact hz
         exact ha hz
       · Hint (hidden := true) "`rw [{e}] at {hz}`"
         rw [e] at hz
         Hint (hidden := true) "`exact {hb} {hz}`"
+        Branch
+          apply hb
+          Hint (hidden := true) "`exact {hz}`"
+          exact hz
         exact hb hz
 
-Conclusion "Two yes-or-no questions, `2² = 4` subsets. For a set with `N` elements you would ask `N` questions and get `2^N` subsets."
+Conclusion "Two yes-or-no questions, so at most `2² = 4` subsets.
+
+Are there exactly four? Only if `a ≠ b`. If `a = b`, both questions always get the same answer. Then `{a, b}` is just `{a}`, and it has two subsets: `∅` and `{a}`.
+
+In the same way, a set with `N` *different* elements has `2^N` subsets."

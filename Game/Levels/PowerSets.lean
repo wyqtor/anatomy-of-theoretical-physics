@@ -4,7 +4,9 @@ import Game.Levels.PowerSets.L03_SingleInPower
 import Game.Levels.PowerSets.L04_AllFour
 import Game.Levels.PowerSets.L05_OnlyOne
 import Game.Levels.PowerSets.L06_WholePair
-import Game.Levels.PowerSets.L07_PowerOfPair
+import Game.Levels.PowerSets.L07_PowerOfSingle
+import Game.Levels.PowerSets.L08_OneInOneOut
+import Game.Levels.PowerSets.L09_PowerOfPair
 
 World "PowerSets"
 Title "Sets 5 · Names and power sets"

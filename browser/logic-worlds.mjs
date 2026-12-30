@@ -6,11 +6,11 @@ const gameId = "g/wyqtor/anatomy-of-theoretical-physics-lab";
 // World -> [number of levels, the world you come from]. Used for the "just
 // proved" highlight in the inventory when you enter a world.
 export const worlds = {
-  Implication: [9], AndOr: [9, "Implication"], Negation: [6, "AndOr"], Classical: [9, "Negation"],
+  Implication: [9], AndOr: [9, "Implication"], Negation: [6, "AndOr"], Classical: [10, "Negation"],
   Nand: [6, "Classical"], Predicates: [11, "Classical"], Order: [11, "Predicates"],
   Proofs: [8, "Predicates"], Consistency: [7, "Proofs"], QuizLogic: [6, "Order"],
-  Sets: [5, "Order"], Pairs: [8, "Sets"], Comprehension: [9, "Pairs"], Carving: [5, "Comprehension"],
-  PowerSets: [7, "Carving"], Infinity: [5, "PowerSets"], Foundation: [9, "Infinity"],
+  Sets: [5, "Order"], Pairs: [9, "Sets"], Comprehension: [9, "Pairs"], Carving: [6, "Comprehension"],
+  PowerSets: [9, "Carving"], Infinity: [6, "PowerSets"], Foundation: [10, "Infinity"],
   Products: [8, "Foundation"], QuizSets: [6, "Products"],
 };
 
@@ -38,10 +38,10 @@ export const moved = {
   Witnesses: logic.slice(24, 30),
   Logic: logic,
   ProofTheory: at("Proofs3 Consistency4 Consistency5 Proofs8 Consistency2 Consistency6 Consistency7"),
-  Axioms: at(`Sets5 Sets3 Comprehension2 Pairs3 Pairs8 Comprehension6 Comprehension9
-    Carving5 Carving2 Carving4`),
-  Constructions: at(`Infinity5 Infinity1 Infinity2 PowerSets7 PowerSets4 Foundation3 Foundation5
-    Foundation6 Foundation9 Products3 Products6 Products8`),
+  Axioms: at(`Sets5 Sets3 Comprehension2 Pairs3 Pairs9 Comprehension6 Comprehension9
+    Carving6 Carving2 Carving5`),
+  Constructions: at(`Infinity6 Infinity1 Infinity2 PowerSets9 PowerSets4 Foundation3 Foundation5
+    Foundation6 Foundation10 Products3 Products6 Products8`),
 };
 
 // A bookmark to a level opens the same theorem. A bookmark to a retired world, or

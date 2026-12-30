@@ -1,15 +1,13 @@
 import Game.Metadata
-import Game.Levels.Foundation.L08_PairTrap
+import Game.Levels.Foundation.L09_InOPair
 
 World "Foundation"
-Level 9
+Level 10
 Title "Boss · Ordered pairs"
 
-Introduction "The notes propose `(x, y) := {x, {x, y}}` as *one candidate* for an ordered pair, and leave open whether it works. The test: if `(x, y) = (a, b)`, then `x = a` and `y = b`.
+Introduction "The notes leave open whether the candidate `(x, y) := {x, {x, y}}` works. The test: if `(x, y) = (a, b)`, then `x = a` and `y = b`.
 
-In the game, `OPair x y` has the rule `mem_OPair : z ∈ OPair x y ↔ z = x ∨ z = Pair x y`.
-
-The plan: both elements of the left pair lie in the right pair, too. `x` is `a` or `{a, b}`, and `{x, y}` is `a` or `{a, b}`. That makes four cases. One is good, and you have already met what kills the other three."
+The plan: both elements of the left pair lie in the right pair, too. The last level showed it for one of them. `x` is `a` or `{a, b}`, and `{x, y}` is `a` or `{a, b}`. That makes four cases. One is good, and you have already met what kills the other three."
 
 
 
@@ -53,6 +51,3 @@ Statement ordered_pair {x y a b : V} (h : OPair x y = OPair a b) : x = a ∧ y =
       exact pair_ne_first x y e2
 
 Conclusion "So the candidate works, but only thanks to the axiom of foundation. The more common choice `{{x}, {x, y}}` does without it."
-
-NewTheorem SchullerZF.mem_OPair
-NewDefinition SchullerZF.OPair

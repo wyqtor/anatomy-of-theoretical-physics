@@ -1,8 +1,9 @@
 import Game.Levels.Carving.L01_BinaryIntersection
 import Game.Levels.Carving.L02_Complement
 import Game.Levels.Carving.L03_Barber
-import Game.Levels.Carving.L04_Intersection
-import Game.Levels.Carving.L05_NoUniverse
+import Game.Levels.Carving.L04_InEvery
+import Game.Levels.Carving.L05_Intersection
+import Game.Levels.Carving.L06_NoUniverse
 
 World "Carving"
 Title "Sets 4 · Carving out sets"

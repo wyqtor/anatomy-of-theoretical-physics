@@ -15,7 +15,7 @@ variable {V : Type} [SchullerZF V]
 
 /-- There is no set $s$ with $\{a\} \in s$ for every $a$. -/
 Statement : ¬ ∃ s : V, ∀ a : V, Single a ∈ s := by
-  Hint (hidden := true) "Look again at *Sets 4 · Carving out sets*, level 5. If there were such an `s`, which set would contain *everything*?"
+  Hint (hidden := true) "Look again at *Sets 4 · Carving out sets*, level 6. If there were such an `s`, which set would contain *everything*?"
   rintro ⟨s, hs⟩
   apply no_universe (V := V)
   refine ⟨BigUnion s, ?_⟩

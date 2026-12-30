@@ -4,8 +4,9 @@ import Game.Levels.Pairs.L03_PairSymm
 import Game.Levels.Pairs.L04_Singleton
 import Game.Levels.Pairs.L05_IntoUnion
 import Game.Levels.Pairs.L06_OutOfUnion
-import Game.Levels.Pairs.L07_BinaryUnion
-import Game.Levels.Pairs.L08_ThreeElements
+import Game.Levels.Pairs.L07_WhichMember
+import Game.Levels.Pairs.L08_BinaryUnion
+import Game.Levels.Pairs.L09_ThreeElements
 
 World "Pairs"
 Title "Sets 2 · Pairs and unions"
